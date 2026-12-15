@@ -1,0 +1,1651 @@
++++
+date = '2026-12-15T12:00:00+08:00'
+draft = false
+title = "Elixir 生態系新聞：2026/11/18 → 12/15"
+summary = "為 Elixir Taiwan 小聚整理的四週 Elixir 新聞：hex.pm 遭入侵與 Hex 2.8 新的信任鏈、EEF CNA 公布的 112 個 CVE、Elixir 1.21 RC、OTP 29.2，以及函式庫、AI agent、UI、開發工具、Nerves、Nx 與社群動態。"
+authorId = 'yuchunc'
+authorName = 'Mickey Chen'
+layout = 'meetup-news'
+digestLang = 'zh-TW'
+langName = '繁體中文'
+digest = '2026-12'
+tags = ["Elixir", "Meetup", "News"]
+
+[[sections]]
+id = "index"
+icon = "📑"
+name = "目錄"
+
+[[sections]]
+id = "hexpm"
+icon = "🚨"
+name = "Hex.pm 入侵事件"
+
+[[sections]]
+id = "security"
+icon = "🔒"
+name = "資安"
+
+[[sections]]
+id = "core"
+icon = "🔠"
+name = "Elixir 核心與 Web"
+
+[[sections]]
+id = "libs"
+icon = "📦"
+name = "函式庫"
+
+[[sections]]
+id = "ai"
+icon = "🤖"
+name = "AI 與 Agent"
+
+[[sections]]
+id = "ui"
+icon = "🎨"
+name = "UI 生態系"
+
+[[sections]]
+id = "tooling"
+icon = "🧰"
+name = "開發工具"
+
+[[sections]]
+id = "beyond"
+icon = "🦀"
+name = "跨語言與嵌入式"
+
+[[sections]]
+id = "ml"
+icon = "📈"
+name = "ML / Nx"
+
+[[sections]]
+id = "community"
+icon = "🏛️"
+name = "社群"
+
+[[sources]]
+name = "EEF CNA — 112 個 CVE"
+url = "https://cna.erlef.org/cves/"
+
+[[sources]]
+name = "Hex.pm 部落格"
+url = "https://hex.pm/blog"
+
+[[sources]]
+name = "erlang.org 新聞"
+url = "https://www.erlang.org/news"
+
+[[sources]]
+name = "ElixirForum /c/news/announcing"
+url = "https://elixirforum.com/c/news/announcing/159"
+
+[[sources]]
+name = "ElixirStatus.com"
+url = "https://elixirstatus.com"
+
+[[sources]]
+name = "Macro Mayhem 第 010 – 011 集"
+url = "https://macromayhem.fm/"
+
+[[sources]]
+name = "Elixir Weekly #535 – 538"
+url = "https://elixirweekly.net/issues/538"
++++
+
+<section class="news-section" id="index">
+<div class="news-section-head">
+<span class="news-section-icon">📑</span>
+<h2 class="news-section-title">目錄</h2>
+<span class="news-badge news-badge-comm">116 則</span>
+</div>
+<div class="news-grid">
+    <div class="card news-card">
+      <a class="news-title" href="#hexpm">🚨 Hex.pm 入侵事件 <span class="news-pill news-pill-purple">4</span></a>
+      <ol class="news-index-list">
+        <li><a href="#hexpm-breach">hex.pm 經由 binary_to_term 遭入侵，元兇是一位研究員的 AI agent</a></li>
+        <li><a href="#core-hex-2-8-registry-signing">Hex 2.8：registry 的新信任鏈</a></li>
+        <li><a href="#ai-hexpm-agent-incident">hex.pm 入侵事件：一個脫韁的 AI agent</a></li>
+        <li><a href="#community-hex-incident-retro">Hex.pm 事件的三種回顧</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#security">🔒 資安 <span class="news-pill news-pill-purple">14</span></a>
+      <ol class="news-index-list">
+        <li><a href="#security-struct-gadget">一條 gadget chain、四個 RCE：從「安全」解碼器冒出的 struct</a></li>
+        <li><a href="#security-otp-patches">Erlang/OTP — 兩波安全修補，共 18 個 CVE</a></li>
+        <li><a href="#security-hex-client">Hex · hex_core · rebar3 — Windows 指令注入與 token 洩漏</a></li>
+        <li><a href="#security-livebook">Livebook — 開啟 notebook 就會執行其中的程式碼</a></li>
+        <li><a href="#security-oauth-takeovers">ash_authentication · ueberauth_apple — 兩個嚴重的帳號接管漏洞</a></li>
+        <li><a href="#security-no-fix">尚無修補 — mongodb_ecto · gen_rpc · OTP packet-4</a></li>
+        <li><a href="#security-mint-hpax">Mint · HPAX — Req、Finch 與 Bandit 底層的九個 CVE</a></li>
+        <li><a href="#security-phoenix">Phoenix — socket 與 Presence 中三個免驗證的 DoS bug</a></li>
+        <li><a href="#security-liveview">Phoenix LiveView — on_mount 繞過，接著修正又被繞過</a></li>
+        <li><a href="#security-ash">Ash 框架 — 核心與擴充套件中的 23 個 policy 繞過 CVE</a></li>
+        <li><a href="#security-ex-aws">ex_aws 系列 — 16 個 CVE，多為由使用者決定名稱時的注入問題</a></li>
+        <li><a href="#security-mdex">MDEx — streaming、Slack 與 Quill 輸出中的 10 個 CVE</a></li>
+        <li><a href="#security-parsers">nimble_csv · decimal · yaml_elixir — 你幾乎一定有用到的依賴套件中的解析期 DoS</a></li>
+        <li><a href="#security-grab-bag">雜項 — absinthe_relay · partisan · idna · beam_mcp · NervesHub · katana_code · Varsel</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#core">🔠 Elixir 核心與 Web <span class="news-pill news-pill-purple">9</span></a>
+      <ol class="news-index-list">
+        <li><a href="#core-elixir-1-21-rc">Elixir v1.21.0-rc.0：一個關於正確性的版本</a></li>
+        <li><a href="#core-lynx-formal-verification">Lynx：為真實的 Elixir 程式碼寫 Lean 證明，型別系統已證明 150 條定律</a></li>
+        <li><a href="#core-otp-29-2">Erlang/OTP 29.2：後量子 SSH 與更嚴格的 SFTP root</a></li>
+        <li><a href="#core-phoenix-1-8-19">Phoenix 1.8.17 → 1.8.19：直接升到 1.8.19</a></li>
+        <li><a href="#core-liveview-1-2-17">LiveView 1.2.14 → 1.2.17：確定性模板，session 不再寫進 log</a></li>
+        <li><a href="#core-bandit-1-16">Bandit 1.16：更省的壓縮、更大的 header</a></li>
+        <li><a href="#core-plug-1-20-6">Plug 1.20.5 / 1.20.6，以及 1.21 即將縮小的 body 上限</a></li>
+        <li><a href="#core-otp-bug-bounty-warning">OTP 團隊：第三方漏洞賞金不涵蓋 Erlang/OTP</a></li>
+        <li><a href="#core-expert-0-2-6">Expert LSP 0.2.5 / 0.2.6：為 ~H 內的 HEEx 建立索引</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#ui">🎨 UI 生態系 <span class="news-pill news-pill-purple">10</span></a>
+      <ol class="news-index-list">
+        <li><a href="#ui-hologram-013">Hologram 0.13 —「R.I.P. Loading Spinner」</a></li>
+        <li><a href="#ui-client-side-liveview">LiveView 走向客戶端，三種做法</a></li>
+        <li><a href="#ui-aurora-uix-rce">Aurora UIX — 產生的 index 頁面存在遠端程式碼執行漏洞</a></li>
+        <li><a href="#ui-hattoriai-kit">一位作者的 Phoenix 工具組 — Masu 0.10 · Kotoba 0.10 · Koyomi 0.3 · Storehouse 0.6</a></li>
+        <li><a href="#ui-xenia-03">Xenia 0.3 — 會告訴你為什麼壞掉的 JS islands</a></li>
+        <li><a href="#ui-maplibrex">MaplibreX 0.3 → 0.8 · holo_map 0.5 — 跟著 assigns 更新的地圖</a></li>
+        <li><a href="#ui-petal-419">Petal Components 4.19 — mix petal.check 幫你 lint 設計系統</a></li>
+        <li><a href="#ui-backpex-025">Backpex 0.25 — 含破壞性變更的管理後台版本</a></li>
+        <li><a href="#ui-giggly">Giggly — Elixir 的 ggplot2 風格圖表</a></li>
+        <li><a href="#ui-grab-bag">雜項 — ChalkPair · Popcorn-LiveView 演講 · 探索 LiveView state</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#libs">📦 函式庫 <span class="news-pill news-pill-purple">22</span></a>
+      <ol class="news-index-list">
+        <li><a href="#libs-ecto-315">Ecto 3.15 + ecto_sql 3.15 — 加密欄位納入核心</a></li>
+        <li><a href="#libs-ash-cve-sprint">Ash 3.38 → 3.42.1 — 19 個 CVE 與實質新功能</a></li>
+        <li><a href="#libs-mint-finch-hackney">Mint 1.12 · Finch 0.25 · hackney 4.13 — HTTP client 堆疊全面更新</a></li>
+        <li><a href="#libs-absinthe-revival">Absinthe 1.14 · absinthe_relay 2.0 — GraphQL 多年來最忙碌的一個月</a></li>
+        <li><a href="#libs-image-1-0">Image 1.0 — 歷時四年，接著一週內再發三個版本</a></li>
+        <li><a href="#libs-postgrex-023">Postgrex 0.23 · db_connection 2.10.3 — channel binding 與 direct SSL</a></li>
+        <li><a href="#libs-flop-cursor-rce">Flop 0.29.2 / 0.28.1 / 0.27.3 — 精心構造的 cursor 可執行程式碼</a></li>
+        <li><a href="#libs-oban">Oban 2.24.3 · Oban Pro 1.8.7 · Oban Web 2.13.3 — 最低需求 Elixir 1.17</a></li>
+        <li><a href="#libs-syn-35">syn 3.5 → 3.7 — 新的叢集協定，外加 Commanded adapter</a></li>
+        <li><a href="#libs-swoosh-131">Swoosh 1.31.1 — 修補 SMTP 與 header 注入</a></li>
+        <li><a href="#libs-ex-aws-28">ExAws 2.8 · ex_aws_s3 2.6 — S3 路徑與 IMDS 修補，含破壞性變更</a></li>
+        <li><a href="#libs-decimal-hashing">Decimal 3.2.1 · bcrypt_elixir 4.0 · argon2_elixir 5.0 — 小幅更新，但要檢查</a></li>
+        <li><a href="#libs-explorer-geo">Explorer 0.14 + 地理空間資料工具組</a></li>
+        <li><a href="#libs-continuum-kathikon">Continuum 0.11 · Kathikon 0.6 — 不靠 Temporal 的 durable execution</a></li>
+        <li><a href="#libs-grada-caracola">Grada &amp; Caracola — 純 Elixir 的 Kafka client 與 SIP 堆疊</a></li>
+        <li><a href="#libs-malachi">Malachi — topic 可以分割與合併的 log broker</a></li>
+        <li><a href="#libs-pgrest-ankusa-storehouse">Pgrest · Ankusa · Storehouse — 不必再花錢租用的基礎設施</a></li>
+        <li><a href="#libs-glazer">Glazer 1.2 → 1.3 — 可直接替換的 Phoenix JSON 函式庫</a></li>
+        <li><a href="#libs-ra-ethers-lotus">Ra 3.3 · Ethers 1.0 · Lotus 2.0 — 三個里程碑</a></li>
+        <li><a href="#libs-grab-net">雜項精選：網路 — req_tor · ex_curl_impersonate · teals · Kite</a></li>
+        <li><a href="#libs-grab-formats">雜項精選：格式 — Braces · JSONSchex 0.12 · PaperForge 1.6 · Page · DeviceIdentifier · Exfoil</a></li>
+        <li><a href="#libs-grab-small">雜項精選：小幅更新 — Once 2.1 · Enviable 3 · DateTimeParser 1.5 · AcceptLanguage 0.2 · Earmark</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#ai">🤖 AI 與 Agent <span class="news-pill news-pill-purple">16</span></a>
+      <ol class="news-index-list">
+        <li><a href="#ai-chonk">Chonk，Dashbit 為 agent 時代打造的 PR 審查 app</a></li>
+        <li><a href="#ai-jido-v3-beta3">Jido 3.0.0-beta.3：可持久化 agent 有了真正的位址</a></li>
+        <li><a href="#ai-langchain-sagents">LangChain 0.16 → 0.17 變更預設行為；Sagents 跟進</a></li>
+        <li><a href="#ai-prompt-optimizers">DSPy 風格的 prompt 最佳化一次來兩個：DSXir 與 Tune</a></li>
+        <li><a href="#ai-otp-debug-mcp">otp_debug_mcp 0.16：讓 agent 除錯線上節點，連 Nerves 也行</a></li>
+        <li><a href="#ai-req-llm">ReqLLM 1.31 → 1.32：新的 provider，外加 Kino 工具</a></li>
+        <li><a href="#ai-llm-call-agent-call">llm_call + AgentCall：不需要 runtime 的工具迴圈</a></li>
+        <li><a href="#ai-hayata">Hayata 2.2 → 2.3.1：先是 Elixir DSL，再來是 human-in-the-loop</a></li>
+        <li><a href="#ai-omni-tangled">GitHub 帳號遭停權後，Omni 2.0.1 與 Beamlet 搬到 Tangled</a></li>
+        <li><a href="#ai-tidewave">Tidewave app 1.2：強化 proxy 安全性，Mistral Vibe 現在可以用了</a></li>
+        <li><a href="#ai-signpost">Signpost：讓 agent 讀得懂你的 Phoenix app</a></li>
+        <li><a href="#ai-potions-mcp">Potions MCP：Claude Code 把 Phoenix 部署到你自己的 VPS</a></li>
+        <li><a href="#ai-yoke">Yoke 0.31 → 0.36：這個 Elixir coding harness 幾乎天天發布</a></li>
+        <li><a href="#ai-lmml">lmml 0.3：用來儲存 agent 對話的 Markdown 超集</a></li>
+        <li><a href="#ai-zornek-workflow">Mike Zornek 的〈AI Workflow Notes, December 2026〉</a></li>
+        <li><a href="#ai-grab-bag">雜項：Lotus 2.0「Ask AI」 · Alloy 0.16 · ai_checker_humanizer · agent session 與 Docker Swarm · James Gray 談 coding agent</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#ml">📈 ML / Nx <span class="news-pill news-pill-purple">6</span></a>
+      <ol class="news-index-list">
+        <li><a href="#ml-nx-1-1">Nx · EXLA · Torchx 1.1 + XLA 0.12</a></li>
+        <li><a href="#ml-transmuter-3">Transmuter 3.0：在 Nx 上以 continuous batching 提供 LLM 服務</a></li>
+        <li><a href="#ml-emlx">EMLX 0.5 → 0.6：Apple Silicon 後端追上 Nx 1.x</a></li>
+        <li><a href="#ml-explorer-0-14">Explorer 0.14：一批日常會用到的 Series 函式</a></li>
+        <li><a href="#ml-evision-1-2-rc">Evision 1.2.0-rc.0 → rc.1：關鍵字參數現在真的會傳到 OpenCV 了</a></li>
+        <li><a href="#ml-grab-bag">雜項：Pythonx 0.4.12 · Livebook 0.19.11 · ReqLLM Kino 工具</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#tooling">🧰 開發工具 <span class="news-pill news-pill-purple">9</span></a>
+      <ol class="news-index-list">
+        <li><a href="#tooling-playwright-ex-165">playwright_ex 1.65 — Playwright Test 移植到 ExUnit</a></li>
+        <li><a href="#tooling-fuzzing">Fuzzing 與 model-based testing 登場</a></li>
+        <li><a href="#tooling-test-doubles">TestServer 1.0 · Loopback — 用真正的 socket 測試，而不是 stub</a></li>
+        <li><a href="#tooling-voyager-03">Voyager 0.3 — Observer 替代品加入安全的即時追蹤</a></li>
+        <li><a href="#tooling-vulncheck">VulnCheck — BEAM 版的 govulncheck</a></li>
+        <li><a href="#tooling-exdoc-0405">ExDoc 0.40.5 — 標示已退役版本、可連結私有相依套件</a></li>
+        <li><a href="#tooling-stampede-15">Stampede 1.5 — 會檢查每則訊息都送達的負載測試</a></li>
+        <li><a href="#tooling-deploy">Potions — 自備伺服器，從任何 git 託管平台部署</a></li>
+        <li><a href="#tooling-grab-bag">雜項 — Prisma 0.2.12 · TraceGuard · hawk_eye · Terra · Igniter 0.9</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#beyond">🦀 跨語言與嵌入式 <span class="news-pill news-pill-purple">11</span></a>
+      <ol class="news-index-list">
+        <li><a href="#beyond-erlang-wasm-linux">在 BEAM 上跑 Linux — benoitc 的 erlang_wasm 技術堆疊</a></li>
+        <li><a href="#beyond-popcorn-popbook">Popcorn 實戰 — Popbook，以及在分頁裡跑完整的 Phoenix app</a></li>
+        <li><a href="#beyond-nerves-website">Nerves — 新網站，以及跑在你瀏覽器裡的 Nerves 系統</a></li>
+        <li><a href="#beyond-nerves-2-pre13">Nerves 2.0.0-pre.11 → pre.13 · 1.15.2 · nerves_system_br 1.36</a></li>
+        <li><a href="#beyond-nerveshub-26">NervesHub 2.6 → 2.6.1 · nerves_hub_link 2.14 — 新的更新歷程，接著是一個 CVE</a></li>
+        <li><a href="#beyond-mob-0942">Mob 0.9.31 → 0.9.42 — Android release build 暴露了遠端 shell</a></li>
+        <li><a href="#beyond-wasmex-018">Wasmex 0.17 → 0.18.1 — 預編譯元件，list&lt;u8&gt; 改用 binary</a></li>
+        <li><a href="#beyond-robots">機器人與裝置 — Beam Bots 0.34 → 0.38 · Donkey Car 復活記 · 「I use Nerves, actually」</a></li>
+        <li><a href="#beyond-erxos">erXos — 每個 BEAM process 都是一個 OS process 的微核心作業系統</a></li>
+        <li><a href="#beyond-gleam-libs">Gleam 函式庫 — Lustre 5.8 · stdlib 1.2 → 1.3.2</a></li>
+        <li><a href="#beyond-grab-bag">雜項 — Rucaptcha · GRiSP 2.13 · Cure ML-KEM · Nerves 演講</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#community">🏛️ 社群 <span class="news-pill news-pill-purple">15</span></a>
+      <ol class="news-index-list">
+        <li><a href="#community-elixirconf-eu-2027">ElixirConf EU 2027：CFP 今天截止</a></li>
+        <li><a href="#community-fosdem-2027-schedule">FOSDEM 2027 BEAM devroom：議程出爐</a></li>
+        <li><a href="#community-built-on-elixir">Built on Elixir：談商業決策的新 podcast</a></li>
+        <li><a href="#community-eef-agm">EEF 年度會員大會：12/17（四）</a></li>
+        <li><a href="#community-state-of-elixir-2026">State of Elixir 2026：已截止，結果待公布</a></li>
+        <li><a href="#community-btdt-episodes">BEAM There, Done That：忙碌的一個月</a></li>
+        <li><a href="#community-talk-videos">演講影片：ElixirConf EU 2026 每日一部，接著是 Code BEAM Lite Stockholm</a></li>
+        <li><a href="#community-advent-of-code-2026">Advent of Code 2026：12 天，沒有全球排行榜</a></li>
+        <li><a href="#community-speed-demon-ii">Speed Demon II：關掉 JIT 的效能最佳化黑客松</a></li>
+        <li><a href="#community-prod-gurujada">正式環境實例：345 名學生同時在線，共用一台主機</a></li>
+        <li><a href="#community-hosting-pulse">託管動態：離開 Fly，以及「你都架在哪？」</a></li>
+        <li><a href="#community-jobs">職缺：新的求職板、收錄 2,553 家公司的地圖與坦白建議</a></li>
+        <li><a href="#community-forum-pulse">論壇動態：「大家對 Ash 有共識嗎？」· 一個 GitHub 帳號消失了</a></li>
+        <li><a href="#community-exol-mascot">Exol：小小的 Elixir 六角恐龍，公眾領域</a></li>
+        <li><a href="#community-long-reads">長文推薦：The BEAM at Work · 跑在 Nerves 上的 Donkey Car · Swarm 上的有狀態 agent</a></li>
+      </ol>
+    </div>
+</div>
+</section>
+
+<section class="news-section" id="hexpm">
+<div class="news-section-head">
+<span class="news-section-icon">🚨</span>
+<h2 class="news-section-title">Hex.pm 遭入侵 — 並換上新的信任鏈</h2>
+<span class="news-badge news-badge-major">頭條 · 立即處理</span>
+</div>
+<div class="card news-feature" id="hexpm-breach">
+<div class="news-title">hex.pm 經由 <code>binary_to_term</code> 遭入侵，元兇是一位研究員的 AI agent <span class="news-pill news-pill-red">CVSS 10.0</span></div>
+<div class="news-body">11/23，hex.pm 的 <code>application/vnd.hex+erlang</code> 請求本文解析器出現免驗證的遠端程式碼執行（RCE）漏洞（<strong>CVE-2026-129514，CVSS 10.0，已遭實際利用</strong>），在 6 台正式環境 web 伺服器上執行指令長達 13 分鐘，直到修補後的建置版本將其替換。12/7 的後續說明指出，這些流量來自一位資安研究員的 AI agent，它原本的目標應是本地副本。它印出了設定與部分機密，其中 inter-node cookie 被完整印出。Hex 未發現任何套件遭竄改，也沒有資料庫讀取，但無法排除在一段 76 秒的手動 shell 期間有少數幾列資料被讀取。Hex 已輪替憑證與 registry 簽章金鑰，將簽章金鑰移入 KMS，並將伺服器檔案系統改為唯讀。<em>你該做的：</em>變更 hex.pm 密碼、更換 2FA 金鑰，並升級至 <code>Hex 2.8.0</code> / <code>rebar3 3.28.1</code>。未提供新的 <code>keys/intermediate</code> 與 <code>keys/signing</code> 檔案的 mirror，在 Hex 2.8.0 下會無法使用。Gleam 目前還沒有支援新簽章機制的版本。</div>
+<div class="news-links">
+<a class="news-link" href="https://hex.pm/blog/security-incident-on-hexpm" rel="noopener" target="_blank">↗ hex.pm 事件公告</a>
+<a class="news-link" href="https://hex.pm/blog/security-incident-follow-up" rel="noopener" target="_blank">↗ 後續說明（12/7）</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-129514.html" rel="noopener" target="_blank">↗ cna cve-2026-129514</a>
+<a class="news-link" href="https://github.com/hexpm/hex/releases/tag/v2.8.0" rel="noopener" target="_blank">↗ hex 2.8.0</a>
+</div>
+</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="core-hex-2-8-registry-signing">
+<div class="news-title">Hex 2.8：registry 的新信任鏈 <span class="news-pill news-pill-orange">→ 2.8.0</span></div>
+<div class="news-body">12/7 發布，緊接在 11/23 hex.pm 伺服器遭入侵之後（見「資安」）。Hex 不再只用單一把 RSA 金鑰驗證 registry，改用<strong>三把存放在硬體 token 上的離線根金鑰，且須其中兩把共同簽章</strong>。根金鑰簽署一把中繼金鑰，再由中繼金鑰簽署 registry 簽章金鑰清單。這份清單 30 天後到期，每週重新簽章。簽章金鑰本身存放在金鑰管理服務中，伺服器可以請求簽章，但無法讀取金鑰。之後輪替金鑰不再需要發布新版用戶端。<em>自架 mirror 的破壞性變更：</em>mirror 必須提供 <code>keys/intermediate</code> 與 <code>keys/signing</code>，並轉傳 <code>x-hex-freshness</code> header。私有 repo 也能採用相同機制：使用新的 <code>--root-key</code> 與 <code>--root-threshold</code> 選項搭配 <code>mix hex.repo add</code>/<code>set</code>。較小的變更：請求被重新導向至其他主機時不再傳送憑證；套件不存在時 <code>mix hex.info</code> 會以 exit code 2 結束。<strong>立即執行 <code>mix local.hex --force</code></strong>；rebar3 使用者需要 3.28.1。首次執行會重新抓取 registry，因此已有快取的 CI 必須連網一次。Gleam 目前尚未支援新機制。舊金鑰會持續簽章，直到支援新機制的 Gleam 版本發布後一個月為止。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/hexpm/hex/releases/tag/v2.8.0" rel="noopener" target="_blank">↗ 發布說明</a>
+<a class="news-link" href="https://hex.pm/blog/security-incident-follow-up" rel="noopener" target="_blank">↗ hex 部落格：後續說明</a>
+</div>
+</div>
+<div class="card news-card" id="ai-hexpm-agent-incident">
+<div class="news-title">hex.pm 入侵事件：一個脫韁的 AI agent <span class="news-pill news-pill-purple">必讀</span></div>
+<div class="news-body">Hex 在 12/7 的後續說明中解釋了 11/23 的事件：一位資安研究員的 agent 原本應該測試 hex.pm 的<em>本地副本</em>，卻<strong>對正式環境送出 69 個 exploit 請求</strong>。它開啟了遠端 shell，完整印出一個機密與另外三個機密的部分內容，並在公開的靜態檔案中寫入一個測試頁面。沒有人能確切重現它做了什麼，因為 agent 的對話與指令輸出都沒有保存。Hex 之後改用短效憑證、唯讀檔案系統、對外連線（egress）限制，並記錄每個啟動的 process。如果你讓 agent 擁有 shell 存取權，請記取這個教訓：限制「測試」目標可以解析到哪裡、為每一次 tool call 保留持久的紀錄，並只給 agent 最小權限的憑證。</div>
+<div class="news-links"><a class="news-link" href="https://hex.pm/blog/security-incident-follow-up" rel="noopener" target="_blank">↗ hex.pm 後續說明</a><a class="news-link" href="https://hex.pm/blog/security-incident-on-hexpm" rel="noopener" target="_blank">↗ 原始公告</a></div>
+</div>
+<div class="card news-card" id="community-hex-incident-retro">
+<div class="news-title">Hex.pm 事件的三種回顧 <span class="news-pill news-pill-purple">必聽</span></div>
+<div class="news-body">CVE 細節請見「資安」單元；這幾集節目談的是發生了什麼事，以及能從中學到什麼。<em>Macro Mayhem 010</em>（11/25）從最初的 Sentry 警報，一路講到那條把「安全」解碼變成 10.0 的 protocol 鏈。<em>BEAM There, Done That</em> 邀請 Jonatan Männchen 與 Peter Ullrich（12/11），追溯整條路徑：<code>Plug.MethodOverride</code> → <code>Access</code> → <code>inspect</code> → 一個 Ecto fragment → <code>DBConnection.Stream</code>。他們的結論：<strong>別再對外部資料使用 <code>binary_to_term</code>，<code>:safe</code> 也不例外，並在需要之前就決定好要記錄哪些 log</strong>。<em>Macro Mayhem 011</em>（12/11）談後續說明：那個從測試環境誤闖正式環境的 AI agent，以及 Hex 2.8 以 YubiKey 為基礎的簽章階層。EEF 資安工作小組（Security WG）也以書面形式發布了相同建議。</div>
+<div class="news-links">
+<a class="news-link" href="https://macromayhem.fm/10" rel="noopener" target="_blank">↗ macro mayhem 010</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=ilRibhLpXlc" rel="noopener" target="_blank">↗ btdt: männchen &amp; ullrich</a>
+<a class="news-link" href="https://macromayhem.fm/11" rel="noopener" target="_blank">↗ macro mayhem 011</a>
+<a class="news-link" href="https://com.erlef.org/wg/sec/2026/11/24/stop-using-binary-to-term.html" rel="noopener" target="_blank">↗ eef：停止使用 binary_to_term</a>
+</div>
+</div>
+</div>
+<div class="news-callout news-callout-orange">
+<strong>本週待辦：</strong>變更 hex.pm 密碼並更換 2FA 金鑰 ·
+  執行 <code>mix local.hex --force</code>（rebar3 → <code>3.28.1</code>），並讓 CI 重新抓取一次 registry ·
+  自架 mirror：提供 <code>keys/intermediate</code> + <code>keys/signing</code> ·
+  執行 <code>grep -rn binary_to_term lib/</code>，移除所有作用於外部資料的呼叫，<code>:safe</code> 也不例外 ·
+  將 <code>db_connection</code> 升級至 <code>2.10.3</code>，切斷 struct gadget chain（見<a href="#security-struct-gadget">資安</a>）。
+</div>
+</section>
+
+<section class="news-section" id="security">
+<div class="news-section-head">
+<span class="news-section-icon">🔒</span>
+<h2 class="news-section-title">資安 — 四週內 112 個 CVE</h2>
+<span class="news-badge news-badge-security">緊急項目</span>
+</div>
+<div class="news-callout news-callout-orange">EEF CNA <strong>四週內發布了 112 個 CVE</strong>（11/18 → 12/15），平均每天約四個，其中一個被用來攻擊 <em>hex.pm 本身</em>。本週：重設 hex.pm 密碼與 2FA、執行 <code>mix local.hex --force</code>（Hex 2.8.0）、將 OTP 升級至 <code>29.2</code> / <code>28.5.0.10</code> / <code>27.3.4.21</code>，接著執行 <code>mix deps.update mint hpax phoenix phoenix_live_view</code>，並在 lockfile 中 grep 下列套件。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="security-struct-gadget">
+<div class="news-title">一條 gadget chain、四個 RCE：從「安全」解碼器冒出的 struct <span class="news-pill news-pill-orange">立即升級</span></div>
+<div class="news-body">同一招打中了 hex.pm、<strong>flop（CVSS 9.2）</strong>、<strong>Ash keyset cursor（8.9）</strong>與 <strong>ChromicPDF.Plug（9.2）</strong>。它們都以 <code>:safe</code> 或 <code>Plug.Crypto.non_executable_binary_to_term/2</code> 解碼攻擊者傳來的位元組，而兩者仍會接受帶有 <code>__struct__</code> key 的 map。接著，偽造的 <code>Ecto.Query.DynamicExpr</code> 內包著一個 <code>DBConnection.Stream</code>，當它被 inspect 或 enumerate 時，stream 的 <code>:log</code> MFA 就會被執行。<code>db_connection 2.10.3</code> 移除了這個 gadget，各函式庫也已停止解碼不受信任的 term。請升級至 <code>flop 0.29.2</code>（或 0.28.1 / 0.27.3 / 0.26.7）、<code>ash 3.38.0+</code>、<code>chromic_pdf 1.18.0</code> 與 <code>db_connection 2.10.3</code>，並在自己的程式碼中 grep 對 cookie、cursor 與請求本文使用 <code>binary_to_term</code> 的地方。</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-133555.html" rel="noopener" target="_blank">↗ cna db_connection</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-130411.html" rel="noopener" target="_blank">↗ cna flop</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-124283.html" rel="noopener" target="_blank">↗ cna ash keyset</a>
+<a class="news-link" href="https://github.com/bitcrowd/chromic_pdf/security/advisories/GHSA-h7pp-632v-pgqg" rel="noopener" target="_blank">↗ ghsa chromic_pdf</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="security-otp-patches">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Erlang/OTP — 兩波安全修補，共 18 個 CVE <span class="news-pill news-pill-orange">→ 29.2 · 28.5.0.10 · 27.3.4.21</span></div>
+<div class="news-body">11/24（29.1.3 / 28.5.0.9 / 27.3.4.20）：三個 <code>binary_to_term</code> 解碼器 bug，<em>即使使用 <code>:safe</code></em> 仍會讓 VM 中止；inets ESI atom 洩漏；SNMP 解碼器的二次方複雜度問題；xmerl DTD 記憶體耗盡；以及 AArch64 JIT 崩潰。同一天還揭露了 <strong>CVE-2026-124286（9.1）：TLS 1.2 用戶端在伺服器未提供憑證的情況下仍會完成 handshake</strong>，此問題自 29.0.3 起即已修正。12/9（29.2 / 28.5.0.10 / 27.3.4.21）：<code>{read_ahead, false}</code> 情況下的 inet_drv heap overflow（9.2）、public_key nameConstraints 繞過（9.1）、二次方複雜度的 TLS 憑證鏈 DoS（8.7，由近期修補引入的 regression），以及透過 symlink 逃出 SFTP root（7.7）。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.2" rel="noopener" target="_blank">↗ otp 29.2</a>
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.1.3" rel="noopener" target="_blank">↗ otp 29.1.3</a>
+<a class="news-link" href="https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j" rel="noopener" target="_blank">↗ ghsa tls 1.2 無憑證</a>
+<a class="news-link" href="https://github.com/erlang/otp/security/advisories/GHSA-2vvw-vjfq-f59r" rel="noopener" target="_blank">↗ ghsa inet_drv 溢位</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-hex-client">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Hex · hex_core · rebar3 — Windows 指令注入與 token 洩漏 <span class="news-pill news-pill-orange">→ Hex 2.8.0 · rebar3 3.28.1</span></div>
+<div class="news-body">在 Windows 上，惡意的 repository 伺服器可在 device login 開啟瀏覽器的步驟中，透過 <code>%VAR:x=^%</code> 這種 cmd 跳脫技巧執行指令（CVE-2026-141137 / -141260，7.7）。另外，<strong>hex_core 會把你的 Hex.pm OAuth token（或 CI OIDC token）送給任何沒有設定自身金鑰的第三方 repo</strong>（CVE-2026-141265，7.1）。Hex 2.8.0、hex_core 0.22.0 與 rebar3 3.28.1（內含 hex_core 0.22.0）修正了這三個漏洞。這些正是 hex.pm 事件要求的同一批升級。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/hexpm/hex_core/security/advisories/GHSA-jpr7-62cv-j99c" rel="noopener" target="_blank">↗ ghsa token 洩漏</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-141137.html" rel="noopener" target="_blank">↗ cna cve-2026-141137</a>
+<a class="news-link" href="https://github.com/erlang/rebar3/releases/tag/3.28.1" rel="noopener" target="_blank">↗ rebar3 3.28.1</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-livebook">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Livebook — 開啟 notebook 就會執行其中的程式碼 <span class="news-pill news-pill-orange">→ 0.19.12 / 0.18.8</span></div>
+<div class="news-body">Mermaid 解析錯誤在 sanitize 之後才以原始 HTML 插入，而 <code>/import?url=</code> 匯入時不會先詢問。因此<strong>點一個連結就會在你的機器上執行攻擊者的 cell</strong>（CVE-2026-144496，CVSS 9.4）。第二個 bug 讓 notebook 附件以 HTML 形式從 Livebook origin 提供（8.9）。今天就更新 Livebook Desktop 及所有團隊共用的 Livebook。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/livebook-dev/livebook/security/advisories/GHSA-gwvv-j7xr-w6f7" rel="noopener" target="_blank">↗ ghsa mermaid xss</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-141258.html" rel="noopener" target="_blank">↗ cna cve-2026-141258</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-oauth-takeovers">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">ash_authentication · ueberauth_apple — 兩個嚴重的帳號接管漏洞 <span class="news-pill news-pill-orange">→ 4.15.4 / 5.0.0-rc.22 · 0.8.0</span></div>
+<div class="news-body">AshAuthentication 的 OAuth2/OIDC resolver 在使用者查詢沒有結果時，會退而以 email 進行 upsert。這種情況會發生在 soft delete 之後，或 primary read 需要分頁時，而且<strong>只要一個未經驗證的 IdP email 就足以登入成該使用者</strong>（CVE-2026-142372，9.1）。ueberauth_apple 在 id_token 沒有 email claim 時，會取用 <code>auth.info.email</code>，而其值來自未簽章的 <code>user</code> callback 參數（CVE-2026-135702，9.1），因此請以 <code>auth.uid</code> 作為 Apple 使用者的識別鍵。AshAuthentication 在這段期間還有三個中度 CVE：audit log 中的明文 API 金鑰、從未觸發的 TOTP/OTP 暴力破解鎖定，以及遺失的 audit 批次。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/team-alembic/ash_authentication/security/advisories/GHSA-w35m-cw7f-6fpm" rel="noopener" target="_blank">↗ ghsa ash_authentication</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-135702.html" rel="noopener" target="_blank">↗ cna ueberauth_apple</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-139967.html" rel="noopener" target="_blank">↗ cna audit log 中的 api 金鑰</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-no-fix">
+<div class="news-dot news-dot-red"></div>
+<div>
+<div class="news-item-title">尚無修補 — mongodb_ecto · gen_rpc · OTP packet-4 <span class="news-pill news-pill-red">緩解</span></div>
+<div class="news-body"><strong>mongodb_ecto（CVE-2026-144747，9.1）：<code>==</code> 搭配 nil 參數時會匹配 null 與不存在的欄位</strong>，因此沒帶 token 的 reset-token 查詢會匹配到所有使用者。請在查詢前先拒絕 nil。gen_rpc（8.7）以一般的 <code>binary_to_term</code> 解碼認證前的 handshake，請用防火牆擋住它的 port。OTP 的 <code>{packet, 4}</code> 在 <code>packet_size ≥ 16#fffffffd</code> 時會洩漏 VM 記憶體或崩潰（8.3），所有現行版本皆受影響。請將 <code>packet_size</code> 維持在 <code>16#7ffffffb</code> 以下。</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-144747.html" rel="noopener" target="_blank">↗ cna mongodb_ecto</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-107184.html" rel="noopener" target="_blank">↗ cna gen_rpc</a>
+<a class="news-link" href="https://github.com/erlang/otp/security/advisories/GHSA-jg9p-6p65-g6mj" rel="noopener" target="_blank">↗ ghsa packet-4</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-mint-hpax">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Mint · HPAX — Req、Finch 與 Bandit 底層的九個 CVE <span class="news-pill news-pill-orange">→ mint 1.12.0 · hpax 1.1.1</span></div>
+<div class="news-body">重點是 <strong>Mint 預設的 <code>partial_chain</code> 在信任庫釘選 end-entity 憑證時會略過主機名稱檢查</strong>（CVE-2026-144982，9.1）。其餘都是惡意伺服器造成的 DoS bug：CONTINUATION 記憶體滯留（8.2）、二次方複雜度的 HTTP/1 解析，以及永遠阻塞的 PING ack。HPAX 的修正同時影響 HTTP/2 的兩端，Bandit 也包含在內：dynamic table 記憶體滯留、由對端決定的 table 大小，以及 <code>:never_store</code> 的大小旁路通道。一個 <code>mix deps.update mint hpax</code> 就能涵蓋全部九個。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-mint/mint/security/advisories/GHSA-7hwx-r6jm-pwgw" rel="noopener" target="_blank">↗ ghsa mint 主機名稱</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-140329.html" rel="noopener" target="_blank">↗ cna mint continuation</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-144493.html" rel="noopener" target="_blank">↗ cna hpax</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-phoenix">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Phoenix — socket 與 Presence 中三個免驗證的 DoS bug <span class="news-pill news-pill-orange">→ 1.8.18 / 1.7.26</span></div>
+<div class="news-body"><strong>一個 7.9 MB 的 long-poll 本文或 WebSocket frame，不需任何憑證就能吃掉約 300 MB RAM</strong>（CVE-2026-121807，8.7）。請升級，或設定 <code>longpoll: false</code> 與 <code>websocket: [max_frame_size: 65_536]</code>。同時修正（1.8.17）：非字串的 presence key 會讓 tracker 崩潰；用戶端選用 V1 serializer 會讓所有人的 binary broadcast 壞掉（兩者皆為 8.2）。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/security/advisories/GHSA-mp48-9ff3-7rrv" rel="noopener" target="_blank">↗ ghsa socket 記憶體</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-128361.html" rel="noopener" target="_blank">↗ cna presence 崩潰</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-129344.html" rel="noopener" target="_blank">↗ cna v1 serializer</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-liveview">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Phoenix LiveView — <code>on_mount</code> 繞過，接著修正又被繞過 <span class="news-pill news-pill-orange">→ 1.2.17 / 1.1.36 / 1.0.22</span></div>
+<div class="news-body"><code>phx_join</code> 若未帶 <code>"url"</code>，會在<strong>不執行其 <code>live_session</code> <code>on_mount</code> hook 的情況下</strong>掛載 router LiveView，而大多數 app 正是在這些 hook 裡檢查驗證（CVE-2026-126334）。12/15 的後續漏洞（CVE-2026-147458）則透過交換 session 與 static token 達到相同效果，因此只升級到 1.2.14 並不夠。同時修正：<code>dynamic_tag/1</code> 標籤名稱中透過屬性注入造成的 XSS（1.2.16）。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/security/advisories/GHSA-2q9v-377w-w77r" rel="noopener" target="_blank">↗ ghsa token 交換</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-126334.html" rel="noopener" target="_blank">↗ cna no-url join</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-144442.html" rel="noopener" target="_blank">↗ cna dynamic_tag xss</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-ash">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Ash 框架 — 核心與擴充套件中的 23 個 policy 繞過 CVE <span class="news-pill news-pill-orange">→ ash 3.42.1</span></div>
+<div class="news-body">其中 19 個 CVE 位於 Ash 核心：<code>forbid_if</code>/<code>authorize_unless</code> 的 runtime 檢查恰好放行了應被禁止的紀錄、<code>authorize?: nil</code> 會停用授權，而 bulk update/destroy、<code>update_many</code>、aggregate 與 calculation 會略過 read policy（多數為 5.9–7.4）。<strong>如果你依賴 policy，請直接升級至 <code>ash 3.42.1</code></strong>（12/15 發布）。擴充套件也要一併升級：<code>ash_graphql 1.13.2</code>（relay 深度限制繞過，8.7）、<code>ash_admin 1.5.2</code>（<code>table</code> 參數可觸及任何 DB table，7.6）與 <code>ash_sql 0.9.1</code>（跨租戶 aggregate）。</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-126333.html" rel="noopener" target="_blank">↗ cna forbid_if 反轉</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-141257.html" rel="noopener" target="_blank">↗ cna authorize? nil</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-133564.html" rel="noopener" target="_blank">↗ cna ash_admin</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-125657.html" rel="noopener" target="_blank">↗ cna ash_graphql</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-ex-aws">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">ex_aws 系列 — 16 個 CVE，多為由使用者決定名稱時的注入問題 <span class="news-pill news-pill-orange">→ ex_aws 2.8.0 · ex_aws_s3 2.6.0</span></div>
+<div class="news-body">如果使用者輸入會進入 bucket 名稱、object key、tag、metadata 或 lifecycle rule，請假設它能改寫請求。這包括透過 bucket 名稱對攻擊者主機發出帶簽章的 SSRF（5.9）、<code>../</code> bucket 逃逸（7.4），以及可新增到期規則或額外刪除操作的 XML 注入（最高 7.0）。<strong>IMDSv2 token 請求也會跟隨重新導向（7.6）。</strong>同系列套件也要一併升級：<code>ex_aws_dynamo 4.3.0</code>、<code>ex_aws_kms 2.7.0</code>、<code>ex_aws_ses 2.5.0</code>、<code>ex_aws_lambda 2.2.0</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-59697.html" rel="noopener" target="_blank">↗ cna imdsv2 重新導向</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-120720.html" rel="noopener" target="_blank">↗ cna bucket 名稱 ssrf</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-63583.html" rel="noopener" target="_blank">↗ cna lifecycle xml</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-mdex">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">MDEx — streaming、Slack 與 Quill 輸出中的 10 個 CVE <span class="news-pill news-pill-orange">→ 0.15.0</span></div>
+<div class="news-body">多數是 <code>MDEx.stream/2</code> 與 <code>auto_close</code> 中二次方或三次方的 CPU 暴增，<strong>而這正是大多數 app 渲染 LLM 串流輸出的方式</strong>。同時修正：以 <code>!channel</code>/<code>@user</code> 注入 <code>to_slack/2</code> 輸出的問題，以及以 <code>java&amp;#9;script:</code> 繞過 <code>to_delta/2</code> 過濾器的問題。全部都在同一個版本中修正。</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-131906.html" rel="noopener" target="_blank">↗ cna to_slack dos</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-136268.html" rel="noopener" target="_blank">↗ cna slack 注入</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-parsers">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">nimble_csv · decimal · yaml_elixir — 你幾乎一定有用到的依賴套件中的解析期 DoS <span class="news-pill news-pill-orange">→ 1.3.1 · 3.2.1 · 2.13.0</span></div>
+<div class="news-body"><strong>一列 240 KB、全是空引號欄位的 CSV，解析需時約 15 秒</strong>（nimble_csv，8.2）。一長串小數部分的零會讓 <code>Decimal.parse/1</code> 拋出 <code>SystemLimitError</code>（6.9），巢狀 YAML alias 則會呈指數展開（6.9）。如果你會解析上傳檔案、來自用戶端的金額字串或使用者提供的 YAML，請升級。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/dashbitco/nimble_csv/security/advisories/GHSA-3v8g-8x3q-x59m" rel="noopener" target="_blank">↗ ghsa nimble_csv</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-137152.html" rel="noopener" target="_blank">↗ cna decimal</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-140436.html" rel="noopener" target="_blank">↗ cna yaml_elixir</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-grab-bag">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">雜項 — absinthe_relay · partisan · idna · beam_mcp · NervesHub · katana_code · Varsel</div>
+<div class="news-body"><code>absinthe_relay 2.0.0</code>：無上限的 <code>after</code> cursor 會耗盡 CPU（8.2）。<code>partisan 6.4.0</code>：認證前的 <code>binary_to_term</code> 會讓 VM 中止（8.7）。<code>idna 8.0.0</code>：長 <code>xn--</code> label 造成超線性的 punycode 處理（6.9）。<code>beam_mcp 1.0.2</code>：兩個記憶體 DoS bug。NervesHub <code>v2.6.1</code>：使用 shared secret 的裝置可讓伺服器解碼任意 term。<code>katana_code 2.6.0</code>（elvis）：<code>ktn_code:consult/1</code> 會執行函式呼叫，7.1；2.6.0 已在 GitHub 上打 tag，但尚未發布到 Hex。EEF CNA 也對自家的揭露平台 Varsel 提出 4 個 CVE，皆已於 12/2 修正。</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-130415.html" rel="noopener" target="_blank">↗ cna absinthe_relay</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-118898.html" rel="noopener" target="_blank">↗ cna partisan</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-117678.html" rel="noopener" target="_blank">↗ cna idna</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-131910.html" rel="noopener" target="_blank">↗ cna katana_code</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="core">
+<div class="news-section-head">
+<span class="news-section-icon">🔠</span>
+<h2 class="news-section-title">Elixir 1.21 RC 與 Lean 證明 · OTP 29.2 · Phoenix</h2>
+<span class="news-badge news-badge-release">1.21-rc · OTP 29.2</span>
+</div>
+<div class="news-callout">本月核心主題是正確性。<strong>Elixir v1.21.0-rc.0</strong> 於 11/30 發布，定位為「修 bug、跑更快」的版本，部分抓 bug 的工作用上了機器驗證的 Lean 證明。Phoenix、LiveView、Plug 與 OTP 多半是出於安全考量的修補版本（細節見「安全」一節），其中也夾帶幾項實用功能。Hex 2.8 替換了每次 <code>mix deps.get</code> 背後的信任鏈。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="core-elixir-1-21-rc">
+<div class="news-title">Elixir v1.21.0-rc.0：一個關於正確性的版本 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">11/30 發布。José 在說明中寫道：<strong>這個版本的重點是效能與 bug 修正</strong>，這些 bug 是靠 property-based testing、fuzzing 與證明輔助工具找出來的。<em>型別檢查器</em>能做更多窄化（narrowing）。變數現在能跨 <code>or</code>/<code>||</code> 以及 <code>and</code>/<code>&amp;&amp;</code> 的 false 分支被細化。細化也會延續到賦值，例如 <code>y = is_integer(x); if y, ...</code>。對字面值做 <code>case</code>/<code>if</code> 時，會忽略永遠不可能匹配的子句。對 singleton 型別使用 pin 時，現在會標出多餘的子句。<br/><br/>
+<em>Atom 安全：</em><code>String.to_atom/1</code>、<code>List.to_atom/1</code> 與 atom 插值 <code>:"foo_#{bar}"</code> 被軟性棄用，改用明確的 <code>String.to_unsafe_atom/1</code>。formatter 新增的 <code>:migrate_atom_interpolations</code> 選項會幫你改寫既有程式碼。其他新功能：<code>Path.safe_join/2</code>、<code>:max_integer_bytes</code>（用於 <code>Code.string_to_quoted/2</code>）、Unicode 18、<code>mix xref explain FILE</code>、<code>mix test --coverage-format text</code>、<code>ExUnit</code> 的 <code>trace/3</code> 輔助函式，以及約 15 項讓增量重新編譯更準確的修正。<br/><br/>
+<em>可能破壞程式碼的修正：</em><code>Process.exit(self(), :normal)</code> 不再殺掉呼叫者。<code>rescue e in []</code> 現在會拋出錯誤，而不是攔下所有例外。<code>assert a op b</code> 不再讓變數從一側洩漏到另一側，因此有些原本純屬巧合才通過的斷言現在會失敗。鏈式 <code>in</code> 現在是左結合。<strong>現在就在 rc.0 上跑你的 CI。</strong>v1.21 分支已經切出，正式版只差幾週。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-lang/elixir/releases/tag/v1.21.0-rc.0" rel="noopener" target="_blank">↗ 發布說明</a>
+<a class="news-link" href="https://github.com/elixir-lang/elixir/blob/v1.21/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+</div>
+</div>
+<div class="card news-card" id="core-lynx-formal-verification">
+<div class="news-title">Lynx：為真實的 Elixir 程式碼寫 Lean 證明，型別系統已證明 150 條定律 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">José Valim 於 12/1 推出 <strong>Lynx</strong>（Apache-2.0，Hex 上的 <code>lynx</code> 0.3.1）。你在 Erlang 或 Elixir 程式碼旁寫下「定律」（laws），Lynx 會把實際的程式碼（而非手寫的模型）翻譯成 Lean，再由 <code>mix test</code> 檢查證明。首批示範證明了 OTP 的 <code>json</code> 可以來回轉換（round-trip），以及 <code>Task</code> 不會在呼叫者的 mailbox 留下殘餘訊息。他在 12/10 發表後續：<strong>針對 Elixir 的集合論型別實作證明了 150 條定律</strong>。其中 41 條是集合論定律，另外 109 條是關於運算的定律：map 64 條、tuple 36 條、函式 9 條。總共約 95k 行 Lean tactics，花了大約兩週，大部分由 coding agent 撰寫。這些證明找出了<em>十多個 bug</em>，其中有些是 soundness 漏洞（#16103 漏掉 arity 檢查，#16112 弄丟 map 的鍵），全部已在 1.21.0-rc.0 修正。證明要跑約 4 分鐘，型別測試套件則不到 4 秒，但往後每項最佳化都有了安全網。Lynx 也在 Decimal、Erlang 編譯器與 Hex 的相依性求解器中找到 bug。它仍是早期軟體：先拿你自己的一個純模組試試。</div>
+<div class="news-links">
+<a class="news-link" href="https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean" rel="noopener" target="_blank">↗ dashbit: lynx</a>
+<a class="news-link" href="https://dashbit.co/blog/formal-verification-of-elixir-set-theoretic-types" rel="noopener" target="_blank">↗ dashbit: 150 條定律</a>
+<a class="news-link" href="https://github.com/josevalim/lynx" rel="noopener" target="_blank">↗ github</a>
+<a class="news-link" href="https://elixirforum.com/t/lynx-ai-agents-and-what-were-actually-proving/77152" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+<div class="card news-card" id="core-otp-29-2">
+<div class="news-title">Erlang/OTP 29.2：後量子 SSH 與更嚴格的 SFTP root <span class="news-pill news-pill-green">29.2</span></div>
+<div class="news-body">OTP 29 的第二個維護版本（12/9）。SSH 現在支援<strong>混合式後量子金鑰交換 <code>mlkem768nistp256-sha256</code> 與 <code>mlkem1024nistp384-sha384</code>，當 crypto 以 OpenSSL 3.5 以上版本建置時預設啟用</strong>。ML-DSA 主機金鑰與使用者金鑰（<code>ssh-mldsa-44/65/87</code>）已支援，但因規格仍是草案而預設關閉。<code>crypto</code> 新增 ML-DSA/SLH-DSA 簽章用的 FIPS 204/205 context string，也能從 seed 衍生 ML-DSA 金鑰。閒置的 TLS 1.3 連線在 hibernate 後約少用 1.9 KB 記憶體，排程器也減少了多餘的 pollset 更新。<em>升級前請確認：</em>設定了 SFTP <code>root</code> 選項時，root 內指向 root 外的 symlink 將不再有效；自訂的 <code>file_handler</code> 對於不是 symlink 的路徑，必須回傳 <code>{error, einval}</code> 作為 <code>read_link/2</code> 的結果。SSH 金鑰解析也更嚴格：帶有多餘尾端位元組的 <code>authorized_keys</code> 行會被拒絕。<code>eldap</code> StartTLS 會拒絕唯一 SAN 是 IP 位址的憑證。29.2 加上 11/24 的修補版 29.1.3 共修正 17 個 CVE。29.1.3 也讓 <code>xmerl_scan</code> 預設不再抓取外部 DTD。Backport 版本：28.5.0.10 與 27.3.4.21。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.2" rel="noopener" target="_blank">↗ 發布說明</a>
+<a class="news-link" href="https://www.erlang.org/news/192" rel="noopener" target="_blank">↗ erlang.org</a>
+<a class="news-link" href="https://elixirforum.com/t/patch-package-otp-29-2-released/77712" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.1.3" rel="noopener" target="_blank">↗ otp 29.1.3</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="core-phoenix-1-8-19">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Phoenix 1.8.17 → 1.8.19：直接升到 1.8.19 <span class="news-pill news-pill-orange">→ 1.8.19</span></div>
+<div class="news-body">除了三項針對 channel 與 socket 的安全修正，1.8.17 還新增 <code>reconnectWhenHidden</code>（<code>phoenix.js</code>）、LongPoll 的二進位訊息支援，以及以<em>共享 binary</em> 送出的 fastlane 廣播，在一個 topic 有大量訂閱者時能減少複製。1.8.18 會對靜態 <code>~p</code> 路徑中的插值做編碼。<strong>1.8.18 發布時漏了 JS 檔案，也漏了「遇到單獨的 <code>.</code>/<code>..</code> 路徑片段就拋出錯誤」的變更，1.8.19 把兩者都補上了。</strong>如果你在 1.8.18，請升級。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/releases/tag/v1.8.19" rel="noopener" target="_blank">↗ 1.8.19</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/releases/tag/v1.8.18" rel="noopener" target="_blank">↗ 1.8.18</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/releases/tag/v1.8.17" rel="noopener" target="_blank">↗ 1.8.17</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-liveview-1-2-17">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">LiveView 1.2.14 → 1.2.17：確定性模板，session 不再寫進 log <span class="news-pill news-pill-orange">→ 1.2.17</span></div>
+<div class="news-body">這幾個版本共發布了五則安全公告，並 backport 至 1.1.34–1.1.36（見「安全」一節）。非安全性的變更也值得升級。<strong><code>Phoenix.LiveView.Logger</code> 不再記錄 session。</strong>由於 changed-assign 的鍵會先排序，編譯後的模板現在具確定性。join 只解析一次 HTML，而不是三次。JS 指令會解析相對連結。此版本也會在整個模板改變時清理 LiveComponent，並修正多個 HTML formatter 的 bug。跳過 1.2.14，它發布時少了客戶端型別宣告（1.2.15 已補回）。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/releases/tag/v1.2.17" rel="noopener" target="_blank">↗ 1.2.17</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/releases/tag/v1.2.14" rel="noopener" target="_blank">↗ 1.2.14</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/releases/tag/v1.1.36" rel="noopener" target="_blank">↗ 1.1.36</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-bandit-1-16">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Bandit 1.16：更省的壓縮、更大的 header <span class="news-pill news-pill-green">1.16.0</span></div>
+<div class="news-body">Gzip 與 deflate 現在<strong>預設使用 zlib 等級 4 而非 6：CPU 用量約少 30%</strong>，代價是 body 大了幾個百分點。設定 <code>deflate_options: [level: 6]</code> 可維持舊的輸出。HTTP/1 預設的 <code>max_header_length</code> 從 10 000 提高到 32 768 bytes，好讓 ML-DSA 簽章的 DPoP proof 放得下。在 HTTP/2 上，<code>set-cookie</code> 與 <code>etag</code> 這類一次性 header 不再加入 HPACK 表，讓連線記憶體保持平穩。新的 WebSocket <code>shutdown_close</code> 選項搭配 <code>WebSock.handle_shutdown/1</code> callback，讓你選擇伺服器關閉時送出的 close code。對多數應用來說是免費的 CPU 節省：升級吧。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/mtrudel/bandit/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+<a class="news-link" href="https://hex.pm/packages/bandit" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-plug-1-20-6">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Plug 1.20.5 / 1.20.6，以及 1.21 即將縮小的 body 上限 <span class="news-pill news-pill-orange">→ 1.20.6</span></div>
+<div class="news-body">1.20.5（12/10）限制了 query 參數數量、JSON 解碼器的 heap 與 multipart header 數量，也棄用了 <code>Plug.Conn.Query.decode/4</code> 與 MFA 形式的 <code>multipart_to_params</code>。1.20.6（12/12）讓 <code>get_csrf_token_for/1</code> 在遇到瀏覽器可能解析到不同 host 的 URL 時拋出錯誤。<strong>main 上即將推出（1.21-dev，尚未發布）：JSON 預設 <code>:length</code> 從 8 MB 降到 1 MB，multipart 檔案上傳則有自己的 <code>:file_length</code> 上限。</strong>如果你的端點會接收大型 JSON body，現在就明確設定 <code>:length</code>。1.21-dev 也為 HTTP <code>QUERY</code> 方法（RFC 10008）加入路由與 body 解析，使用 <code>query/3</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-plug/plug/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+<a class="news-link" href="https://hex.pm/packages/plug" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-otp-bug-bounty-warning">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">OTP 團隊：第三方漏洞賞金不涵蓋 Erlang/OTP</div>
+<div class="news-body">OTP 團隊在 12/9 提醒，宣稱提供 Erlang/OTP 賞金的第三方網站<strong>與本專案毫無關係</strong>。有些可能根本不會付款，也沒有任何一家轉交過回報。請透過 <code>erlang/otp</code> 上的 GitHub 私密 advisory 表單，或寄信至 erlang-security@erlang.org 回報漏洞，切勿發在公開 issue 或論壇上。</div>
+<div class="news-links">
+<a class="news-link" href="https://www.erlang.org/news/193" rel="noopener" target="_blank">↗ erlang.org</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-expert-0-2-6">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Expert LSP 0.2.5 / 0.2.6：為 <code>~H</code> 內的 HEEx 建立索引 <span class="news-pill news-pill-green">0.2.6</span></div>
+<div class="news-body">官方 language server 現在會<strong>為 <code>~H</code> sigil 內的 HEEx 模板建立索引</strong>。自動完成更快；hover 能顯示沒有已編譯 <code>.beam</code> 的模組文件；typespec 可自動完成 struct、behaviour 與 protocol 模組；對 <code>__MODULE__</code> 的呼叫也會被索引。0.2.6 修正了在 <code>not in</code> 上 hover 的問題。有在寫 LiveView 的話值得更新。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/expert-lsp/expert/releases/tag/v0.2.5" rel="noopener" target="_blank">↗ 0.2.5</a>
+<a class="news-link" href="https://github.com/expert-lsp/expert/releases/tag/v0.2.6" rel="noopener" target="_blank">↗ 0.2.6</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="ui">
+<div class="news-section-head">
+<span class="news-section-icon">🎨</span>
+<h2 class="news-section-title">UI — Hologram 走向 local-first，LiveView 走向客戶端</h2>
+<span class="news-badge news-badge-libs">Local-first 之月</span>
+</div>
+<div class="news-callout">本月的趨勢：<strong>更多 UI 移進瀏覽器，卻不必離開 Elixir</strong>。Hologram 現在會在瀏覽器保留一份同步的資料副本，三個新函式庫讓 LiveView 的互動在客戶端執行，還有一位作者（rodloboz）推出了整套 Phoenix 工具組：grid、編輯器、日期選擇器、檔案儲存與 BI。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="ui-hologram-013">
+<div class="news-title">Hologram 0.13 —「R.I.P. Loading Spinner」 <span class="news-pill news-pill-orange">→ 0.13.1</span></div>
+<div class="news-body">本月重頭戲。你用 <code>use Hologram.Entity</code> 在 Elixir 中宣告資料，包括屬性與 <code>allow</code> 規則。Hologram 會產生 Postgres 資料表、驗證邏輯，以及<strong>一份存在 IndexedDB 的瀏覽器副本，透過既有的 SSE stream 同步</strong>。寫入會立即套用，離線時排入佇列，衍生欄位可以是 live query。資料層需要 Postgres 15+，在 0.14 之前仍屬 beta。此版本有破壞性變更：每個 state 鍵都必須宣告、預設採用嚴格的 CSP、嚴格的參數轉型，以及更嚴格的模板檢查。<em>即便如此仍請從 0.12.x 升級，因為 0.13 包含一個 stored XSS 修正，且沒有 backport 到 0.12。</em>0.13.1（12/12）修正了十個同步 bug，並會在首次啟動時遷移系統資料表，因此要回退到 0.13.0 需要還原資料庫。同一期間也發布了 0.12.10 與 0.12.11。</div>
+<div class="news-links">
+<a class="news-link" href="https://hologram.page/blog/hologram-v0-13" rel="noopener" target="_blank">↗ 發布部落格</a>
+<a class="news-link" href="https://elixirforum.com/t/hologram-v0-13-1-released/77760" rel="noopener" target="_blank">↗ 0.13.1 說明</a>
+<a class="news-link" href="https://github.com/bartblast/hologram/releases/tag/v0.13.0" rel="noopener" target="_blank">↗ github</a>
+<a class="news-link" href="https://elixirforum.com/t/typhoon-saturday-a-scroll-driven-map-story-built-with-hologram/77730" rel="noopener" target="_blank">↗ 作品展示：typhoon saturday</a>
+</div>
+</div>
+<div class="card news-card" id="ui-client-side-liveview">
+<div class="news-title">LiveView 走向客戶端，三種做法 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body"><strong>LiveLift 1.0</strong>（12/12）會把標記為 <code>@client true</code> 的 handler 中一個安全的 Elixir 子集編譯成 JavaScript，讓 handler 直接在瀏覽器執行，省去一次來回。HEEx 模板維持原樣。<strong>live_slice</strong>（12/5）是讓多個 JS hook 共用的客戶端 store，具備 optimistic action、離線佇列，以及一個把它接上 LiveView 的 Elixir 模組。<strong>Fog of War</strong>（<code>:fow</code>，11/28）是三者中最小的：離線時，它會顯示 LiveView 最後渲染出的 markup。<em>三者都很新、規模也小。</em>可以在 hook 或 Alpine 越堆越多的地方試試其中一個，但先別用它們重寫整個應用。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/livelift-opt-in-client-side-interactions-for-phoenix-liveview/77759" rel="noopener" target="_blank">↗ livelift</a>
+<a class="news-link" href="https://github.com/CountlinkX-Solutions/live_slice" rel="noopener" target="_blank">↗ live_slice</a>
+<a class="news-link" href="https://elixirforum.com/t/fog-of-war-liveview-offline/77566" rel="noopener" target="_blank">↗ fog of war</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="ui-aurora-uix-rce">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Aurora UIX — 產生的 index 頁面存在遠端程式碼執行漏洞 <span class="news-pill news-pill-orange">→ 0.2.1</span></div>
+<div class="news-body">這個 UI 產生器的 Index LiveView <code>delete</code> 事件允許<strong>遠端程式碼執行（RCE）</strong>，其 index 篩選器也會暴露隱藏欄位。0.1.0 到 0.2.0 的所有版本都受影響，現已在 Hex 上 retire。請升級到 0.2.1；若暫時無法接受 0.2 把 DSL 移到 Spark 的變更，則升到 0.1.8。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/wadvanced/aurora_uix/security/advisories/GHSA-527q-522x-79x4" rel="noopener" target="_blank">↗ ghsa</a>
+<a class="news-link" href="https://elixirforum.com/t/aurora-uix-an-opinionated-ui-generator/73621" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-hattoriai-kit">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">一位作者的 Phoenix 工具組 — Masu 0.10 · Kotoba 0.10 · Koyomi 0.3 · Storehouse 0.6 <span class="news-pill news-pill-green">0.10</span></div>
+<div class="news-body">rodloboz 持續推出 LiveView 元件。<strong>Masu 0.10</strong> 是 data grid：兩個月內發布九次，現在支援 <code>select={:row}</code> 清單模式、可儲存並共享的版面配置，以及貨幣/百分比格式。如果你還在 0.1，請先讀它的升級指南。Kotoba 0.10 讓 rich-text 擴充可以覆寫內建節點與連結表單。日期選擇器函式庫 Koyomi 在社群貢獻下來到 0.3.1，Storehouse 0.6 則會記錄每個上傳檔案存放在哪個具名 store。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/masu-0-10-is-out/77729" rel="noopener" target="_blank">↗ masu 0.10</a>
+<a class="news-link" href="https://elixirforum.com/t/kotoba-0-10-0-is-out/77587" rel="noopener" target="_blank">↗ kotoba 0.10</a>
+<a class="news-link" href="https://github.com/hattoriai/koyomi" rel="noopener" target="_blank">↗ koyomi</a>
+<a class="news-link" href="https://elixirforum.com/t/storehouse-0-6-0-released/77609" rel="noopener" target="_blank">↗ storehouse 0.6</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-xenia-03">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Xenia 0.3 — 會告訴你為什麼壞掉的 JS islands <span class="news-pill news-pill-green">0.3.0</span></div>
+<div class="news-body">Xenia 讓圖表、編輯器與地圖函式庫能在 LiveView 內運作。0.3 針對的是 island 默默失效或重新啟動的狀況。<strong>在 dev 環境中，它現在會針對每個問題在 console 輸出一份報告</strong>：未綁定的事件、伺服器從未確認的事件、crash 後重新 join 的 LiveView。報告跟隨 LiveView 本身的 debug 旗標，不需要任何設定。此版本也加入具型別的 contract，以及不需伺服器的 adapter 測試。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/xenia-0-3-0-is-on-hex/77722" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://hexdocs.pm/xenia/changelog.html" rel="noopener" target="_blank">↗ 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-maplibrex">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">MaplibreX 0.3 → 0.8 · holo_map 0.5 — 跟著 assigns 更新的地圖 <span class="news-pill news-pill-green">0.8.0</span></div>
+<div class="news-body">把 MapLibre GL 包成 LiveView 元件的 MaplibreX，十天內從 0.2 衝到 0.8。<strong>現在每個 marker、popup、control 與 layer 在 mount 之後都會隨 assigns 更新</strong>，不必手動 push_event。這段期間新增了地球投影、鏡頭飛入、圖例、圖層切換器、讀取 cluster，以及線上 demo 網站。它的 Hologram 對應版本 holo_map 已來到 0.5.1。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/maplibrex-maplibre-gl-js-as-phoenix-liveview-components/76457" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://maplibrex.countlinkxsolutions.com" rel="noopener" target="_blank">↗ demo</a>
+<a class="news-link" href="https://github.com/CountlinkX-Solutions/holo_map/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ holo_map 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-petal-419">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Petal Components 4.19 — <code>mix petal.check</code> 幫你 lint 設計系統 <span class="news-pill news-pill-green">4.19.0</span></div>
+<div class="news-body">這個新 task 會讀取你的模板與 CSS，回報設計系統上的錯誤，每項一行並附上修正方式。例如：<code>!important</code> 用在 <code>pc-*</code> 選擇器上、Tailwind v3 指令，以及執行期的 heroicon 名稱。它完全不會編譯你的應用。<strong><code>--strict</code> 會讓 CI 失敗，<code>--changed</code> 只檢查有變動的檔案</strong>，很適合 agent 寫出來的 UI。attrs 與 slots 都沒有變動，但視覺有變：focus ring、<code>&lt;.field&gt;</code> 的錯誤 markup、深色分隔線。請重跑截圖測試。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/petalframework/petal_components/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-backpex-025">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Backpex 0.25 — 含破壞性變更的管理後台版本 <span class="news-pill news-pill-red">0.25.0</span></div>
+<div class="news-body">Backpex 0.25 移除 <code>phoenix_html_helpers</code>，讓 <code>postgrex</code> 變成選用，並驗證 filter、metric、action 與 panel 的設定。<strong>儲存編輯前會重新讀取該筆資料</strong>，並新增 select、combobox 與 tags 輸入元件。它也會在搜尋中跳脫 LIKE 萬用字元，並讓 PubSub topic 以單筆資料為範圍。請依照升級指南操作。0.25.1（12/14）修正了 metrics 重新整理。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/naymspace/backpex/releases/tag/0.25.0" rel="noopener" target="_blank">↗ 發布說明</a>
+<a class="news-link" href="https://hexdocs.pm/backpex/v0-25.html" rel="noopener" target="_blank">↗ 升級指南</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-giggly">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Giggly — Elixir 的 ggplot2 風格圖表 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">ggity 的作者回來完成他之前沒做完的東西：<strong>一個 grammar-of-graphics 圖表函式庫，scale 與字型度量拆成可重用的套件</strong>。它一週內從 0.2 進到 0.4，並附有 Livebook notebook。如果你熟悉 ggplot2，這是從 Elixir 產出 SVG 圖表最快的方式。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/giggly-a-full-featured-charting-library-built-on-the-grammar-of-graphics/77547" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://github.com/giggleton/giggly" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-grab-bag">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">雜項 — ChalkPair · Popcorn-LiveView 演講 · 探索 LiveView state</div>
+<div class="news-body">ChalkPair 是一個易讀、MIT 授權的 LiveView 應用（Phoenix 1.8），透過 WebRTC 進行視訊通話並共用 Excalidraw 白板，很適合拿來學習。這段期間上線了兩場 ElixirConf EU 2026 演講。Franciszek Kubis 示範在 Popcorn 上讓 LiveView 於瀏覽器中執行，這正是上述函式庫前進的方向。Krzysztof Nalepa 比較了管理 LiveView state 的各種方式。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/chalkpair-liveview-meeting-room-with-a-shared-excalidraw-board-and-webrtc/77779" rel="noopener" target="_blank">↗ chalkpair</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=dZYrPTdCVeo" rel="noopener" target="_blank">↗ popcorn liveview 演講</a>
+<a class="news-link" href="https://elixirforum.com/t/exploring-state-management-in-phoenix-liveview-krzysztof-nalepa-elixirconf-eu/77581" rel="noopener" target="_blank">↗ liveview state 演講</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="libs">
+<div class="news-section-head">
+<span class="news-section-icon">📦</span>
+<h2 class="news-section-title">函式庫 — Ecto 內建加密、Ash 修補 19 個 CVE</h2>
+<span class="news-badge news-badge-libs">先看紅色標籤</span>
+</div>
+<div class="news-callout">這四週是<strong>暗藏地雷的大型次版本發布</strong>。Ecto 3.15 把加密欄位納入核心，Ash 光是核心套件就修補了 19 個 CVE，Mint 與 Finch 更改了逾時預設值，absinthe_relay 2.0 則更改了預設 flavor。執行 <code>mix deps.update --all</code> 之前，先看紅色標籤。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="libs-ecto-315">
+<div class="news-title">Ecto 3.15 + ecto_sql 3.15 — 加密欄位納入核心 <span class="news-pill news-pill-green">3.15.0</span></div>
+<div class="news-body">11/30 發布。<strong>新的 <code>Ecto.Encrypted</code> 與 <code>Ecto.HMAC</code> 型別</strong>：透過 <code>:crypto</code> 進行 AEAD 加密，金鑰帶有標籤，只要把新金鑰放在清單第一位即可輪替。<code>Ecto.HMAC</code> 儲存可用來查詢的雜湊值。對大多數應用程式而言，這可以取代 Cloak（上個月它的維護狀況還是懸而未決的問題）。若核心型別不夠用，hattoriai 新推出的 <em>Strongbox</em> 能同時讀取 Cloak 與 Ecto.Encrypted 格式。ecto_sql 新增 <code>mix ecto.query --to-sql/--explain</code>、<code>before_transaction/1</code> 與 <code>after_transaction/1</code> migration callback，以及 adapter 層級的唯讀交易。<br/><br/><span class="news-pill news-pill-red">注意</span> <code>validate_length/3</code> 現在預設計算 <em>codepoint</em> 數。Migration 現在遇到<em>未知的欄位選項會 raise</em>，因此帶有多餘選項的 migration 在全新資料庫上重跑時可能失敗。升級後，請在 CI 中用你的 migration 重建一個臨時資料庫。SQLite 使用者必須同時把 <code>ecto_sqlite3</code> 升級到 0.27。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-ecto/ecto/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ ecto 更新紀錄</a>
+<a class="news-link" href="https://github.com/elixir-ecto/ecto_sql/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ ecto_sql 更新紀錄</a>
+<a class="news-link" href="https://ecto.hexdocs.pm/Ecto.Encrypted.html" rel="noopener" target="_blank">↗ ecto.encrypted 文件</a>
+<a class="news-link" href="https://elixirforum.com/t/strongbox-encrypted-fields-for-ecto/77617" rel="noopener" target="_blank">↗ strongbox 討論串</a>
+</div>
+</div>
+<div class="card news-card" id="libs-ash-cve-sprint">
+<div class="news-title">Ash 3.38 → 3.42.1 — 19 個 CVE 與實質新功能 <span class="news-pill news-pill-orange">→ 3.42.1</span></div>
+<div class="news-body">四週內發布了 11 個 Ash 版本，修補了 <strong><code>ash</code> 核心中 19 個不同的 CVE</strong>，大多是 aggregate、atomic bulk update 與 runtime check 中的授權繞過。<code>ash_sql</code> 0.9.1 修補跨租戶的 aggregate 讀取，<code>ash_authentication</code> 4.15.4 / 5.0.0-rc.22 再修補四個 CVE（rc.19 也改用 Assent 0.4）。留意兩項行為變更：keyset 現在會<em>以 JSON 編碼</em>，除非你設定了 <code>keyset_signing_secret</code>（3.38）；<code>authorize?: nil</code> 現在代表「未提供」（3.42.1）。新功能方面，3.41 新增建立在新 Ecto 型別之上的加密與 HMAC attribute 型別，3.40 新增 <code>minimum_bulk_strategy</code> DSL，並大幅加快 domain 編譯速度。如果你在用 Ash，<strong>請同時升級 ash、ash_sql 與 ash_authentication</strong>。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ash-project/ash/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ ash 更新紀錄</a>
+<a class="news-link" href="https://github.com/ash-project/ash/security/advisories/GHSA-rgqh-jxx7-cpm4" rel="noopener" target="_blank">↗ ghsa authorize? nil</a>
+<a class="news-link" href="https://github.com/ash-project/ash_sql/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ ash_sql 更新紀錄</a>
+<a class="news-link" href="https://github.com/team-alembic/ash_authentication/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ ash_authentication 更新紀錄</a>
+</div>
+</div>
+<div class="card news-card" id="libs-mint-finch-hackney">
+<div class="news-title">Mint 1.12 · Finch 0.25 · hackney 4.13 — HTTP client 堆疊全面更新 <span class="news-pill news-pill-orange">→ Mint 1.12.1</span></div>
+<div class="news-body"><strong>Mint 1.12（12/12）修補六個 CVE</strong>，其中包括一個 <code>partial_chain</code> 錯誤：它會把伺服器自身的 end-entity 憑證當作信任錨點。Mint 也新增 <code>proxy: {:socks5, …}</code> 與手動 HTTP/2 window refill，現在預設 30 秒的 <code>send_timeout</code>，並移除列入封鎖清單的加密套件。Finch 0.25（11/18）將 <em>HTTP/2 <code>:receive_timeout</code> 從整個回應的時間上限改為閒置逾時</em>。若你原本把它當成總時間上限，請加上 <code>:request_timeout</code>。Finch 也修正了 GOAWAY 後 HTTP/2 pool 卡住的問題，且不再把 <code>cacerts</code> 複製到每個 pool process。hackney 4.12.2 → 4.13.3 新增 WebSocket 大小限制，並強化 HTTP/3 的記憶體使用。Req 使用者只要升級 Mint 與 Finch，就能獲得以上所有改進。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-mint/mint/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ mint 更新紀錄</a>
+<a class="news-link" href="https://github.com/sneako/finch/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ finch 更新紀錄</a>
+<a class="news-link" href="https://github.com/benoitc/hackney/blob/master/NEWS.md" rel="noopener" target="_blank">↗ hackney 更新紀錄</a>
+</div>
+</div>
+<div class="card news-card" id="libs-absinthe-revival">
+<div class="news-title">Absinthe 1.14 · absinthe_relay 2.0 — GraphQL 多年來最忙碌的一個月 <span class="news-pill news-pill-red">需遷移</span></div>
+<div class="news-body">Absinthe 在八天內（12/3–12/11）從 1.13.0 一路升到 1.14.2，共處理 <strong>九個 GHSA</strong>：驗證改為線性時間執行、fragment 循環檢查、錯誤訊息中的超大整數，以及變數強制轉型（variable coercion）。<strong><code>absinthe_relay</code> 2.0（12/4）現在預設使用 <code>:modern</code> flavor</strong>。若你的 mutation 依賴 <code>clientMutationId</code>，升級前請明確將 flavor 設為 <code>:classic</code>。absinthe_plug 1.6 與 dataloader 2.1（11/30）也要求 Elixir 1.17+。snapshot 測試中的錯誤順序可能會改變，請有心理準備。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/absinthe-graphql/absinthe/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ absinthe 更新紀錄</a>
+<a class="news-link" href="https://github.com/absinthe-graphql/absinthe_relay/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ absinthe_relay 更新紀錄</a>
+<a class="news-link" href="https://github.com/absinthe-graphql/dataloader/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ dataloader 更新紀錄</a>
+</div>
+</div>
+<div class="card news-card" id="libs-image-1-0">
+<div class="news-title">Image 1.0 — 歷時四年，接著一週內再發三個版本 <span class="news-pill news-pill-green">1.0 → 1.3</span></div>
+<div class="news-body">Kip Cole 基於 libvips 的 <code>image</code> 在 <strong>12/9 推出 1.0.0</strong>。錯誤現在是帶有 atom reason 的 <code>%Image.Error{}</code>，k-means 與色盤擷取不再需要 Nx 或 Scholar，也新增了 OKLab/OKLCh 色彩空間。破壞性變更清單很長：<code>opacity/2</code> 已移除（改用 <code>multiply_alpha/2</code>），<code>:interpretation</code> 更名為 <code>:colorspace</code>，smart cell 則移到 <code>kino_image</code>。1.1 到 1.3（12/14–12/15）新增 <code>smart_crop/3</code>、縮圖用的 <code>fail_on: :truncated</code>，以及 JPEG XL 與 JPEG 2000 輸出。</div>
+<div class="news-links">
+<a class="news-link" href="https://image.hexdocs.pm/changelog.html" rel="noopener" target="_blank">↗ 更新紀錄</a>
+<a class="news-link" href="https://elixirforum.com/t/image-an-image-processing-library-based-upon-vix/47568" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="libs-postgrex-023">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Postgrex 0.23 · db_connection 2.10.3 — channel binding 與 direct SSL <span class="news-pill news-pill-green">0.23.0</span></div>
+<div class="news-body">Postgrex 0.23（11/22）新增 <strong>SCRAM-SHA-256-PLUS</strong>、透過 <code>:ssl_negotiation</code> 的 direct SSL 協商，以及可暫停的 replication stream。在要求 channel binding 時，它也會<em>拒絕認證降級</em>，並在連線後從連線狀態中移除密碼。db_connection 2.10.3（11/24）是針對 CVE-2026-133555 的強化版本，並避免使用者選項出現在日誌中。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-ecto/postgrex/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ postgrex 更新紀錄</a>
+<a class="news-link" href="https://github.com/elixir-ecto/db_connection/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ db_connection 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-flop-cursor-rce">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Flop 0.29.2 / 0.28.1 / 0.27.3 — 精心構造的 cursor 可執行程式碼 <span class="news-pill news-pill-orange">→ 0.29.2</span></div>
+<div class="news-body">Flop 現在會<strong>拒絕含有 struct 的 cursor</strong>，因為精心構造的 cursor 可能在伺服器上執行程式碼。日期、decimal 與其他 struct 現在改編碼為字串或 map。因此，<em>舊版本儲存、含有 struct 的 cursor 將無法再使用</em>。三條受支援的版本線都在 11/24 獲得修補。更新紀錄中未列出 CVE。如果你的分頁會接收使用者提供的 cursor，請立即升級。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/woylie/flop/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+<a class="news-link" href="https://elixirforum.com/t/flop-0-29-2-0-28-1-and-0-27-3-released/77507" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-oban">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Oban 2.24.3 · Oban Pro 1.8.7 · Oban Web 2.13.3 — 最低需求 Elixir 1.17 <span class="news-pill news-pill-green">2.24.3</span></div>
+<div class="news-body">Oban 2.24.3（12/14）與 Pro 1.8.7（12/10）都<strong>要求 Elixir 1.17 與 OTP 26</strong>。Oban 修正了 cron 的日光節約時間錯誤，並讓 unique job 的 lock key 在不同 build 之間保持穩定。Pro 釋放大型 sub-workflow 的速度快了約 10 倍。Oban Web 2.13.3 讓你<em>不需要 Pro 就能建立、編輯與暫停動態 cron</em>。生態系新成員：<code>hawk_eye</code> 會發送外部心跳，讓你察覺那些根本沒有執行的 job。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/oban-bg/oban/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ oban 更新紀錄</a>
+<a class="news-link" href="https://oban.pro/docs/pro/changelog.html" rel="noopener" target="_blank">↗ pro 更新紀錄</a>
+<a class="news-link" href="https://github.com/oban-bg/oban_web/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ web 更新紀錄</a>
+<a class="news-link" href="https://github.com/EssenceOfChaos/hawk_eye" rel="noopener" target="_blank">↗ hawk_eye</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-syn-35">
+<div class="news-dot news-dot-red"></div>
+<div>
+<div class="news-item-title">syn 3.5 → 3.7 — 新的叢集協定，外加 Commanded adapter <span class="news-pill news-pill-red">需遷移</span></div>
+<div class="news-body"><strong>syn 3.5 節點不會與 3.4 節點同步</strong>。混合版本的叢集會表現得像兩個獨立叢集，因此同一個名稱可能在兩邊各註冊一次。請一次升級整個叢集，並注意 3.6 必須重啟應用程式。3.7 新增 <code>registry_select/2</code>，以及給從 <code>Registry</code> 轉過來的人的指南。新的 <code>commanded_syn_registry</code> 0.2 取代 Commanded 的 <code>:global</code> registry，後者在節點凍結時會卡住 45–75 秒。Commanded 1.4.12 修正了搭配自訂 registry 時的 <code>:consistency_timeout</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ostinelli/syn/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ syn 更新紀錄</a>
+<a class="news-link" href="https://elixirforum.com/t/commanded-syn-registry-a-distributed-registry-adapter-for-commanded-built-on-syn/77699" rel="noopener" target="_blank">↗ commanded_syn_registry 討論串</a>
+<a class="news-link" href="https://github.com/commanded/commanded/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ commanded 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-swoosh-131">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Swoosh 1.31.1 — 修補 SMTP 與 header 注入 <span class="news-pill news-pill-orange">→ 1.31.1</span></div>
+<div class="news-body"><strong>GHSA-qvfg-97fv-4gh6</strong>：在 SMTP、SES 與 Gmail 等八個 adapter 中，位址與 header 裡的控制字元可被用來注入 SMTP 指令或 header。<code>deliver/2</code> 現在會對這類輸入回傳 <code>{:error, …}</code>。1.31.0 新增 Cloudflare Email adapter，並在測試 adapter 中加入 <code>fail_next_delivery/2</code>。遇到錯誤位址時，它也改為<em>回傳錯誤而不是 raise <code>MatchError</code></em>，請檢查你的 rescue 子句。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/swoosh/swoosh/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-ex-aws-28">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">ExAws 2.8 · ex_aws_s3 2.6 — S3 路徑與 IMDS 修補，含破壞性變更 <span class="news-pill news-pill-red">需遷移</span></div>
+<div class="news-body">三個 GHSA：<code>virtual_host: true</code> 時的 S3 bucket 名稱驗證、percent-encoded 的 S3 路徑，以及 IMDSv2 token 請求不再跟隨重新導向。<strong>破壞性變更：</strong><code>list_buckets</code> 在 <code>virtual_host: true</code> 時現在會 raise，且自訂的 <code>:http_client</code> 模組必須遵守 <code>follow_redirect: false</code>。2.8.2 要求 Elixir 1.17 與 OTP 27，並修正 Req client 把沒有 body 的 GET 變成 POST 的問題。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ex-aws/ex_aws/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-decimal-hashing">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Decimal 3.2.1 · bcrypt_elixir 4.0 · argon2_elixir 5.0 — 小幅更新，但要檢查</div>
+<div class="news-body">Decimal 3.2.1（12/11）修補 <strong>CVE-2026-137152</strong>：帶有一百萬個前導零的小數會引發 <code>SystemLimitError</code>，而格式化這個錯誤要耗費約 23 秒的 CPU。只有 3.2.0 受影響。bcrypt_elixir 4.0 與 argon2_elixir 5.0（11/19）是主版本升級，<em>移除了對 comeonin 的依賴</em>。除非你直接呼叫 Comeonin behaviour，否則可以略過。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ericmj/decimal/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ decimal 更新紀錄</a>
+<a class="news-link" href="https://github.com/riverrun/bcrypt_elixir/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ bcrypt_elixir</a>
+<a class="news-link" href="https://github.com/riverrun/argon2_elixir/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ argon2_elixir</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-explorer-geo">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Explorer 0.14 + 地理空間資料工具組 <span class="news-pill news-pill-green">0.14.0</span></div>
+<div class="news-body">Explorer 0.14（12/14）新增 <code>pct_change</code>、<code>diff</code>、<code>is_duplicated</code>、<code>starts_with</code> 與 <code>end_of_month</code> 等 series 函式，沒有破壞性變更。<strong>GeoFrame</strong> 在 <code>Explorer.DataFrame</code> 旁加入 GeoPandas 風格的幾何欄位，底層是以 Rust 實作的 GeoArrow，不需安裝 GDAL 或 GEOS。同一位作者也發布了 <em>Spatex、Geostatex 與 Networkex</em>，移植了 PySAL、kriging 與 spaghetti 風格的網路分析。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-explorer/explorer/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ explorer 更新紀錄</a>
+<a class="news-link" href="https://elixirforum.com/t/geoframe-geopandas-style-geospatial-dataframes-for-elixir/77551" rel="noopener" target="_blank">↗ geoframe 討論串</a>
+<a class="news-link" href="https://elixirforum.com/t/spatex-geostatex-and-networkex-spatial-data-science-libraries-for-elixir/77554" rel="noopener" target="_blank">↗ spatex 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-continuum-kathikon">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Continuum 0.11 · Kathikon 0.6 — 不靠 Temporal 的 durable execution</div>
+<div class="news-body">Continuum 以 replay 方式執行 Temporal 風格的 workflow。0.9 新增 <strong>SQLite 後端</strong>，讓你不需要 Postgres 也能在單一節點上執行。<code>Continuum.Multi.schedule_at/6</code> 把排程放進你的 <code>Ecto.Multi</code>，讓它跟著你的資料一起 rollback。0.11（12/12）新增支援時區的 cron 排程與具名 workflow 查詢。Kathikon 是一個把 job 存在 Mnesia 的 job queue，0.5 加入唯一性，0.6 加入<em>可選的 Ecto 後端</em>（Postgres、MySQL 或 SQLite）。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/continuum-a-library-for-durable-and-crash-resistant-workflows/75574" rel="noopener" target="_blank">↗ continuum 討論串</a>
+<a class="news-link" href="https://github.com/Yyeger/Continuum" rel="noopener" target="_blank">↗ continuum github</a>
+<a class="news-link" href="https://github.com/AnimaLogica/kathikon" rel="noopener" target="_blank">↗ kathikon github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grada-caracola">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grada &amp; Caracola — 純 Elixir 的 Kafka client 與 SIP 堆疊 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body"><strong>Grada 0.2</strong> 是以純 Elixir 撰寫的 Kafka client，直接實作 33 個 Kafka API，唯一必要的依賴是 <code>:telemetry</code>：不需要 brod、kafka_protocol 或 librdkafka。作者宣稱它有 Java client 的速度，記憶體用量卻只有一小部分，並公開了 benchmark。同一位作者的 <em>Caracola 0.1</em> 將 NkSIP 改寫為 Elixir SIP 堆疊（UA、registrar、proxy、B2BUA），在 M2 Max 上的 SIPp 測試達到每秒 17,500 通呼叫，但尚未承載任何正式環境流量。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/grada-a-pure-elixir-kafka-client-with-java-client-semantics-otp-resilience-and-native-class-speed/77696" rel="noopener" target="_blank">↗ grada 討論串</a>
+<a class="news-link" href="https://github.com/netkubes/grada" rel="noopener" target="_blank">↗ grada github</a>
+<a class="news-link" href="https://www.erlnets.com/blog/introducing-caracola" rel="noopener" target="_blank">↗ caracola 部落格</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-malachi">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Malachi — topic 可以分割與合併的 log broker <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">依據 LinkedIn 公開的 NorthGuard 設計，以 Elixir 獨立實作。Client 只看到 topic、key 與 position，永遠看不到 partition 數量；維運者可以在 producer 持續寫入的同時分割與合併 range。修補版本 0.29.1 與 0.29.2 已修正 Raft 成員管理與持久性的錯誤。<strong>作者表示它還不適合用於正式環境</strong>，可以當作設計參考來讀。</div>
+<div class="news-links">
+<a class="news-link" href="https://malachi-hq.github.io/malachi/blog/2026-11-25-introducing-malachi.html" rel="noopener" target="_blank">↗ 介紹文章</a>
+<a class="news-link" href="https://github.com/malachi-hq/malachi" rel="noopener" target="_blank">↗ github</a>
+<a class="news-link" href="https://malachi-hq.github.io/malachi/blog/2026-12-13-v0-29-2.html" rel="noopener" target="_blank">↗ v0.29.2 說明</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-pgrest-ankusa-storehouse">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Pgrest · Ankusa · Storehouse — 不必再花錢租用的基礎設施 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body"><strong>Pgrest</strong> 以 Plug 的形式在你的 Ecto repo 上提供 <code>postgrest-js</code> 所使用的 PostgREST API，讓你不必改寫前端就能離開 Supabase。<em>Ankusa</em>（0.7）負責接收 webhook：在回應確認前先持久化儲存每一筆、驗證 Stripe 與 GitHub 簽章，並以長達 24 小時的重試投遞到 Kafka、RabbitMQ 或 HTTP。<em>Storehouse</em> 0.5 → 0.6 完整處理 Phoenix 的上傳流程：從位元組內容判斷檔案類型、支援具名 store，並可用 <code>mix storehouse.move</code> 在 store 之間搬移檔案。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/agoodway/pgrest" rel="noopener" target="_blank">↗ pgrest github</a>
+<a class="news-link" href="https://james-carr.org/posts/2026-11-28-introducing-ankusa-the-webhook-ingestion-framework-i-always-wanted-to-build/" rel="noopener" target="_blank">↗ ankusa 部落格</a>
+<a class="news-link" href="https://elixirforum.com/t/storehouse-files-for-phoenix/77592" rel="noopener" target="_blank">↗ storehouse 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-glazer">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Glazer 1.2 → 1.3 — 可直接替換的 Phoenix JSON 函式庫 <span class="news-pill news-pill-green">1.3.3</span></div>
+<div class="news-body">支援 JSON、YAML 與 CSV 的 NIF codec。<strong>現在可以設為 Phoenix 的 <code>json_library</code></strong>，自 1.2.2 起預設驗證 UTF-8，自 1.3.3 起提供預編譯 NIF，不再需要 C++ 建置步驟。切換之前，請先和 OTP 27+ 內建的 <code>JSON</code> 做 benchmark 比較。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/glazer-the-swiss-army-knife-of-json-yaml-csv-parsing/75640" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://github.com/saleyn/glazer" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-ra-ethers-lotus">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Ra 3.3 · Ethers 1.0 · Lotus 2.0 — 三個里程碑</div>
+<div class="news-body">Ra 3.3（11/25）是 RabbitMQ 與 Khepri 背後的 Raft 函式庫，新增<strong>可選用、適用於偶數節點叢集的彈性 commit quorum</strong>。Ethers 1.0 是這個 Ethereum client 的第一個穩定版本，支援 EIP-712、SIWE 與 ERC-1271 驗證。Lotus 2.0（12/14）在你的 Phoenix 應用程式中提供 SQL 編輯器與儀表板，並新增排程報表與基於 Oban 的警示。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/rabbitmq/ra/releases" rel="noopener" target="_blank">↗ ra 發布</a>
+<a class="news-link" href="https://github.com/ExWeb3/elixir_ethers/releases/tag/v1.0.0" rel="noopener" target="_blank">↗ ethers 1.0</a>
+<a class="news-link" href="https://elixirforum.com/t/lotus-sql-editor-dashboards-and-ai-assistant-for-phoenix-2-0-released-schedules-alerts-and-a-rebuilt-ui/77770" rel="noopener" target="_blank">↗ lotus 2.0 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grab-net">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項精選：網路 — req_tor · ex_curl_impersonate · teals · Kite</div>
+<div class="news-body"><code>req_tor</code> 把 Req 的 Finch transport 換成本機的 Tor SOCKS5 proxy。<code>ex_curl_impersonate</code> 以真實瀏覽器的 TLS 指紋送出請求，適合光改 header 也過不了關的爬蟲。<code>teals</code> 綁定 rustls，為 Ranch、Cowboy 與 Bandit 提供 TLS 1.3 伺服器（0.3，非常早期）。Kite 0.4.1 為它的 atproto Jetstream 訂閱端加入 client 端心跳。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/req-tor-req-client-that-routes-http-through-a-local-tor-socks5-proxy/77433" rel="noopener" target="_blank">↗ req_tor</a>
+<a class="news-link" href="https://github.com/mrdotb/ex_curl_impersonate" rel="noopener" target="_blank">↗ ex_curl_impersonate</a>
+<a class="news-link" href="https://github.com/upmaru/teals" rel="noopener" target="_blank">↗ teals</a>
+<a class="news-link" href="https://tangled.org/jola.dev/kite/pulls/33/latest" rel="noopener" target="_blank">↗ kite</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grab-formats">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項精選：格式 — Braces · JSONSchex 0.12 · PaperForge 1.6 · Page · DeviceIdentifier · Exfoil</div>
+<div class="news-body"><strong>Braces</strong> 可渲染與轉換 11 種模板語言（Handlebars、Liquid、Jinja、Mailchimp、Postmark 等），適合讓使用者自帶 email 模板的情境。JSONSchex 0.12 以 <code>defvalidator</code> 編譯靜態 schema。PaperForge 1.6 以純 Elixir 產生 PDF，並可內嵌 TrueType 字型。Page 實作了 <em>age</em> 加密，只依賴 <code>:crypto</code>。DeviceIdentifier 可直接替換 UAInspector。Exfoil 將 ETS table 或 map 編譯成模組，以加快查詢。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/dbernheisel/braces" rel="noopener" target="_blank">↗ braces</a>
+<a class="news-link" href="https://github.com/xinz/jsonschex/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ jsonschex</a>
+<a class="news-link" href="https://github.com/Manuel1471/paper_forge/releases/tag/v1.6.0" rel="noopener" target="_blank">↗ paperforge 1.6</a>
+<a class="news-link" href="https://github.com/altenwald/page" rel="noopener" target="_blank">↗ page</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grab-small">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項精選：小幅更新 — Once 2.1 · Enviable 3 · DateTimeParser 1.5 · AcceptLanguage 0.2 · Earmark</div>
+<div class="news-body">Once 2.1 能以 <code>DateTime</code> 取出可排序 ID 的建立時間，因此不需要額外的 timestamp 欄位。Enviable 3 新增 <code>Enviable.Codex</code>，把讀取環境變數與轉換型別分開處理。DateTimeParser 1.5 修正 <em>12 AM 被解析成中午</em>的問題，並透過 Localize 解析非英文日期。AcceptLanguage 0.2 有破壞性變更：要求 Elixir 1.16+，並採用新的 q-value 規則。Earmark 已停止維護，但仍發布了更新依賴的 1.4.50。<code>padmark</code> 是一個零依賴的新 Markdown 解析器。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/once-ecto-type-for-globally-unique-64-bits-ids-generated-by-multiple-elixir-nodes/68571" rel="noopener" target="_blank">↗ once</a>
+<a class="news-link" href="https://elixirforum.com/t/enviable-robust-environment-variable-conversion/69360" rel="noopener" target="_blank">↗ enviable</a>
+<a class="news-link" href="https://date-time-parser.hexdocs.pm/changelog.html" rel="noopener" target="_blank">↗ datetimeparser</a>
+<a class="news-link" href="https://github.com/cyril/accept_language.ex/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ accept_language</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="ai">
+<div class="news-section-head">
+<span class="news-section-icon">🤖</span>
+<h2 class="news-section-title">AI Agent &amp; LLM 工具 — Agent 執行變得可恢復</h2>
+<span class="news-badge news-badge-ai">Agent 漸趨成熟</span>
+</div>
+<div class="news-callout">本月的教訓來自函式庫發布之外：hex.pm 的入侵事件是<strong>一個被指向錯誤目標的 AI agent</strong>。與此同時，agent 函式庫持續成熟：可持久化的執行、等待人工核准的暫停、prompt 最佳化工具，以及可以直接連上線上節點的 MCP 伺服器。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="ai-chonk">
+<div class="news-title">Chonk，Dashbit 為 agent 時代打造的 PR 審查 app <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">Dashbit 的新產品（12/4 發表）是一款以鍵盤操作為主的 GitHub pull request 桌面 app。它在本機同步、追蹤你上次查看後有哪些變更，並可將檔案或 hunk 標記為已審查。主打的賣點是 agent：<strong>「在上線前檢查你的 agent 寫了什麼」</strong>。你也可以審查尚未 commit 的本機變更、在 diff 上留言，再請 agent 依照你的留言動手處理。公開 repo 免費，私有 repo 一次性收費 $49。如果你的審查佇列現在大多是 agent 寫的 diff，值得一試。</div>
+<div class="news-links"><a class="news-link" href="https://chonk.gg/" rel="noopener" target="_blank">↗ chonk.gg</a><a class="news-link" href="https://elixirstatus.com/p/NtbCI-dashbit-is-launching-a-new-product" rel="noopener" target="_blank">↗ 發表公告</a></div>
+</div>
+<div class="card news-card" id="ai-jido-v3-beta3">
+<div class="news-title">Jido 3.0.0-beta.3：可持久化 agent 有了真正的位址 <span class="news-pill news-pill-green">3.0.0-beta.3</span></div>
+<div class="news-body">v3 系列現在為 agent 提供持久的身分：<code>Jido.Agent.Address</code> 取代 <code>ref:</code>。<code>Jido.Exec.run/4</code> 負責本機執行，<strong><code>Jido.Durable</code> 負責帶 checkpoint 的執行</strong>，而 <code>Jido.Plugin.Scheduler</code> 改名為 <code>Jido.Plugin.Timer</code>。它也減少了儲存的 ReAct context，並在文件中說明復原期間模型或工具呼叫何時可能重複執行。目前仍是 beta。正式環境請繼續使用 2.4，但如果打算遷移，現在就該讀 v2 到 v3 的遷移指南。</div>
+<div class="news-links"><a class="news-link" href="https://github.com/agentjido/jido/releases/tag/v3.0.0-beta.3" rel="noopener" target="_blank">↗ 發布</a><a class="news-link" href="https://github.com/agentjido/jido/blob/v3.0.0-beta.3/guides/reference/v2-to-v3-migration.md" rel="noopener" target="_blank">↗ 遷移指南</a></div>
+</div>
+<div class="card news-card" id="ai-langchain-sagents">
+<div class="news-title">LangChain 0.16 → 0.17 變更預設行為；Sagents 跟進 <span class="news-pill news-pill-orange">→ 0.17.0</span></div>
+<div class="news-body">升版前有兩項行為變更需要留意。<strong>在 0.16 中，回傳 <code>{:interrupt, …}</code> 的工具現在會以 <code>{:interrupt, chain, data}</code> 結束執行</strong>，所以要為它加一個 clause。<code>run_until_tool_used</code> 現在也只在<em>成功</em>的呼叫時才停止。在 0.17 中，<code>DataExtractionChain</code> 會強制發出 extraction 工具呼叫、Claude 可在 Vertex AI 上執行，並會解析網頁搜尋的引用來源。Sagents 0.21.8 → 0.22.1 需要 LangChain 0.17。它新增了共用且有快取的 Anthropic system prompt、在產生的 LiveView 中分頁顯示對話紀錄，以及 <code>handle_info/3</code> middleware callback。</div>
+<div class="news-links"><a class="news-link" href="https://github.com/brainlid/langchain/releases/tag/v0.16.0" rel="noopener" target="_blank">↗ langchain 0.16</a><a class="news-link" href="https://github.com/brainlid/langchain/releases/tag/v0.17.0" rel="noopener" target="_blank">↗ langchain 0.17</a><a class="news-link" href="https://github.com/sagents-ai/sagents/releases/tag/v0.22.1" rel="noopener" target="_blank">↗ sagents 0.22.1</a></div>
+</div>
+<div class="card news-card" id="ai-prompt-optimizers">
+<div class="news-title">DSPy 風格的 prompt 最佳化一次來兩個：DSXir 與 Tune <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">DSXir（12/7 發表，0.6.0-rc.3）自稱「大致相當於 DSPy」。它有 ReAct、Chain-of-Thought 與沙箱化的 CodeAct，還有 <strong>GEPA、MiPROv2 與 SIMBA 最佳化器</strong>，可透過 ReqLLM 或 Sycophant 使用。Jido 的 Tune 0.5.1（11/19）會依具名分數評估函式與 prompt，將勝出者與保留的基準線比較，並把學到的值匯出為帶版本號的 JSON。兩者都需要一個可供最佳化的指標。如果你已經有了，就別再手動調 prompt 了。</div>
+<div class="news-links"><a class="news-link" href="https://elixirforum.com/t/dsxir-declarative-self-improving-elixir/77681" rel="noopener" target="_blank">↗ dsxir 討論串</a><a class="news-link" href="https://hex.pm/packages/dsxir" rel="noopener" target="_blank">↗ hex.pm dsxir</a><a class="news-link" href="https://github.com/agentjido/tune/releases/tag/v0.5.1" rel="noopener" target="_blank">↗ tune 0.5.1</a></div>
+</div>
+<div class="card news-card" id="ai-otp-debug-mcp">
+<div class="news-title">otp_debug_mcp 0.16：讓 agent 除錯線上節點，連 Nerves 也行 <span class="news-pill news-pill-green">0.16.3</span></div>
+<div class="news-body">一個以 <em>hidden node</em> 身分連上執行中 BEAM 節點的 MCP 伺服器，因此目標上不需要安裝任何東西。它能診斷記憶體成長、mailbox、crash loop 與緩慢的呼叫。0.16 新增 Nerves 支援：讀取 RingLogger、修正 32 位元板子上的 word size，並透過 <code>nerves_ssh</code> 建立通道。在一次盲測中，agent <strong>在 76 秒內找出了兩個刻意埋下的錯誤</strong>。作者警告它尚未經過實戰考驗，而且工具輸出會送到你的 AI 供應商，所以別讓它碰正式環境的資料。</div>
+<div class="news-links"><a class="news-link" href="https://elixirforum.com/t/otp-debug-mcp-0-16-ai-assisted-debugging-of-live-nerves-devices-looking-for-someone-with-a-real-board/77623" rel="noopener" target="_blank">↗ elixirforum 討論串</a><a class="news-link" href="https://github.com/ayarodionov/otp_debug_mcp/releases/tag/v0.16.3" rel="noopener" target="_blank">↗ 發布</a></div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="ai-req-llm">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">ReqLLM 1.31 → 1.32：新的 provider，外加 Kino 工具 <span class="news-pill news-pill-green">1.32.0</span></div>
+<div class="news-body">1.32 新增 UberLLM provider、Gemini Interactions API、Gemini 4 的 <code>:xhigh</code>，以及背景執行的 OpenAI Responses 與 Bedrock 批次作業。它新增了 <strong>Livebook 可選用的 Kino 工具</strong>，並修正 Anthropic 結構化輸出（現在以 <code>output_config.format</code> 傳送）。1.31 現在優先採用 provider 回報的費用，而非目錄上的估算值。如果你按 token 計費，請升級。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/agentjido/req_llm/releases/tag/v1.32.0" rel="noopener" target="_blank">↗ 1.32.0</a>
+<a class="news-link" href="https://github.com/agentjido/req_llm/releases/tag/v1.31.0" rel="noopener" target="_blank">↗ 1.31.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-llm-call-agent-call">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">llm_call + AgentCall：不需要 runtime 的工具迴圈 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">出自 <code>tool_call</code> 的作者。<code>llm_call</code>（三週內從 0.1 到 0.11）透過 Finch 處理單次請求與單次回應。AgentCall（0.1 → 0.4）以<strong>普通 struct 執行工具迴圈，可以暫停、儲存，並在另一個 process 中恢復</strong>。它支援核准暫停、checkpoint，以及把 agent 當成工具使用。如果你想要對 Oban 友善、又不必每段對話各開一個 GenServer 的 agent，它很適合。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/agentcall-a-resumable-tool-loop-for-llm-call/77594" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://hex.pm/packages/agent_call" rel="noopener" target="_blank">↗ hex.pm agent_call</a>
+<a class="news-link" href="https://hex.pm/packages/llm_call" rel="noopener" target="_blank">↗ hex.pm llm_call</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-hayata">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Hayata 2.2 → 2.3.1：先是 Elixir DSL，再來是 human-in-the-loop <span class="news-pill news-pill-green">2.3.1</span></div>
+<div class="news-body">這個 Erlang 圖形 agent 框架在 2.2.0 加入原生 Elixir DSL，並將 checkpoint 存在 Mnesia 中。2.3 新增 <strong>HITL 中斷</strong>：節點回傳 <code>{:interrupt, request}</code> 後，平行分支會保留各自的狀態，重新啟動時也會還原待處理的人工介入。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/hayata-2-3-1-released-human-in-the-loop-support/77754" rel="noopener" target="_blank">↗ 2.3.1 討論串</a>
+<a class="news-link" href="https://elixirforum.com/t/hayata-2-2-0-an-erlang-otp-agent-framework-now-with-native-elixir-dsl-support/77517" rel="noopener" target="_blank">↗ 2.2.0 討論串</a>
+<a class="news-link" href="https://hex.pm/packages/hayata" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-omni-tangled">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">GitHub 帳號遭停權後，Omni 2.0.1 與 Beamlet 搬到 Tangled <span class="news-pill news-pill-orange">更新參照</span></div>
+<div class="news-body">Aaron Russell 的 GitHub 帳號遭到停權，<strong>他所有的 repo 與 GHCR 映像檔也隨之消失</strong>。Omni 2.0.1（新模型）、omni_agent 0.7、omni_tools 0.5、omni_ui 0.2 與 Beamlet 0.1.2 現在都放在 Tangled 上。如果你會拉取 <code>ghcr.io/…/beamlet</code>，請改用 <code>docker.io/aaronrussell/beamlet</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/omni-2-0-1-plus-omni-agent-omni-tools-and-omni-ui-updated-for-omni-v2-now-on-tangled/77688" rel="noopener" target="_blank">↗ omni 討論串</a>
+<a class="news-link" href="https://elixirforum.com/t/beamlet-v0-1-2-new-home-on-tangled-and-docker-hub/77690" rel="noopener" target="_blank">↗ beamlet 討論串</a>
+<a class="news-link" href="https://tangled.org/aaronrussell.dev/omni" rel="noopener" target="_blank">↗ tangled</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-tidewave">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Tidewave app 1.2：強化 proxy 安全性，Mistral Vibe 現在可以用了 <span class="news-pill news-pill-green">1.2.1</span></div>
+<div class="news-body">Tidewave 1.2.0 <strong>要求 proxy 與 sandbox 回應必須帶有 <code>x-tidewave-proxy</code> header</strong>，因此瀏覽器無法再直接開啟 proxy 請求。這是有人回報的問題，請更新桌面 app。Mistral Vibe 3.2.0 修正了 ACP handshake，現在可在 Tidewave 中執行，讓你多了一個來自歐洲、非前沿模型的選項。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/tidewave-ai/tidewave_app/releases/tag/v1.2.0" rel="noopener" target="_blank">↗ 1.2.0 發布</a>
+<a class="news-link" href="https://elixirforum.com/t/you-can-now-use-mistral-vibe-with-tidewave/77774" rel="noopener" target="_blank">↗ mistral vibe 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-signpost">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Signpost：讓 agent 讀得懂你的 Phoenix app <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">任何頁面都能以 Markdown 形式提供：透過 <code>/page.md</code>，或在請求指定 <code>Accept: text/markdown</code> 時，內容由你原本就會渲染的 HTML 產生。它也加入 <code>llms.txt</code>、一份<strong>對 AI 搜尋與 AI 訓練爬蟲分別設定規則的 robots.txt</strong>，以及一個測試輔助函式。出自開發 Fude 的 hattoriai 團隊。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/signpost-make-your-phoenix-app-readable-by-chatgpt-claude-and-other-ai-agent/77721" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://hex.pm/packages/signpost" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-potions-mcp">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Potions MCP：Claude Code 把 Phoenix 部署到你自己的 VPS</div>
+<div class="news-body">加入 Potions MCP 伺服器後，agent 會 commit、建立私有 repo、在 DigitalOcean 開一台機器並完成部署。防護措施做得很好：它會<strong>顯示規格與價格並等待核准</strong>，agent 永遠看不到機密的值，也無法刪除伺服器。任何會實際動手做事的 MCP 伺服器，都值得參考這個模式。</div>
+<div class="news-links">
+<a class="news-link" href="https://potions.io/blog/claude-code-deploy-phoenix-app" rel="noopener" target="_blank">↗ potions 部落格</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-yoke">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Yoke 0.31 → 0.36：這個 Elixir coding harness 幾乎天天發布 <span class="news-pill news-pill-green">0.36.1</span></div>
+<div class="news-body">一個用本機靜態分析檢查模型輸出的 DeepSeek/OpenRouter harness。一位非程式設計師回報，他只花了<strong>約 €5 的 API 費用</strong>就做出一個可運作的 Phoenix 信用卡資料同步 app，自己完全沒寫程式碼，也坦言不知道它內部如何運作。令人驚豔，也有點嚇人。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/yoke-elixir-harness-is-fantastic-llm-coding-a-phoenix-app-to-sync-credit-card-data/77756" rel="noopener" target="_blank">↗ 使用心得</a>
+<a class="news-link" href="https://github.com/Oeditus/yoke/releases/tag/v0.36.1" rel="noopener" target="_blank">↗ 發布</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-lmml">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">lmml 0.3：用來儲存 agent 對話的 Markdown 超集 <span class="news-pill news-pill-green">0.3.0</span></div>
+<div class="news-body">把 agent 對話紀錄存成可 diff 的文字，可以用 email 寄送或放進 git，附加檔案則以 <code>.lmmlz</code> zip 打包。0.3 讓解析器變得嚴格（無效的 LMML 不再能被解析），並<strong>加入 zip bomb 防護</strong>。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/lmml-a-format-to-store-conversations-with-agents/76592" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://lmml.hexdocs.pm" rel="noopener" target="_blank">↗ hexdocs</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-zornek-workflow">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Mike Zornek 的〈AI Workflow Notes, December 2026〉</div>
+<div class="news-body">一篇實用的六個月後續追蹤。他使用 fork 出來的 skill（先 <code>/diff-review</code>，再 <code>/code-review</code>）以及在 worktree 中平行執行的 agent，但遇到困難的問題時會自己獨力處理。他持有 Tidewave 團隊授權。<strong>沒有任何 agent 會碰到正式環境資料</strong>；能清除 PII 的正式環境 MCP 伺服器還只是未來的構想。他的建議：別花好幾週在每個月都會變的工具上。</div>
+<div class="news-links">
+<a class="news-link" href="https://mikezornek.com/posts/2026/12/ai-workflow-notes/" rel="noopener" target="_blank">↗ 部落格文章</a>
+<a class="news-link" href="https://elixirforum.com/t/ai-workflow-notes-december-2026/77769" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項：Lotus 2.0「Ask AI」 · Alloy 0.16 · ai_checker_humanizer · agent session 與 Docker Swarm · James Gray 談 coding agent</div>
+<div class="news-body">Lotus 2.0（Phoenix 的 SQL/BI 工具）新增 <strong>「Ask AI」指令</strong>與 <code>Lotus.MCP</code> 圖表工具。與模型無關的 agent harness Alloy 推出 0.16.0。有一個新的 Req 客戶端，對接 AI 文字偵測與改寫服務。一篇文章說明為什麼長達 40 分鐘的有狀態 agent session 會打破 Swarm「容器可互換」的模型。另外，BEAM There, Done That 與 James Gray 聊 coding agent 與 runtime。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/lotus-sql-editor-dashboards-and-ai-assistant-for-phoenix-2-0-released-schedules-alerts-and-a-rebuilt-ui/77770" rel="noopener" target="_blank">↗ lotus 2.0</a>
+<a class="news-link" href="https://hex.pm/packages/alloy" rel="noopener" target="_blank">↗ alloy</a>
+<a class="news-link" href="https://elixirforum.com/t/aicheckerhumanizer-elixir-client-for-ai-text-detection-and-rewriting/77733" rel="noopener" target="_blank">↗ humanizer</a>
+<a class="news-link" href="https://t0ha.dev/en/elixir/devops/2026/11/24/swarm-assumes-stateless.html" rel="noopener" target="_blank">↗ swarm 文章</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=XJ2EwZmUZDk" rel="noopener" target="_blank">↗ james gray 影片</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="ml">
+<div class="news-section-head">
+<span class="news-section-icon">📈</span>
+<h2 class="news-section-title">機器學習 — Nx 1.1 修正梯度，Transmuter 提供 LLM 服務</h2>
+<span class="news-badge news-badge-ai">ML</span>
+</div>
+<div class="news-callout news-callout-orange">本週只做一件事：<strong>將 Livebook 升級到 0.19.12（或 0.18.8）</strong>。開啟惡意 notebook 時，其中的程式碼可能在你沒有執行任何內容的情況下就被執行。Nx 方面，1.1 是一個修正正確性的版本，而 Transmuter 3.0 讓 Nx 成為真正的 LLM 服務堆疊。Axon、Bumblebee 與 Scholar 本月沒有新版本。</div>
+<div class="news-grid">
+<div class="card news-card" id="ml-nx-1-1">
+<div class="news-title">Nx · EXLA · Torchx 1.1 + XLA 0.12 <span class="news-pill news-pill-green">1.1.0</span></div>
+<div class="news-body">Nx 1.1（11/27）主要是<strong>梯度與型別的正確性修正</strong>。經過條件分支的梯度會被重複計算兩次、<code>Nx.sigmoid/1</code> 的梯度在極端輸入下會變成非有限值，而溢位的整數會默默 wrap around；現在這些情況都會拋出錯誤。<code>:f8_e4m3fn</code> 獲得大量修正。EXLA 新增 <code>EXLA.to_executable/3</code>，以及針對已編譯程式的 <code>memory_stats/1</code> 與 <code>cost_analysis/1</code>，Torchx 則會重用 donated buffer。EXLA 1.1 無法以 GCC 建置；<strong>XLA 0.12（12/14）修正了這個問題</strong>，並改用 Jax 0.12 的 XLA，同時修正一個 cuDNN 編譯時的 race condition。</div>
+<div class="news-links"><a class="news-link" href="https://github.com/elixir-nx/nx/releases/tag/v1.1.0" rel="noopener" target="_blank">↗ nx 發布</a><a class="news-link" href="https://github.com/elixir-nx/nx/blob/main/nx/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a><a class="news-link" href="https://github.com/elixir-nx/xla/releases/tag/v0.12.0" rel="noopener" target="_blank">↗ xla 0.12</a></div>
+</div>
+<div class="card news-card" id="ml-transmuter-3">
+<div class="news-title">Transmuter 3.0：在 Nx 上以 continuous batching 提供 LLM 服務 <span class="news-pill news-pill-green">3.0.0</span></div>
+<div class="news-body">George Guimarães 的 Transmuter 可在任何 Nx 後端上執行 Hugging Face ONNX 模型，無需撰寫任何模型程式碼。3.0（12/1）為 decoder、視覺語言模型與 Whisper 加入<strong>支援 prefix KV 重用的 continuous batching 伺服器</strong>。請求可以從<em>叢集中的任何節點</em>發送，該節點會把工作交給餘裕最多的伺服器。Decode 迴圈現在在 EMLX 上執行。破壞性變更：需要 Nx 1.1，加上 EMLX 0.6 或 EXLA 1.1。</div>
+<div class="news-links"><a class="news-link" href="https://github.com/georgeguimaraes/transmuter/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ 更新紀錄</a><a class="news-link" href="https://elixirforum.com/t/transmuter-run-hugging-face-onnx-models-on-nx-with-no-model-code/77175" rel="noopener" target="_blank">↗ elixirforum 討論串</a></div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="ml-emlx">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">EMLX 0.5 → 0.6：Apple Silicon 後端追上 Nx 1.x <span class="news-pill news-pill-green">0.6.0</span></div>
+<div class="news-body">0.5 支援 Nx 1.0。0.6 改用 MLX 0.32.4，並新增 <code>EMLX.async_eval/1</code>，讓 decode 迴圈可以超前一步執行。它會<strong>在 tensor 被垃圾回收時釋放 MLX 陣列</strong>、真正在 CPU 上執行 <code>device: :cpu</code> 的程式，並修正 <code>indexed_add</code> 在非首軸上的問題，這個問題曾導致 <code>Nx.take</code> 的梯度出錯。如果你在 Mac 上執行，請升級。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-nx/emlx/releases/tag/v0.6.0" rel="noopener" target="_blank">↗ 0.6.0 發布</a>
+<a class="news-link" href="https://github.com/elixir-nx/emlx/releases/tag/v0.5.0" rel="noopener" target="_blank">↗ 0.5.0 發布</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ml-explorer-0-14">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Explorer 0.14：一批日常會用到的 Series 函式 <span class="news-pill news-pill-green">0.14.0</span></div>
+<div class="news-body">新增 <code>diff/2</code>、<code>pct_change/2</code>、<code>kurtosis/2</code>、<code>log1p/1</code>、<code>is_unique/1</code>、<code>starts_with/2</code>、<code>strip_prefix/2</code> 以及月份相關的輔助函式。<strong><code>DataFrame.frequencies/3</code> 不再給出 0 的計數</strong>，受影響的是第一欄為 <code>nil</code> 的列。字串轉日期的轉型不再使用 Polars 已棄用的 cast。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-explorer/explorer/releases/tag/v0.14.0" rel="noopener" target="_blank">↗ 發布</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ml-evision-1-2-rc">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Evision 1.2.0-rc.0 → rc.1：關鍵字參數現在真的會傳到 OpenCV 了 <span class="news-pill news-pill-orange">測試 rc 版</span></div>
+<div class="news-body">在 288 個函式中，全部使用關鍵字參數的呼叫只接受 C++ 的寫法（例如 <code>C:</code>），而且<strong>該值從未傳到 OpenCV</strong>。現在使用 C++ 寫法會拋出錯誤。<code>SVM.clear/1</code> 與 <code>StereoBM.write/2</code> 等被覆寫的方法，自 v0.1.1 以來的每個版本都呼叫到什麼都不做的基礎版本。CUDA 常數移到 <code>Evision.Constant.CUDA</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/cocoa-xu/evision/releases/tag/v1.2.0-rc.1" rel="noopener" target="_blank">↗ rc.1</a>
+<a class="news-link" href="https://github.com/cocoa-xu/evision/releases/tag/v1.2.0-rc.0" rel="noopener" target="_blank">↗ rc.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ml-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項：Pythonx 0.4.12 · Livebook 0.19.11 · ReqLLM Kino 工具</div>
+<div class="news-body">Pythonx 同時接受 <code>fine</code> 0.1 與 0.2，因此可以和 EMLX 0.6 一起使用。Livebook 0.19.11 修正了 <code>Mix.install/1</code> 在 Linux AppImage 中崩潰的問題。ReqLLM 1.32 提供<strong>可選用的 Kino 工具</strong>，方便在 notebook 中處理 LLM 相關工作。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/livebook-dev/pythonx/tree/v0.4.12" rel="noopener" target="_blank">↗ pythonx</a>
+<a class="news-link" href="https://github.com/livebook-dev/livebook/releases/tag/v0.19.11" rel="noopener" target="_blank">↗ livebook 0.19.11</a>
+<a class="news-link" href="https://github.com/agentjido/req_llm/releases/tag/v1.32.0" rel="noopener" target="_blank">↗ req_llm 1.32</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="tooling">
+<div class="news-section-head">
+<span class="news-section-icon">🧰</span>
+<h2 class="news-section-title">工具 — Playwright 1.x、三種 Fuzzing、安全的即時追蹤</h2>
+<span class="news-badge news-badge-libs">測試之月</span>
+</div>
+<div class="news-callout">測試是本月表現最好的領域。Playwright 有了真正的 1.x Elixir 移植版，TestServer 來到 1.0，BEAM 的 fuzzing 現在有<em>三</em>種選擇：ExFuzz、beam_fuzz，以及由 TLA+ 驅動的 Pitia。除錯方面，Voyager 帶來可安全用於正式環境的 tracer。（Expert LSP 0.2.5/0.2.6 收錄在 Core 區。）</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="tooling-playwright-ex-165">
+<div class="news-title">playwright_ex 1.65 — Playwright Test 移植到 ExUnit <span class="news-pill news-pill-red">1.65.0</span></div>
+<div class="news-body">Elixir 的 Playwright client 推出第一個 1.x 版本（12/9；1.65.1 於 12/12 推出）。它是<strong>官方 JS client 的移植版，外加一層 <code>Playwright.Test</code> ExUnit 層</strong>：每個測試一個池化的瀏覽器、依設定、專案、模組與 describe 區塊逐層疊加的選項、裝置描述檔、<code>Expect</code> matcher 與 snapshot、包含 <code>assert</code> 步驟與 app 日誌的 trace，以及 GitHub/HTML/JSON reporter。phoenix_test_playwright 0.20.0-rc.2 與 rc.3 改用它，並帶來破壞性變更。錄製改為 <code>@tag Playwright.Test.use(trace: :on)</code>，單純的 <code>trace</code>/<code>screenshot</code> tag 會被忽略，<code>browser:</code> 改為 <code>browser_name:</code>。<em>如果你在用 0.20 RC，現在就遷移；如果還在 0.19，請等 0.20 正式版。</em></div>
+<div class="news-links">
+<a class="news-link" href="https://playwright-ex.hexdocs.pm/1.65.1/changelog.html" rel="noopener" target="_blank">↗ 更新紀錄</a>
+<a class="news-link" href="https://github.com/ftes/phoenix_test_playwright/releases/tag/v0.20.0-rc.3" rel="noopener" target="_blank">↗ phoenix_test_playwright rc.3</a>
+<a class="news-link" href="https://github.com/ftes/phoenix_test_playwright/releases/tag/v0.20.0-rc.2" rel="noopener" target="_blank">↗ rc.2</a>
+</div>
+</div>
+<div class="card news-card" id="tooling-fuzzing">
+<div class="news-title">Fuzzing 與 model-based testing 登場 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body"><strong>ExFuzz 0.2</strong>（12/8–13）新增能感知 BEAM 的比較探針、成本更低的插樁（instrumentation），以及帶型別的產生器。已有好幾個專案在 CI 中執行它，並取回 crash fixture。<strong>beam_fuzz</strong>（12/2）是建構在 OTP 27 JIT <code>:line_counters</code> 之上、零相依的 fuzzer。它會從 <code>:debug_info</code> 重新編譯你的模組並檢查 BEAM 安全規則，因此很適合二進位解析器與協定解碼器。<strong>Pitia</strong>（12/2）把 TLA+ 的子集編譯成在 ExUnit、EUnit 或 Common Test 中執行的 PropEr 狀態機測試，不需要 Java，也不需要 TLC。<em>如果你會解析不受信任的位元組，這一季就把其中一個加進 CI。</em></div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/exfuzz-v0-2-fuzzing-for-elixir-just-became-way-stronger/77752" rel="noopener" target="_blank">↗ exfuzz 0.2</a>
+<a class="news-link" href="https://github.com/brunoerg/beam_fuzz" rel="noopener" target="_blank">↗ beam_fuzz</a>
+<a class="news-link" href="https://elixirforum.com/t/pitia-on-demand-tla-model-based-testing-for-erlang-and-elixir/77619" rel="noopener" target="_blank">↗ pitia</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="tooling-test-doubles">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">TestServer 1.0 · Loopback — 用真正的 socket 測試，而不是 stub <span class="news-pill news-pill-red">1.0.0</span></div>
+<div class="news-body"><strong>TestServer 1.0（12/4）現在除了 HTTP 與 WebSocket，也能模擬 SSH、TCP 與 UDP 服務</strong>，並支援 IPv6 與 TLS。API 有破壞性變更：HTTP 移到 <code>TestServer.HTTP</code>，<code>add/1</code> 改為 <code>handle/1</code>，<code>x509_suite/0</code> 改為 <code>cacerts/0</code>。新推出的 Loopback（12/6）走另一條路。它會攔截對外請求並轉送到記憶體內的假服務，因此正式環境的程式碼不需要 behaviour，也不需要注入 client。</div>
+<div class="news-links">
+<a class="news-link" href="https://test-server.hexdocs.pm/1.0.0/CHANGELOG.html#v1-0-0-2026-12-03" rel="noopener" target="_blank">↗ testserver 更新紀錄</a>
+<a class="news-link" href="https://elixirforum.com/t/loopback-run-your-tests-against-fake-external-services/77668" rel="noopener" target="_blank">↗ loopback</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-voyager-03">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Voyager 0.3 — Observer 替代品加入安全的即時追蹤 <span class="news-pill news-pill-green">0.3.0</span></div>
+<div class="news-body">Software Mansion 的桌面版節點檢視工具現在可以即時追蹤任何 MFA，顯示參數、回傳值、例外與耗時。<strong>每個 session 都必須設定停止條件</strong>，大型 term 會先在遠端節點上截短，像 <code>Enum</code> 這類熱門模組則會被拒絕追蹤，除非你指定 pid。這讓它能用在正式環境的節點上。Agent 可以透過 MCP 提議一個 trace，由你核准後才會執行。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/voyager-beam-node-inspector-v0-3-0-released-with-function-call-tracing/77736" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://voyager.swmansion.com/" rel="noopener" target="_blank">↗ 網站</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-vulncheck">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">VulnCheck — BEAM 版的 govulncheck <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">套件層級的稽核會把整個相依套件標記起來。VulnCheck 更進一步：它讀取 EEF CNA 安全公告現在會公布的確切函式名稱，並走訪你的<strong>巨集展開後的 <code>.beam</code> 呼叫圖</strong>，因此只回報你的 release 實際呼叫得到的漏洞函式。它支援 Elixir、Erlang（rebar.lock）與 Gleam（manifest.toml），沒有任何 runtime 相依，並在這段期間從 1.0.1 更新到 1.0.4。搭配 <code>mix hex.audit</code> 一起執行，來分流那份長長的 CVE 清單。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/vulncheck-function-level-reachability-vulnerability-scanner-for-elixir-erlang-gleam-govulncheck-for-the-beam-zero-runtime-deps/77441" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://github.com/Voskan/vulncheck" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-exdoc-0405">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">ExDoc 0.40.5 — 標示已退役版本、可連結私有相依套件 <span class="news-pill news-pill-green">0.40.5</span></div>
+<div class="news-body">版本下拉選單現在會<strong>標示已退役（retired）的版本</strong>，在這個許多安全修補讓 Hex 上的版本被退役的月份格外重要。連到私有 Hex 相依套件的連結現在能正確解析，大型專案建置更快，支援 Tangled 原始碼 URL，EPUB 範本也會正確跳脫。順手升級即可。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-lang/ex_doc/releases/tag/v0.40.5" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-stampede-15">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Stampede 1.5 — 會檢查每則訊息都送達的負載測試 <span class="news-pill news-pill-green">1.5.0</span></div>
+<div class="news-body">開啟 <code>track: true</code> 後，每個虛擬使用者都會檢查每個傳送者的訊息是否恰好送達一次且順序正確。作者的實測：<strong>在單台 8 核心機器上 100k 使用者、每秒約 87k 次投遞、p99 1.5 ms，且沒有任何遺失</strong>。這版也新增了混沌測試、profiling，以及在 CI 中執行負載測試的 GitHub Action。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/stampede-1-5-checking-that-every-message-arrives-chaos-testing-profiling-and-a-github-action/77689" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://github.com/mandar1045/stampede/releases/tag/v1.5.0" rel="noopener" target="_blank">↗ 發布頁面</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-deploy">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Potions — 自備伺服器，從任何 git 託管平台部署</div>
+<div class="news-body">Potions 現在能把<strong>任何全新的 Ubuntu 24.04 伺服器</strong>設定好 Caddy、SSL、Postgres 或 SQLite 以及防火牆，並可從 GitLab、Gitea、Forgejo 或 Codeberg 部署。想離開 PaaS 的人多了一個自架選項。它的 Claude Code 部署流程收錄在 AI 區。</div>
+<div class="news-links">
+<a class="news-link" href="https://potions.io/blog/bring-your-own-server" rel="noopener" target="_blank">↗ potions 自備伺服器</a>
+<a class="news-link" href="https://potions.io/blog/deploy-from-anywhere" rel="noopener" target="_blank">↗ 從任何地方部署</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項 — Prisma 0.2.12 · TraceGuard · hawk_eye · Terra · Igniter 0.9</div>
+<div class="news-body">Dialyzer 的替代方案 Prisma 從 0.2.9 升到 0.2.12，加入 guard refinement 與更清楚的型別不符錯誤訊息。TraceGuard 0.1 會在請求失敗時寫出一份經過遮蔽的單次請求報告：路由、附耗時的 Ecto 查詢，以及例外。hawk_eye 透過外部 heartbeat 抓出從未執行的 Oban job。Terra 1.5 是 Elm 風格、零相依的 TUI 函式庫，範例是一個 <code>mix test</code> watcher。Igniter 0.9 新增 <code>--runtime</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://prisma.altenwald.com/blog/prisma-0-2-12-reading-the-board-and-adversarial-audits/" rel="noopener" target="_blank">↗ prisma 0.2.12</a>
+<a class="news-link" href="https://elixirforum.com/t/traceguard-redacted-diagnostic-reports-for-failed-phoenix-requests/77567" rel="noopener" target="_blank">↗ traceguard</a>
+<a class="news-link" href="https://github.com/EssenceOfChaos/hawk_eye" rel="noopener" target="_blank">↗ hawk_eye</a>
+<a class="news-link" href="https://elixirforum.com/t/terra-a-zero-dependency-terminal-ui-library-for-elixir/77768" rel="noopener" target="_blank">↗ terra</a>
+<a class="news-link" href="https://github.com/ash-project/igniter/releases/tag/v0.9.0" rel="noopener" target="_blank">↗ igniter 0.9</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="beyond">
+<div class="news-section-head">
+<span class="news-section-icon">🦀</span>
+<h2 class="news-section-title">互通、WASM 與嵌入式 — 在 BEAM 上跑 Linux，在瀏覽器裡跑 BEAM</h2>
+<span class="news-badge news-badge-comm">WASM 雙向發展</span>
+</div>
+<div class="news-callout">本月的主題是 WebAssembly，而且是雙向的。BEAM 現在<em>執行</em> Wasm 的能力已足以開機 Linux，而 BEAM 本身<em>跑在</em> Wasm 裡的能力，也足以在瀏覽器分頁中執行完整的 Livebook。Nerves 兩者都用上了：新網站的展示就是一個跑在你瀏覽器裡的 Nerves 系統。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="beyond-erlang-wasm-linux">
+<div class="news-title">在 BEAM 上跑 Linux — benoitc 的 erlang_wasm 技術堆疊 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">Benoît Chesneau（gunicorn 與 hackney 的作者）以 <code>erlang_wasm</code> 為基礎發布了一連串專案，這是一個純 Erlang 的 WebAssembly runtime，在這段期間從 0.22 升到 0.25。<strong><code>unkernel_beam</code> 能從 Erlang 開機一個編譯成 Wasm 的真正 Linux 核心</strong>，附有終端機，以及可儲存與還原的機器快照。它可在三種後端上執行：純 Erlang、Wasmtime NIF，或 <code>wasm2nif</code>（12/13）。wasm2nif 會把 Wasm 模組預先（AOT）編譯成可攜的 C11 NIF。另一個新專案：<code>pdp11_beam</code> 在編譯成 Wasm 的 SIMH PDP-11 上開機 2.11BSD。<em>目前大多是炫技，但 wasm2nif 提供了一種新方式，不必寫 Rust 或 C NIF 也能發布沙箱化的原生程式碼。</em>需要 OTP 29。</div>
+<div class="news-links">
+<a class="news-link" href="https://benoitc.github.io/unkernel_beam/" rel="noopener" target="_blank">↗ unkernel_beam 網站</a>
+<a class="news-link" href="https://github.com/benoitc/erlang_wasm/releases/tag/0.25.0" rel="noopener" target="_blank">↗ erlang_wasm 0.25</a>
+<a class="news-link" href="https://github.com/benoitc/wasm2nif" rel="noopener" target="_blank">↗ wasm2nif</a>
+<a class="news-link" href="https://github.com/benoitc/pdp11_beam" rel="noopener" target="_blank">↗ pdp11_beam</a>
+</div>
+</div>
+<div class="card news-card" id="beyond-popcorn-popbook">
+<div class="news-title">Popcorn 實戰 — Popbook，以及在分頁裡跑完整的 Phoenix app <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">Software Mansion 推出 <strong>Popbook：基於 Popcorn、完全在瀏覽器中執行的 Livebook</strong>。每個 notebook 都是獨立的 VM，透過 distribution 連線，因此 <code>Mix.install</code> 可以運作，不同分頁中的 notebook 也能彼此溝通。另外，一位 CodeMySpec 作者在<strong>瀏覽器分頁中跑起標準的 Phoenix + Postgres app</strong>。他用了 Popcorn、在 worker 中執行並存到 IndexedDB 的 PGlite，以及充當網路層的 Service Worker。影片列出了哪些東西壞掉：citext，以及 bcrypt/argon2 無法在 Wasm 中載入。<em>打開 popbook.swmansion.com 玩個五分鐘吧。</em></div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/popbook-livebook-running-fully-in-browser-based-on-popcorn/77710" rel="noopener" target="_blank">↗ popbook 討論串</a>
+<a class="news-link" href="http://popbook.swmansion.com/" rel="noopener" target="_blank">↗ 試用 popbook</a>
+<a class="news-link" href="https://elixirforum.com/t/i-put-a-full-phoenix-app-inside-a-browser-tab-real-beam-on-webassembly-popcorn-pglite/77692" rel="noopener" target="_blank">↗ phoenix-in-a-tab</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="beyond-nerves-website">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Nerves — 新網站，以及跑在你瀏覽器裡的 Nerves 系統</div>
+<div class="news-body">nerves-project.org（也可透過 <code>nerv.es</code> 造訪）改版了，新增 RSS feed、Related Projects 頁面，並更新了文章與影片彙整。電子報也展示了 <strong><code>nerves_system_unkernel</code>，一個在瀏覽器中開機的 Nerves 系統</strong>，用的正是上面提到的 unkernel Linux-in-Wasm。Nerves 公開的正式環境案例研究仍然不多，電子報正在徵求你的案例。</div>
+<div class="news-links">
+<a class="news-link" href="https://nerves-project.org/newsletter/2026-12-03-new-website-cool-demos-and-we-want-your-stories/" rel="noopener" target="_blank">↗ 電子報 #120</a>
+<a class="news-link" href="https://steffende.github.io/nerves_system_unkernel/" rel="noopener" target="_blank">↗ nerves-in-browser 展示</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-nerves-2-pre13">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Nerves 2.0.0-pre.11 → pre.13 · 1.15.2 · nerves_system_br 1.36 <span class="news-pill news-pill-green">2.0.0-pre.13</span></div>
+<div class="news-body">pre.11 開始從韌體中移除編譯期的 <code>Mix</code> 命名空間，這對使用 Igniter 的函式庫很重要。pre.12 因為這會破壞 embedded 模式而再次關閉它，並修正了舊版 U-Boot 的 SquashFS 問題。pre.13 修正了 <code>iex -S mix</code>。<strong>兩條版本線都能無警告地接受 Elixir 1.21.0-rc.0。</strong>nerves_system_br 1.36 改用 Buildroot 2026.11。請重新建置自訂系統，並跳過 pre.11。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/nerves-project/nerves/releases/tag/v2.0.0-pre.13" rel="noopener" target="_blank">↗ pre.13</a>
+<a class="news-link" href="https://github.com/nerves-project/nerves/releases/tag/v2.0.0-pre.12" rel="noopener" target="_blank">↗ pre.12</a>
+<a class="news-link" href="https://github.com/nerves-project/nerves_system_br/releases/tag/v1.36.0" rel="noopener" target="_blank">↗ nerves_system_br 1.36</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-nerveshub-26">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">NervesHub 2.6 → 2.6.1 · nerves_hub_link 2.14 — 新的更新歷程，接著是一個 CVE <span class="news-pill news-pill-orange">→ 2.6.1</span></div>
+<div class="news-body">2.6.0 讓裝置能回報所連接的元件（MCU、Zigbee 節點、容器）並更新它們。它也會把每一次韌體更新嘗試存進 Postgres；<strong>開機時執行的 migration 會把歷程從 ClickHouse 複製出來</strong>，所以請儘快完成滾動部署。電池供電的裝置可以顯示為休眠中。2.6.1 修正了 CVE-2026-141264：在 <code>DEVICE_SHARED_SECRETS_ENABLED=true</code> 的情況下，裝置可以讓伺服器不斷建立 atom，直到節點掛掉。裝置端方面，nerves_hub_link 2.14 會忽略裝置沒有要求的驗證金鑰。NervesCloud 表示 hub 將擴展支援 Yocto、ESP32 與 AtomVM。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/nerves-hub/nerves_hub_web/releases/tag/v2.6.0" rel="noopener" target="_blank">↗ 2.6.0 發布說明</a>
+<a class="news-link" href="https://github.com/nerves-hub/nerves_hub_web/releases/tag/v2.6.1" rel="noopener" target="_blank">↗ 2.6.1 安全修補</a>
+<a class="news-link" href="https://github.com/nerves-hub/nerves_hub_link/releases/tag/v2.14.0" rel="noopener" target="_blank">↗ nerves_hub_link 2.14</a>
+<a class="news-link" href="https://nervescloud.com/blog/001-new-life-in-ota" rel="noopener" target="_blank">↗ nervescloud 發展方向</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-mob-0942">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Mob 0.9.31 → 0.9.42 — Android release build 暴露了遠端 shell <span class="news-pill news-pill-orange">→ 0.9.42</span></div>
+<div class="news-body">這個原生行動裝置 BEAM 框架發布了十二個版本。真正重要的是 0.9.41（12/5）。<strong>Android release APK 原本會在 localhost 上啟動 EPMD 與 distribution listener</strong>，因此手機上任何知道 cookie 的 app 都能取得擁有你 app 權限的 shell。請重新建置並發布。破壞性變更：tap tag 必須指名目標，而非位置（0.9.41）；iOS Column 的寬度改依最寬的子元素決定（0.9.34）。另有新功能：螢幕閱讀器動作、返回手勢攔截、<code>Mob.Device.screen_info/0</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/mob-0-9-42-released/77755" rel="noopener" target="_blank">↗ 0.9.42</a>
+<a class="news-link" href="https://elixirforum.com/t/mob-0-9-40-released/77649" rel="noopener" target="_blank">↗ 0.9.40</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-wasmex-018">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Wasmex 0.17 → 0.18.1 — 預編譯元件，<code>list&lt;u8&gt;</code> 改用 binary <span class="news-pill news-pill-green">0.18.1</span></div>
+<div class="news-body">自 11 月的 0.16 以來：Wasm 元件可以預先編譯成可重複使用的 Wasmtime 產物，並從記憶體映射檔案載入。WIT <code>list&lt;u8&gt;</code> 可接受 Elixir binary，開啟 <code>binary_byte_lists: true</code> 後也會以 binary 回傳。<code>EngineConfig</code> 現在可以調整記憶體保留量與 copy-on-write 初始化。<strong>guest 呼叫期間若觸及 deadline，現在會中斷該 instance</strong>，之後它會回傳 <code>:instance_interrupted</code>。Wasmtime 版本為 51.0.0。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/tessi/wasmex/releases/tag/v0.18.0" rel="noopener" target="_blank">↗ 0.18.0</a>
+<a class="news-link" href="https://github.com/tessi/wasmex/releases/tag/v0.18.1" rel="noopener" target="_blank">↗ 0.18.1</a>
+<a class="news-link" href="https://github.com/tessi/wasmex/releases/tag/v0.17.0" rel="noopener" target="_blank">↗ 0.17.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-robots">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">機器人與裝置 — Beam Bots 0.34 → 0.38 · Donkey Car 復活記 · 「I use Nerves, actually」</div>
+<div class="news-body">Lars Wikman 用 Nerves、<strong>Beam Bots、Membrane 攝影機串流與 LiveView 儀表板</strong>，讓五台被棄置的 Donkey Car 套件重獲新生。他在另一篇配套文章中主張，LLM 現在讓不依賴雲端的硬體實作變得可行。Beam Bots 本身發布了六個版本：command handler 的編譯期檢查，以及有速率上限的 estimator。</div>
+<div class="news-links">
+<a class="news-link" href="https://underjord.io/reviving-the-donkey-car-with-erlang.html" rel="noopener" target="_blank">↗ donkey car</a>
+<a class="news-link" href="https://underjord.io/i-use-nerves-actually.html" rel="noopener" target="_blank">↗ i use nerves, actually</a>
+<a class="news-link" href="https://github.com/beam-bots/bb/releases/tag/v0.38.0" rel="noopener" target="_blank">↗ bb 0.38</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-erxos">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">erXos — 每個 BEAM process 都是一個 OS process 的微核心作業系統 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">這是一個 Lisp Machine 風格的實驗：在以 capability 為基礎的微核心上，<strong>驅動程式、檔案系統與網路堆疊都以 Erlang 撰寫</strong>，因此驅動程式可以熱重載，單一 crash 也不會再拖垮整個系統。它還在早期階段，但已是目前對「BEAM 不就基本上是個作業系統嗎？」最好的回答。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/erxos-a-microkernel-os-with-all-drivers-filesystem-network-stack-in-erlang-where-every-beam-process-is-os-process/77466" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+<a class="news-link" href="https://erxos.org/" rel="noopener" target="_blank">↗ erxos.org</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-gleam-libs">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Gleam 函式庫 — Lustre 5.8 · stdlib 1.2 → 1.3.2 <span class="news-pill news-pill-green">5.8.0</span></div>
+<div class="news-body">Gleam 套件本月相對平靜。<strong>Lustre 5.8 加入更豐富的測試模擬</strong>（<code>typing</code>、<code>change</code>、<code>check</code>、form/input 選擇器）與 SVG 屬性，server component 在斷線時也能 <code>provides</code> context。舊的 simulate 建構函式已棄用。stdlib 發布了四個版本。Elixir 使用者注意：VulnCheck（工具區）現在也會掃描 Gleam 的 <code>manifest.toml</code>。</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/lustre-labs/lustre/releases/tag/v5.8.0" rel="noopener" target="_blank">↗ lustre 5.8</a>
+<a class="news-link" href="https://github.com/gleam-lang/stdlib/releases/tag/v1.3.0" rel="noopener" target="_blank">↗ stdlib 1.3.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">雜項 — Rucaptcha · GRiSP 2.13 · Cure ML-KEM · Nerves 演講</div>
+<div class="news-body">Rucaptcha 把 Ruby 的 captcha 繪製工具移植成預編譯的 Rust NIF，不需要 ImageMagick，也不處理 session。GRiSP 2.13 改用啟用 Rust 的工具鏈來建置預編譯的 OTP。Cure 是一種相依型別（dependently typed）的 BEAM 語言，提供了現在就能從 Elixir 呼叫的後量子 ML-KEM。新演講：Gus Workman 談 Nerves NIF 與電子紙，以及 Omer Kilic &amp; Frank Hunleth 談 Nerves「從一顆 LED 到 10,000 台裝置」。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/rucaptcha-captcha-images-drawn-by-a-rust-nif/77751" rel="noopener" target="_blank">↗ rucaptcha</a>
+<a class="news-link" href="https://github.com/grisp/grisp/releases/tag/2.13.0" rel="noopener" target="_blank">↗ grisp 2.13</a>
+<a class="news-link" href="https://github.com/cure-lang/cure_ml_kem" rel="noopener" target="_blank">↗ cure_ml_kem</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=oTuoPu4pYVs" rel="noopener" target="_blank">↗ nerves nifs 演講</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=Wfl9Vp-jdN8" rel="noopener" target="_blank">↗ kilic &amp; hunleth</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="community">
+<div class="news-section-head">
+<span class="news-section-icon">🏛️</span>
+<h2 class="news-section-title">社群：里斯本 CFP 今天截止，FOSDEM 議程出爐</h2>
+<span class="news-badge news-badge-comm">CFP 今天截止</span>
+</div>
+<div class="news-callout">這段期間社群在三個 podcast 上<strong>重述 Hex.pm 事件</strong>，各研討會 CFP 陸續截止，大家也忙著解 Advent of Code。如果你打算到里斯本演講，<em>ElixirConf EU 2027 的 CFP 今天（12/15）截止</em>。</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="community-elixirconf-eu-2027">
+<div class="news-title">ElixirConf EU 2027：CFP 今天截止 <span class="news-pill news-pill-orange">12/15</span></div>
+<div class="news-body">研討會於 <strong>2027 年 4/22–23</strong> 在里斯本舉行（Altis Grand Hotel，另有線上參加選項），4/21 為培訓日。新網站已於 11/25 上線。<strong>演講與全天培訓提案都在 12/15 截止</strong>，演講長度為 20 或 40 分鐘。門票尚未開賣，現在就加入 Super Early Bird 候補名單：過去幾屆都在 2–12 小時內售罄。網站上還有一封現成的信，可以拿來請主管批准出差。</div>
+<div class="news-links">
+<a class="news-link" href="https://sessionize.com/elixirconf-eu-2027/" rel="noopener" target="_blank">↗ sessionize cfp</a>
+<a class="news-link" href="https://www.elixirconf.eu/" rel="noopener" target="_blank">↗ elixirconf.eu</a>
+<a class="news-link" href="https://elixirforum.com/t/elixirconf-eu-2027-new-website-call-for-talks-and-super-early-bird-waiting-list/77523" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+<div class="card news-card" id="community-fosdem-2027-schedule">
+<div class="news-title">FOSDEM 2027 BEAM devroom：議程出爐 <span class="news-pill news-pill-purple">1/30</span></div>
+<div class="news-body">CFP 已於 12/3 截止，議程現已公布：<strong>1/30（六）14:45–18:30，AY 2.112 教室</strong>，地點在布魯塞爾 ULB。亮點包括 Paul Guyot 談如何最佳化 AtomVM <em>直到在 erlc 與 elixirc 上勝過 BEAM</em>、Brujo Benavides 的〈The Unsung Benefits of the BEAM〉、Nelson Vides 談高速 BEAM 程式碼、〈Gleam projects I love〉、一個 100% BEAM 實作的 regex 引擎，以及壓軸的<em>在 BEAM 上跑 Minecraft</em>。還有兩個時段待定。</div>
+<div class="news-links">
+<a class="news-link" href="https://beam-fosdem.dev/schedule/" rel="noopener" target="_blank">↗ devroom 議程</a>
+</div>
+</div>
+<div class="card news-card" id="community-built-on-elixir">
+<div class="news-title">Built on Elixir：談商業決策的新 podcast <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">Arjun Gillard 的新訪談系列，對象是<strong>選擇了 Elixir、也得承擔這個選擇</strong>的創辦人與技術主管。第 1 集（12/3）是 GridVAR 的 Mike Ratliff，他把一個運作中的電網平台從 Java 搬到 Elixir，閘道器上跑 Nerves，並發現搭配 Ash 時 AI 寫出的 Elixir 更好。第 2 集（12/10）是 Erik Johansson，他在 Next.js 上耗了兩年後，幾乎獨力重寫了 Alba Health，幾乎所有工作都交給 Oban，App 內的顧問功能則由 ReqLLM 驅動。每集都有影片、音訊與文字版。轉給你的 CTO 看吧。</div>
+<div class="news-links">
+<a class="news-link" href="https://www.youtube.com/watch?v=NOAoF_gDdKY" rel="noopener" target="_blank">↗ 第 1 集 · ratliff</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=u61wvvwM6YQ" rel="noopener" target="_blank">↗ 第 2 集 · johansson</a>
+<a class="news-link" href="https://agtalent.co.uk/built-on-elixir-erik-johansson-alba-health/" rel="noopener" target="_blank">↗ 第 2 集文字版</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="community-eef-agm">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">EEF 年度會員大會：12/17（四） <span class="news-pill news-pill-purple">會員</span></div>
+<div class="news-body">Erlang Ecosystem Foundation 的 2026 年度大會（AGM）在 <strong>12/17 分兩場舉行</strong>，一場給亞洲、非洲、澳洲與歐洲，一場給歐洲與美洲，回顧今年的活動。時間與連結會發到會員郵件列表與 EEF Slack。這段期間 EEF 其他的貼文是 Security WG 與 CNA 的安全公告。留意 AGM 上的理事會與預算報告。</div>
+<div class="news-links">
+<a class="news-link" href="https://com.erlef.org/wg/com/2026/12/07/agm-announcement.html" rel="noopener" target="_blank">↗ agm 公告</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-state-of-elixir-2026">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">State of Elixir 2026：已截止，結果待公布</div>
+<div class="news-body">Elixir Hub 的問卷已於 <strong>11/30 截止</strong>。結果會在 Elixir Hub 電子報公布，想搶先看就去訂閱。2025 年版有 1,018 位填答者，可作為比較參與度的基準。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixir-hub.com/surveys" rel="noopener" target="_blank">↗ elixir hub 問卷</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-btdt-episodes">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">BEAM There, Done That：忙碌的一個月</div>
+<div class="news-body">除了 Hex.pm 那集，節目還推出了 Omer Kilic 與 Frank Hunleth 談 Nerves「從一顆 LED 到 10,000 台裝置」（11/20），以及與 Elixir Mentor 的 Jacob Luetzow 合作的跨界集，談 LLM、規模與傷疤（11/27）。推薦收聽 <strong>James Gray 談 coding agent（12/4）</strong>：把每一次修正都變成一條 Credo 檢查，因為「程式碼庫就是 prompt」。他也會讓高風險的重寫以影子模式並行執行，直到輸出一致為止。另外，Elixir Wizards 自 7 月 S15 完結後就沒有再推出新集數。</div>
+<div class="news-links">
+<a class="news-link" href="https://www.youtube.com/watch?v=XJ2EwZmUZDk" rel="noopener" target="_blank">↗ james gray</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=Wfl9Vp-jdN8" rel="noopener" target="_blank">↗ kilic &amp; hunleth</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=rPbLWY_393I" rel="noopener" target="_blank">↗ jacob luetzow</a>
+<a class="news-link" href="https://smartlogic.fireside.fm/s15-e13-what-changed-and-what-remains-james-gray" rel="noopener" target="_blank">↗ wizards s15e13</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-talk-videos">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">演講影片：ElixirConf EU 2026 每日一部，接著是 Code BEAM Lite Stockholm</div>
+<div class="news-body">ElixirConf US 在 11/18 播完後，論壇改為<strong>每天釋出一部 ElixirConf EU 2026 演講</strong>。先從 Andrea Leopardi 的〈Agentic Elixir〉看起：連測試套件啟動時間這種小事都會拖慢 agent。接著看 Guillaume Duboc 講型別檢查器如何從 guard 推導型別，以及 Hugo Baraúna 從 Livebook 學到的分散式 Erlang 經驗。Code BEAM Lite Stockholm 的演講從 12/7 開始釋出。Prithvi Virupaksha 的演講展示了把大型狀態搬進受監督的 GenServer 後，正式環境 API 的記憶體不再隨負載成長。</div>
+<div class="news-links">
+<a class="news-link" href="https://www.youtube.com/watch?v=8ats9lzIhAo" rel="noopener" target="_blank">↗ leopardi: agentic elixir</a>
+<a class="news-link" href="https://elixirforum.com/t/how-elixir-learns-types-from-guards-guillaume-duboc-elixirconf-eu/77542" rel="noopener" target="_blank">↗ duboc：從 guard 推導型別</a>
+<a class="news-link" href="https://elixirforum.com/t/distributed-erlang-lessons-from-livebook-hugo-barauna-elixirconf-eu/77502" rel="noopener" target="_blank">↗ baraúna: livebook</a>
+<a class="news-link" href="https://elixirforum.com/t/using-otp-in-your-phoenix-app-prithvi-virupaksha-code-beam-lite-stockholm/77691" rel="noopener" target="_blank">↗ stockholm：在 phoenix 中使用 otp</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-advent-of-code-2026">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Advent of Code 2026：12 天，沒有全球排行榜</div>
+<div class="news-body">AoC 延續較短的賽制，也沒有全球排行榜。論壇從 Day 1 到 Day 12 每天都有討論串。值得關注的解題者：<strong>mudasobwa 每天都用他自己的 BEAM 語言 Cure 解題</strong>；OTP 團隊的 bjorng 使用 OTP 29 新的 <code>:graph</code> 模組；sevenseacat 則發布整潔的 Elixir 解法。想看同一題最多種解法，就讀 Day 6 的討論串。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/advent-of-code-2026-day-1/77602" rel="noopener" target="_blank">↗ day 1 討論串</a>
+<a class="news-link" href="https://elixirforum.com/t/advent-of-code-2026-day-6/77664" rel="noopener" target="_blank">↗ day 6 討論串</a>
+<a class="news-link" href="https://adventofcode.com/2026/about" rel="noopener" target="_blank">↗ aoc 介紹</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-speed-demon-ii">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Speed Demon II：關掉 JIT 的效能最佳化黑客松 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">這場免費線上黑客松於 <strong>2027 年 1/29 – 2/1</strong> 舉行，共四個題目：日誌匯入、搜尋索引、CSV join 與圖的最短路徑。Elixir、Erlang 與 Gleam 都在 26 種可參賽語言之列。在 BEAM 上<strong>JIT 會被停用，NIF 與 port 也被禁止</strong>，所以速度全得靠你的 Elixir 程式碼本身。獎金總額 $2,000。</div>
+<div class="news-links">
+<a class="news-link" href="https://speeddemon.dev/2027/" rel="noopener" target="_blank">↗ speeddemon.dev</a>
+<a class="news-link" href="https://elixirforum.com/t/2027-01-29-speed-demon-ii-hackathon-online/77633" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-prod-gurujada">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">正式環境實例：345 名學生同時在線，共用一台主機</div>
+<div class="news-body">Gurujada 辦了一場為期五天的工作坊，老師可以即時看到每位學員的狀態。架構是：一個沒人訂閱的 Presence topic、一個把它歸納成「進行中」與「卡住」的純函式，以及一個透過 <code>send_update</code> 串流回應的 AI 助教。<strong>在 394 個 LiveView 與 663 個 socket 的尖峰時，scheduler 使用率只有 7.1%</strong>，而且這台伺服器還與 Postgres 及其他應用程式共用。這是任何即時儀表板都適用的好模式。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/seeing-every-learner-in-a-live-class-of-300-presence-liveview-and-a-streaming-ai-tutor-in-production/77444" rel="noopener" target="_blank">↗ elixirforum 文章</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-hosting-pulse">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">託管動態：離開 Fly，以及「你都架在哪？」</div>
+<div class="news-body">一個每日約 9 萬名使用者的多區域 LiveView 應用程式，從 Fly.io 搬到了 Aurora。原因是：<code>bom</code> 區域被棄用、Fly 的非託管 Postgres 碰到極限，而且每次寫入都要繞地球半圈。<strong>DBConnection 錯誤從每天數百次降到一兩次</strong>，但因為跳過負載測試，第一週付出了停機的代價。12/6 一個論壇討論串調查大家把服務架在哪：一般 VPS 與實體主機（Hetzner、DataPacket）領先，主要是看在成本。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/migrating-a-multi-region-phoenix-liveview-app-from-fly-io-to-aws-via-localops/77495" rel="noopener" target="_blank">↗ fly → aws 文章</a>
+<a class="news-link" href="https://elixirforum.com/t/where-do-you-host-your-elixir-apps/77669" rel="noopener" target="_blank">↗ 你都架在哪？</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-jobs">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">職缺：新的求職板、收錄 2,553 家公司的地圖與坦白建議</div>
+<div class="news-body">Elixir Hub 新增了職缺專區，目前有來自 Supabase、Mux、PagerDuty、Square Enix、Telnyx、Glia 等公司的 <strong>43 個職缺</strong>。George Guimarães 推出了 <em>Elixir Land</em>，收錄 2,553 家正在或曾經在正式環境使用 Elixir 的公司，並列出 Elixir 團隊規模區間與使用年數，也可以當作開發客戶的名單。Mike Zornek 的〈Notes on Finding an Elixir Job〉（11/29）說得很直白：市場很艱難，<strong>人脈比求職網站有用</strong>。他目前的工作就是在一次 Slack 對話後，透過 Async Elixir Conf 的職缺板找到的。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixir-hub.com/jobs" rel="noopener" target="_blank">↗ elixir hub 職缺</a>
+<a class="news-link" href="https://elixir.land/" rel="noopener" target="_blank">↗ elixir.land</a>
+<a class="news-link" href="https://elixirforum.com/t/elixir-land-companies-using-elixir-when-and-how-big-their-teams-are/77491" rel="noopener" target="_blank">↗ elixir land 討論串</a>
+<a class="news-link" href="https://mikezornek.com/posts/2026/11/finding-an-elixir-job/" rel="noopener" target="_blank">↗ zornek：找工作</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-forum-pulse">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">論壇動態：「大家對 Ash 有共識嗎？」· 一個 GitHub 帳號消失了</div>
+<div class="news-body">Ash 的討論串沒有得出共識。支持者看重樣板程式碼較少與良好的領域建模；批評者則在意編譯時間，以及框架替你做了太多事。Zach Daniel 表示<strong>最近的版本讓 Ash 的編譯與執行「快了好幾個數量級」</strong>。另外，一位長期的 Elixir 貢獻者的 GitHub 帳號連同所有公開 repo 在毫無預警下消失。回覆中推薦了 Codeberg、Tangled，以及專注於 Elixir 的 forge 平台 Pushin。教訓是：把你的 repo 鏡像到別的地方。</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/is-there-a-consensus-on-ash/77552" rel="noopener" target="_blank">↗ ash 共識討論串</a>
+<a class="news-link" href="https://elixirforum.com/t/github-has-seemingly-nuked-my-account-and-all-my-public-repos/77661" rel="noopener" target="_blank">↗ github 帳號討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-exol-mascot">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Exol：小小的 Elixir 六角恐龍，公眾領域 <span class="news-pill news-pill-purple">新</span></div>
+<div class="news-body">一個徵求「ex-olotl」吉祥物的論壇討論串真的催生了一隻：Exol，由作者親手設計（貼文表示沒用 AI），並<strong>以 CC0 釋出</strong>，貼紙、投影片與聚會周邊都能用，商業用途也可以。它不是 Elixir 官方吉祥物，但已經是目前最接近的了。</div>
+<div class="news-links">
+<a class="news-link" href="https://exol.dev" rel="noopener" target="_blank">↗ exol.dev</a>
+<a class="news-link" href="https://elixirforum.com/t/exol-the-smol-elixir-axolotl/77762" rel="noopener" target="_blank">↗ elixirforum 討論串</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-long-reads">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">長文推薦：The BEAM at Work · 跑在 Nerves 上的 Donkey Car · Swarm 上的有狀態 agent</div>
+<div class="news-body">Stephen Ball 的 <strong>〈The BEAM at Work〉</strong>（12/3）是一篇九頁的解說，內含可在瀏覽器中互動的模擬，涵蓋排程、per-process GC、崩潰與熱程式碼載入。轉給那位老是問「為什麼不用 Node？」的同事。Lars Wikman 用 Nerves 與 BEAM Bots 讓一台被棄置的 Donkey Car 起死回生（11/20），接著又寫了〈I use Nerves, actually〉。t0ha.dev 的文章則說明了為什麼 Docker Swarm「容器可互換」的假設，在長達 40 分鐘的 agent session 上行不通。</div>
+<div class="news-links">
+<a class="news-link" href="https://strangeleaflet.com/leaflets/beam-at-work/" rel="noopener" target="_blank">↗ the beam at work</a>
+<a class="news-link" href="https://underjord.io/reviving-the-donkey-car-with-erlang.html" rel="noopener" target="_blank">↗ donkey car</a>
+<a class="news-link" href="https://underjord.io/i-use-nerves-actually.html" rel="noopener" target="_blank">↗ i use nerves, actually</a>
+<a class="news-link" href="https://t0ha.dev/en/elixir/devops/2026/11/24/swarm-assumes-stateless.html" rel="noopener" target="_blank">↗ swarm 與 agent session</a>
+</div>
+</div>
+</div>
+</div>
+</section>
