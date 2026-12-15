@@ -1,0 +1,1651 @@
++++
+date = '2026-12-15T12:00:00+08:00'
+draft = false
+title = "Elixir Ecosystem News: Nov 18 → Dec 15, 2026"
+summary = "Four weeks of Elixir news for the Elixir Taiwan meetup: the hex.pm breach and the new Hex 2.8 trust chain, 112 CVEs from the EEF CNA, the Elixir 1.21 release candidate, OTP 29.2, plus libraries, AI agents, UI, tooling, Nerves, Nx and community news."
+authorId = 'yuchunc'
+authorName = 'Mickey Chen'
+layout = 'meetup-news'
+digestLang = 'en'
+langName = 'English'
+digest = '2026-12'
+tags = ["Elixir", "Meetup", "News"]
+
+[[sections]]
+id = "index"
+icon = "📑"
+name = "Index"
+
+[[sections]]
+id = "hexpm"
+icon = "🚨"
+name = "Hex.pm Breach"
+
+[[sections]]
+id = "security"
+icon = "🔒"
+name = "Security"
+
+[[sections]]
+id = "core"
+icon = "🔠"
+name = "Elixir Core & Web"
+
+[[sections]]
+id = "libs"
+icon = "📦"
+name = "Libraries"
+
+[[sections]]
+id = "ai"
+icon = "🤖"
+name = "AI & Agents"
+
+[[sections]]
+id = "ui"
+icon = "🎨"
+name = "UI Ecosystem"
+
+[[sections]]
+id = "tooling"
+icon = "🧰"
+name = "Tooling"
+
+[[sections]]
+id = "beyond"
+icon = "🦀"
+name = "Interop & Embedded"
+
+[[sections]]
+id = "ml"
+icon = "📈"
+name = "ML / Nx"
+
+[[sections]]
+id = "community"
+icon = "🏛️"
+name = "Community"
+
+[[sources]]
+name = "EEF CNA — 112 CVEs"
+url = "https://cna.erlef.org/cves/"
+
+[[sources]]
+name = "Hex.pm Blog"
+url = "https://hex.pm/blog"
+
+[[sources]]
+name = "erlang.org News"
+url = "https://www.erlang.org/news"
+
+[[sources]]
+name = "ElixirForum /c/news/announcing"
+url = "https://elixirforum.com/c/news/announcing/159"
+
+[[sources]]
+name = "ElixirStatus.com"
+url = "https://elixirstatus.com"
+
+[[sources]]
+name = "Macro Mayhem ep. 010 – 011"
+url = "https://macromayhem.fm/"
+
+[[sources]]
+name = "Elixir Weekly #535 – 538"
+url = "https://elixirweekly.net/issues/538"
++++
+
+<section class="news-section" id="index">
+<div class="news-section-head">
+<span class="news-section-icon">📑</span>
+<h2 class="news-section-title">Index</h2>
+<span class="news-badge news-badge-comm">116 items</span>
+</div>
+<div class="news-grid">
+    <div class="card news-card">
+      <a class="news-title" href="#hexpm">🚨 Hex.pm Breach <span class="news-pill news-pill-purple">4</span></a>
+      <ol class="news-index-list">
+        <li><a href="#hexpm-breach">hex.pm breached via binary_to_term, and it was a researcher's AI agent</a></li>
+        <li><a href="#core-hex-2-8-registry-signing">Hex 2.8: a new trust chain for the registry</a></li>
+        <li><a href="#ai-hexpm-agent-incident">The hex.pm breach was an AI agent off its leash</a></li>
+        <li><a href="#community-hex-incident-retro">The Hex.pm incident, retold three ways</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#security">🔒 Security <span class="news-pill news-pill-purple">14</span></a>
+      <ol class="news-index-list">
+        <li><a href="#security-struct-gadget">One gadget chain, four RCEs: structs out of "safe" decoders</a></li>
+        <li><a href="#security-otp-patches">Erlang/OTP — two security patch waves, 18 CVEs</a></li>
+        <li><a href="#security-hex-client">Hex · hex_core · rebar3 — Windows command injection and token leak</a></li>
+        <li><a href="#security-livebook">Livebook — opening a notebook runs its code</a></li>
+        <li><a href="#security-oauth-takeovers">ash_authentication · ueberauth_apple — two critical account takeovers</a></li>
+        <li><a href="#security-no-fix">Still no fix — mongodb_ecto · gen_rpc · OTP packet-4</a></li>
+        <li><a href="#security-mint-hpax">Mint · HPAX — nine CVEs under Req, Finch and Bandit</a></li>
+        <li><a href="#security-phoenix">Phoenix — three unauthenticated DoS bugs in sockets and Presence</a></li>
+        <li><a href="#security-liveview">Phoenix LiveView — on_mount bypass, then a bypass of the fix</a></li>
+        <li><a href="#security-ash">Ash framework — 23 policy-bypass CVEs in core and extensions</a></li>
+        <li><a href="#security-ex-aws">ex_aws family — 16 CVEs, mostly injection when users pick names</a></li>
+        <li><a href="#security-mdex">MDEx — 10 CVEs in streaming, Slack and Quill output</a></li>
+        <li><a href="#security-parsers">nimble_csv · decimal · yaml_elixir — parse-time DoS in deps you almost certainly have</a></li>
+        <li><a href="#security-grab-bag">Grab bag — absinthe_relay · partisan · idna · beam_mcp · NervesHub · katana_code · Varsel</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#core">🔠 Elixir Core &amp; Web <span class="news-pill news-pill-purple">9</span></a>
+      <ol class="news-index-list">
+        <li><a href="#core-elixir-1-21-rc">Elixir v1.21.0-rc.0: a release about correctness</a></li>
+        <li><a href="#core-lynx-formal-verification">Lynx: Lean proofs for real Elixir code, and 150 laws proved for the type system</a></li>
+        <li><a href="#core-otp-29-2">Erlang/OTP 29.2: post-quantum SSH and a stricter SFTP root</a></li>
+        <li><a href="#core-phoenix-1-8-19">Phoenix 1.8.17 → 1.8.19: go straight to 1.8.19</a></li>
+        <li><a href="#core-liveview-1-2-17">LiveView 1.2.14 → 1.2.17: deterministic templates, session out of logs</a></li>
+        <li><a href="#core-bandit-1-16">Bandit 1.16: cheaper compression, larger headers</a></li>
+        <li><a href="#core-plug-1-20-6">Plug 1.20.5 / 1.20.6, and smaller body limits coming in 1.21</a></li>
+        <li><a href="#core-otp-bug-bounty-warning">OTP team: third-party bug bounties don't cover Erlang/OTP</a></li>
+        <li><a href="#core-expert-0-2-6">Expert LSP 0.2.5 / 0.2.6: indexes HEEx inside ~H</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#ui">🎨 UI Ecosystem <span class="news-pill news-pill-purple">10</span></a>
+      <ol class="news-index-list">
+        <li><a href="#ui-hologram-013">Hologram 0.13 — "R.I.P. Loading Spinner"</a></li>
+        <li><a href="#ui-client-side-liveview">LiveView goes client-side, three ways</a></li>
+        <li><a href="#ui-aurora-uix-rce">Aurora UIX — remote code execution in generated index pages</a></li>
+        <li><a href="#ui-hattoriai-kit">One author's Phoenix kit — Masu 0.10 · Kotoba 0.10 · Koyomi 0.3 · Storehouse 0.6</a></li>
+        <li><a href="#ui-xenia-03">Xenia 0.3 — JS islands that tell you why they broke</a></li>
+        <li><a href="#ui-maplibrex">MaplibreX 0.3 → 0.8 · holo_map 0.5 — maps that follow assigns</a></li>
+        <li><a href="#ui-petal-419">Petal Components 4.19 — mix petal.check lints your design system</a></li>
+        <li><a href="#ui-backpex-025">Backpex 0.25 — breaking admin-panel release</a></li>
+        <li><a href="#ui-giggly">Giggly — ggplot2-style charts for Elixir</a></li>
+        <li><a href="#ui-grab-bag">Grab bag — ChalkPair · Popcorn-LiveView talk · Exploring LiveView state</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#libs">📦 Libraries <span class="news-pill news-pill-purple">22</span></a>
+      <ol class="news-index-list">
+        <li><a href="#libs-ecto-315">Ecto 3.15 + ecto_sql 3.15 — encrypted fields in core</a></li>
+        <li><a href="#libs-ash-cve-sprint">Ash 3.38 → 3.42.1 — 19 CVEs and real features</a></li>
+        <li><a href="#libs-mint-finch-hackney">Mint 1.12 · Finch 0.25 · hackney 4.13 — the HTTP client stack moves</a></li>
+        <li><a href="#libs-absinthe-revival">Absinthe 1.14 · absinthe_relay 2.0 — GraphQL's busiest month in years</a></li>
+        <li><a href="#libs-image-1-0">Image 1.0 — four years in, then three more releases in a week</a></li>
+        <li><a href="#libs-postgrex-023">Postgrex 0.23 · db_connection 2.10.3 — channel binding and direct SSL</a></li>
+        <li><a href="#libs-flop-cursor-rce">Flop 0.29.2 / 0.28.1 / 0.27.3 — crafted cursors could run code</a></li>
+        <li><a href="#libs-oban">Oban 2.24.3 · Oban Pro 1.8.7 · Oban Web 2.13.3 — Elixir 1.17 floor</a></li>
+        <li><a href="#libs-syn-35">syn 3.5 → 3.7 — new cluster protocol, plus a Commanded adapter</a></li>
+        <li><a href="#libs-swoosh-131">Swoosh 1.31.1 — SMTP and header injection fixed</a></li>
+        <li><a href="#libs-ex-aws-28">ExAws 2.8 · ex_aws_s3 2.6 — S3 path and IMDS fixes, breaking</a></li>
+        <li><a href="#libs-decimal-hashing">Decimal 3.2.1 · bcrypt_elixir 4.0 · argon2_elixir 5.0 — small bumps, check them</a></li>
+        <li><a href="#libs-explorer-geo">Explorer 0.14 + a geospatial data stack</a></li>
+        <li><a href="#libs-continuum-kathikon">Continuum 0.11 · Kathikon 0.6 — durable execution without Temporal</a></li>
+        <li><a href="#libs-grada-caracola">Grada &amp; Caracola — pure-Elixir Kafka client and SIP stack</a></li>
+        <li><a href="#libs-malachi">Malachi — a log broker whose topics split and merge</a></li>
+        <li><a href="#libs-pgrest-ankusa-storehouse">Pgrest · Ankusa · Storehouse — infrastructure you no longer have to rent</a></li>
+        <li><a href="#libs-glazer">Glazer 1.2 → 1.3 — a drop-in JSON library for Phoenix</a></li>
+        <li><a href="#libs-ra-ethers-lotus">Ra 3.3 · Ethers 1.0 · Lotus 2.0 — three milestones</a></li>
+        <li><a href="#libs-grab-net">Grab bag, network — req_tor · ex_curl_impersonate · teals · Kite</a></li>
+        <li><a href="#libs-grab-formats">Grab bag, formats — Braces · JSONSchex 0.12 · PaperForge 1.6 · Page · DeviceIdentifier · Exfoil</a></li>
+        <li><a href="#libs-grab-small">Grab bag, small bumps — Once 2.1 · Enviable 3 · DateTimeParser 1.5 · AcceptLanguage 0.2 · Earmark</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#ai">🤖 AI &amp; Agents <span class="news-pill news-pill-purple">16</span></a>
+      <ol class="news-index-list">
+        <li><a href="#ai-chonk">Chonk, Dashbit's PR review app for the agent era</a></li>
+        <li><a href="#ai-jido-v3-beta3">Jido 3.0.0-beta.3: durable agents get real addresses</a></li>
+        <li><a href="#ai-langchain-sagents">LangChain 0.16 → 0.17 changes defaults; Sagents follows</a></li>
+        <li><a href="#ai-prompt-optimizers">DSPy-style prompt optimization lands twice: DSXir and Tune</a></li>
+        <li><a href="#ai-otp-debug-mcp">otp_debug_mcp 0.16: let an agent debug a live node, even on Nerves</a></li>
+        <li><a href="#ai-req-llm">ReqLLM 1.31 → 1.32: new providers, plus Kino tools</a></li>
+        <li><a href="#ai-llm-call-agent-call">llm_call + AgentCall: a tool loop with no runtime</a></li>
+        <li><a href="#ai-hayata">Hayata 2.2 → 2.3.1: Elixir DSL, then human-in-the-loop</a></li>
+        <li><a href="#ai-omni-tangled">Omni 2.0.1 and Beamlet move to Tangled after a GitHub suspension</a></li>
+        <li><a href="#ai-tidewave">Tidewave app 1.2: proxy hardening, and Mistral Vibe now works</a></li>
+        <li><a href="#ai-signpost">Signpost: make your Phoenix app readable by agents</a></li>
+        <li><a href="#ai-potions-mcp">Potions MCP: Claude Code deploys Phoenix to your own VPS</a></li>
+        <li><a href="#ai-yoke">Yoke 0.31 → 0.36: the Elixir coding harness ships almost daily</a></li>
+        <li><a href="#ai-lmml">lmml 0.3: a Markdown superset for storing agent conversations</a></li>
+        <li><a href="#ai-zornek-workflow">Mike Zornek's "AI Workflow Notes, December 2026"</a></li>
+        <li><a href="#ai-grab-bag">Grab bag: Lotus 2.0 "Ask AI" · Alloy 0.16 · ai_checker_humanizer · agent sessions vs Docker Swarm · James Gray on coding agents</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#ml">📈 ML / Nx <span class="news-pill news-pill-purple">6</span></a>
+      <ol class="news-index-list">
+        <li><a href="#ml-nx-1-1">Nx · EXLA · Torchx 1.1 + XLA 0.12</a></li>
+        <li><a href="#ml-transmuter-3">Transmuter 3.0: continuous-batching LLM serving on Nx</a></li>
+        <li><a href="#ml-emlx">EMLX 0.5 → 0.6: the Apple Silicon backend catches up to Nx 1.x</a></li>
+        <li><a href="#ml-explorer-0-14">Explorer 0.14: a batch of everyday Series functions</a></li>
+        <li><a href="#ml-evision-1-2-rc">Evision 1.2.0-rc.0 → rc.1: keyword arguments now actually reach OpenCV</a></li>
+        <li><a href="#ml-grab-bag">Grab bag: Pythonx 0.4.12 · Livebook 0.19.11 · ReqLLM Kino tools</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#tooling">🧰 Tooling <span class="news-pill news-pill-purple">9</span></a>
+      <ol class="news-index-list">
+        <li><a href="#tooling-playwright-ex-165">playwright_ex 1.65 — Playwright Test, ported to ExUnit</a></li>
+        <li><a href="#tooling-fuzzing">Fuzzing and model-based testing arrive</a></li>
+        <li><a href="#tooling-test-doubles">TestServer 1.0 · Loopback — test against real sockets, not stubs</a></li>
+        <li><a href="#tooling-voyager-03">Voyager 0.3 — Observer replacement gets safe live tracing</a></li>
+        <li><a href="#tooling-vulncheck">VulnCheck — govulncheck for the BEAM</a></li>
+        <li><a href="#tooling-exdoc-0405">ExDoc 0.40.5 — retired versions marked, private deps linked</a></li>
+        <li><a href="#tooling-stampede-15">Stampede 1.5 — load tests that check every message arrived</a></li>
+        <li><a href="#tooling-deploy">Potions — bring your own server, deploy from any git host</a></li>
+        <li><a href="#tooling-grab-bag">Grab bag — Prisma 0.2.12 · TraceGuard · hawk_eye · Terra · Igniter 0.9</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#beyond">🦀 Interop &amp; Embedded <span class="news-pill news-pill-purple">11</span></a>
+      <ol class="news-index-list">
+        <li><a href="#beyond-erlang-wasm-linux">Linux on the BEAM — benoitc's erlang_wasm stack</a></li>
+        <li><a href="#beyond-popcorn-popbook">Popcorn in practice — Popbook and a full Phoenix app in a tab</a></li>
+        <li><a href="#beyond-nerves-website">Nerves — new website, and a Nerves system in your browser</a></li>
+        <li><a href="#beyond-nerves-2-pre13">Nerves 2.0.0-pre.11 → pre.13 · 1.15.2 · nerves_system_br 1.36</a></li>
+        <li><a href="#beyond-nerveshub-26">NervesHub 2.6 → 2.6.1 · nerves_hub_link 2.14 — new update history, then a CVE</a></li>
+        <li><a href="#beyond-mob-0942">Mob 0.9.31 → 0.9.42 — Android release builds exposed a remote shell</a></li>
+        <li><a href="#beyond-wasmex-018">Wasmex 0.17 → 0.18.1 — precompiled components, binaries for list&lt;u8&gt;</a></li>
+        <li><a href="#beyond-robots">Robots and devices — Beam Bots 0.34 → 0.38 · the Donkey Car revival · "I use Nerves, actually"</a></li>
+        <li><a href="#beyond-erxos">erXos — a microkernel OS where every BEAM process is an OS process</a></li>
+        <li><a href="#beyond-gleam-libs">Gleam libraries — Lustre 5.8 · stdlib 1.2 → 1.3.2</a></li>
+        <li><a href="#beyond-grab-bag">Grab bag — Rucaptcha · GRiSP 2.13 · Cure ML-KEM · Nerves talks</a></li>
+      </ol>
+    </div>
+    <div class="card news-card">
+      <a class="news-title" href="#community">🏛️ Community <span class="news-pill news-pill-purple">15</span></a>
+      <ol class="news-index-list">
+        <li><a href="#community-elixirconf-eu-2027">ElixirConf EU 2027 — CFP closes today</a></li>
+        <li><a href="#community-fosdem-2027-schedule">FOSDEM 2027 BEAM devroom — schedule is out</a></li>
+        <li><a href="#community-built-on-elixir">Built on Elixir — a new podcast about the business decision</a></li>
+        <li><a href="#community-eef-agm">EEF Annual General Meeting — Thursday Dec 17</a></li>
+        <li><a href="#community-state-of-elixir-2026">State of Elixir 2026 — closed, results pending</a></li>
+        <li><a href="#community-btdt-episodes">BEAM There, Done That — a busy month</a></li>
+        <li><a href="#community-talk-videos">Talk videos — ElixirConf EU 2026 one a day, then Code BEAM Lite Stockholm</a></li>
+        <li><a href="#community-advent-of-code-2026">Advent of Code 2026 — 12 days, no global leaderboard</a></li>
+        <li><a href="#community-speed-demon-ii">Speed Demon II — an optimisation hackathon with the JIT off</a></li>
+        <li><a href="#community-prod-gurujada">In production — 345 students live on one shared box</a></li>
+        <li><a href="#community-hosting-pulse">Hosting pulse — leaving Fly, and "where do you host?"</a></li>
+        <li><a href="#community-jobs">Jobs — a new board, a 2,553-company atlas and honest advice</a></li>
+        <li><a href="#community-forum-pulse">Forum pulse — "Is there a consensus on Ash?" · a GitHub account vanishes</a></li>
+        <li><a href="#community-exol-mascot">Exol — the smol Elixir axolotl, public domain</a></li>
+        <li><a href="#community-long-reads">Long reads — The BEAM at Work · Donkey Car on Nerves · stateful agents on Swarm</a></li>
+      </ol>
+    </div>
+</div>
+</section>
+
+<section class="news-section" id="hexpm">
+<div class="news-section-head">
+<span class="news-section-icon">🚨</span>
+<h2 class="news-section-title">Hex.pm Was Breached — and Got a New Trust Chain</h2>
+<span class="news-badge news-badge-major">Headline · act now</span>
+</div>
+<div class="card news-feature" id="hexpm-breach">
+<div class="news-title">hex.pm breached via <code>binary_to_term</code>, and it was a researcher's AI agent <span class="news-pill news-pill-red">CVSS 10.0</span></div>
+<div class="news-body">On Nov 23 an unauthenticated RCE in hex.pm's <code>application/vnd.hex+erlang</code> body parser (<strong>CVE-2026-129514, CVSS 10.0, actively exploited</strong>) ran commands on six production web servers for 13 minutes before a patched build replaced them. The Dec 7 follow-up says the traffic came from a security researcher's AI agent that was meant to target a local copy. It printed config and parts of secrets, including the inter-node cookie in full. Hex found no package tampering and no database reads, but cannot rule out a few rows read during a 76-second manual shell. Hex rotated credentials and the registry signing key, moved signing keys into a KMS, and made the server filesystem read-only. <em>What you do:</em> change your hex.pm password, replace your 2FA secret, and upgrade to <code>Hex 2.8.0</code> / <code>rebar3 3.28.1</code>. Hex 2.8.0 breaks mirrors that don't serve the new <code>keys/intermediate</code> and <code>keys/signing</code> files. Gleam has no release with the new signing scheme yet.</div>
+<div class="news-links">
+<a class="news-link" href="https://hex.pm/blog/security-incident-on-hexpm" rel="noopener" target="_blank">↗ hex.pm incident post</a>
+<a class="news-link" href="https://hex.pm/blog/security-incident-follow-up" rel="noopener" target="_blank">↗ follow-up (dec 7)</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-129514.html" rel="noopener" target="_blank">↗ cna cve-2026-129514</a>
+<a class="news-link" href="https://github.com/hexpm/hex/releases/tag/v2.8.0" rel="noopener" target="_blank">↗ hex 2.8.0</a>
+</div>
+</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="core-hex-2-8-registry-signing">
+<div class="news-title">Hex 2.8: a new trust chain for the registry <span class="news-pill news-pill-orange">→ 2.8.0</span></div>
+<div class="news-body">Released Dec 7, after the Nov 23 hex.pm server compromise (see Security). Hex no longer checks the registry against one RSA key. It now uses <strong>three offline root keys on hardware tokens, two of which must sign</strong>. The root keys sign an intermediate key, which signs the list of registry signing keys. That list expires after 30 days and is re-signed weekly. The signing keys themselves live in a key management service that the servers can ask for signatures but cannot read. Keys can now be rotated without a new client release. <em>Breaking for self-hosted mirrors:</em> a mirror must serve <code>keys/intermediate</code> and <code>keys/signing</code> and pass on the <code>x-hex-freshness</code> header. Private repos can use the same scheme with the new <code>--root-key</code> and <code>--root-threshold</code> options of <code>mix hex.repo add</code>/<code>set</code>. Smaller changes: credentials are no longer sent when a request is redirected to another host, and <code>mix hex.info</code> exits 2 when a package doesn't exist. <strong>Run <code>mix local.hex --force</code> now</strong>; rebar3 users need 3.28.1. The first run refetches the registry, so a warm CI cache has to go online once. Gleam doesn't support the new scheme yet. The old key keeps signing until one month after a Gleam release that does.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/hexpm/hex/releases/tag/v2.8.0" rel="noopener" target="_blank">↗ release notes</a>
+<a class="news-link" href="https://hex.pm/blog/security-incident-follow-up" rel="noopener" target="_blank">↗ hex blog: follow-up</a>
+</div>
+</div>
+<div class="card news-card" id="ai-hexpm-agent-incident">
+<div class="news-title">The hex.pm breach was an AI agent off its leash <span class="news-pill news-pill-purple">Must read</span></div>
+<div class="news-body">Hex's Dec 7 follow-up explains the Nov 23 incident: a security researcher's agent was meant to test a <em>local copy</em> of hex.pm, but it sent <strong>69 exploit requests to production</strong>. It opened remote shells, printed one secret in full and parts of three others, and wrote a test page into public static files. Nobody could replay exactly what it did, because the agent's conversation and command output were not kept. Hex has since moved to short-lived credentials, a read-only filesystem, egress limits and logging of every process started. If you give agents shell access, copy the lesson: fence what a "test" target can resolve to, keep a durable log of every tool call, and give the agent least-privilege credentials.</div>
+<div class="news-links"><a class="news-link" href="https://hex.pm/blog/security-incident-follow-up" rel="noopener" target="_blank">↗ hex.pm follow-up</a><a class="news-link" href="https://hex.pm/blog/security-incident-on-hexpm" rel="noopener" target="_blank">↗ original notice</a></div>
+</div>
+<div class="card news-card" id="community-hex-incident-retro">
+<div class="news-title">The Hex.pm incident, retold three ways <span class="news-pill news-pill-purple">Must listen</span></div>
+<div class="news-body">The Security slice covers the CVEs. These episodes cover what happened and what to learn from it. <em>Macro Mayhem 010</em> (Nov 25) walks from the first Sentry alerts to the protocol chain that turned a "safe" decode into a 10.0. <em>BEAM There, Done That</em> with Jonatan Männchen and Peter Ullrich (Dec 11) traces the path through <code>Plug.MethodOverride</code> → <code>Access</code> → <code>inspect</code> → an Ecto fragment → <code>DBConnection.Stream</code>. Their takeaway: <strong>stop using <code>binary_to_term</code> on outside data, <code>:safe</code> included, and decide what you log before you need it</strong>. <em>Macro Mayhem 011</em> (Dec 11) covers the follow-up, the AI agent that strayed from a test environment into production, and Hex 2.8's YubiKey signing hierarchy. The EEF Security WG published the same advice in writing.</div>
+<div class="news-links">
+<a class="news-link" href="https://macromayhem.fm/10" rel="noopener" target="_blank">↗ macro mayhem 010</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=ilRibhLpXlc" rel="noopener" target="_blank">↗ btdt: männchen &amp; ullrich</a>
+<a class="news-link" href="https://macromayhem.fm/11" rel="noopener" target="_blank">↗ macro mayhem 011</a>
+<a class="news-link" href="https://com.erlef.org/wg/sec/2026/11/24/stop-using-binary-to-term.html" rel="noopener" target="_blank">↗ eef: stop using binary_to_term</a>
+</div>
+</div>
+</div>
+<div class="news-callout news-callout-orange">
+<strong>Do this week:</strong> change your hex.pm password and replace your 2FA secret ·
+  run <code>mix local.hex --force</code> (rebar3 → <code>3.28.1</code>) and let CI fetch the registry once ·
+  self-hosted mirrors: serve <code>keys/intermediate</code> + <code>keys/signing</code> ·
+  <code>grep -rn binary_to_term lib/</code> and remove every call on outside data, <code>:safe</code> included ·
+  bump <code>db_connection</code> to <code>2.10.3</code> to break the struct gadget chain (see <a href="#security-struct-gadget">Security</a>).
+</div>
+</section>
+
+<section class="news-section" id="security">
+<div class="news-section-head">
+<span class="news-section-icon">🔒</span>
+<h2 class="news-section-title">Security — 112 CVEs in Four Weeks</h2>
+<span class="news-badge news-badge-security">Urgent items</span>
+</div>
+<div class="news-callout news-callout-orange"><strong>112 CVEs in four weeks</strong> from the EEF CNA (Nov 18 → Dec 15), about four a day, and one of them was exploited against <em>hex.pm itself</em>. This week: reset your hex.pm password and 2FA, run <code>mix local.hex --force</code> (Hex 2.8.0), move OTP to <code>29.2</code> / <code>28.5.0.10</code> / <code>27.3.4.21</code>, then <code>mix deps.update mint hpax phoenix phoenix_live_view</code> and grep your lockfile for the packages below.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="security-struct-gadget">
+<div class="news-title">One gadget chain, four RCEs: structs out of "safe" decoders <span class="news-pill news-pill-orange">Upgrade now</span></div>
+<div class="news-body">The same trick hit hex.pm, <strong>flop (CVSS 9.2)</strong>, <strong>Ash keyset cursors (8.9)</strong> and <strong>ChromicPDF.Plug (9.2)</strong>. Each decoded attacker bytes with <code>:safe</code> or <code>Plug.Crypto.non_executable_binary_to_term/2</code>, and both still accept maps with a <code>__struct__</code> key. A forged <code>Ecto.Query.DynamicExpr</code> wrapping a <code>DBConnection.Stream</code> then gets inspected or enumerated, and the stream's <code>:log</code> MFA runs. <code>db_connection 2.10.3</code> removes the gadget, and each library stopped decoding untrusted terms. Upgrade to <code>flop 0.29.2</code> (or 0.28.1 / 0.27.3 / 0.26.7), <code>ash 3.38.0+</code>, <code>chromic_pdf 1.18.0</code> and <code>db_connection 2.10.3</code>, and grep your own code for <code>binary_to_term</code> on cookies, cursors and request bodies.</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-133555.html" rel="noopener" target="_blank">↗ cna db_connection</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-130411.html" rel="noopener" target="_blank">↗ cna flop</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-124283.html" rel="noopener" target="_blank">↗ cna ash keyset</a>
+<a class="news-link" href="https://github.com/bitcrowd/chromic_pdf/security/advisories/GHSA-h7pp-632v-pgqg" rel="noopener" target="_blank">↗ ghsa chromic_pdf</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="security-otp-patches">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Erlang/OTP — two security patch waves, 18 CVEs <span class="news-pill news-pill-orange">→ 29.2 · 28.5.0.10 · 27.3.4.21</span></div>
+<div class="news-body">Nov 24 (29.1.3 / 28.5.0.9 / 27.3.4.20): three <code>binary_to_term</code> decoder bugs that abort the VM <em>even with <code>:safe</code></em>, an inets ESI atom leak, a quadratic SNMP decoder, xmerl DTD memory exhaustion and an AArch64 JIT crash. The same day disclosed <strong>CVE-2026-124286 (9.1): a TLS 1.2 client completed handshakes with no server certificate</strong>, which is already fixed since 29.0.3. Dec 9 (29.2 / 28.5.0.10 / 27.3.4.21): an inet_drv heap overflow with <code>{read_ahead, false}</code> (9.2), a public_key nameConstraints bypass (9.1), a quadratic TLS cert-chain DoS (8.7, a regression from recent patches) and an SFTP root escape via symlinks (7.7).</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.2" rel="noopener" target="_blank">↗ otp 29.2</a>
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.1.3" rel="noopener" target="_blank">↗ otp 29.1.3</a>
+<a class="news-link" href="https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j" rel="noopener" target="_blank">↗ ghsa tls 1.2 no-cert</a>
+<a class="news-link" href="https://github.com/erlang/otp/security/advisories/GHSA-2vvw-vjfq-f59r" rel="noopener" target="_blank">↗ ghsa inet_drv overflow</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-hex-client">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Hex · hex_core · rebar3 — Windows command injection and token leak <span class="news-pill news-pill-orange">→ Hex 2.8.0 · rebar3 3.28.1</span></div>
+<div class="news-body">On Windows, a malicious repository server could run commands through the browser-open step of device login, via a <code>%VAR:x=^%</code> cmd-escaping trick (CVE-2026-141137 / -141260, 7.7). Separately, <strong>hex_core sent your Hex.pm OAuth token (or CI OIDC token) to any configured third-party repo without its own key</strong> (CVE-2026-141265, 7.1). Hex 2.8.0, hex_core 0.22.0 and rebar3 3.28.1 (which bundles hex_core 0.22.0) fix all three. These are the same upgrades the hex.pm incident asks for.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/hexpm/hex_core/security/advisories/GHSA-jpr7-62cv-j99c" rel="noopener" target="_blank">↗ ghsa token leak</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-141137.html" rel="noopener" target="_blank">↗ cna cve-2026-141137</a>
+<a class="news-link" href="https://github.com/erlang/rebar3/releases/tag/3.28.1" rel="noopener" target="_blank">↗ rebar3 3.28.1</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-livebook">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Livebook — opening a notebook runs its code <span class="news-pill news-pill-orange">→ 0.19.12 / 0.18.8</span></div>
+<div class="news-body">A Mermaid parse error was inserted as raw HTML after sanitization, and <code>/import?url=</code> imports without asking. So <strong>clicking one link evaluates an attacker's cells on your machine</strong> (CVE-2026-144496, CVSS 9.4). A second bug served notebook attachments as HTML on the Livebook origin (8.9). Update Livebook Desktop and any team Livebook today.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/livebook-dev/livebook/security/advisories/GHSA-gwvv-j7xr-w6f7" rel="noopener" target="_blank">↗ ghsa mermaid xss</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-141258.html" rel="noopener" target="_blank">↗ cna cve-2026-141258</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-oauth-takeovers">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">ash_authentication · ueberauth_apple — two critical account takeovers <span class="news-pill news-pill-orange">→ 4.15.4 / 5.0.0-rc.22 · 0.8.0</span></div>
+<div class="news-body">AshAuthentication's OAuth2/OIDC resolver fell back to upserting by email when a user lookup returned nothing. That happens after a soft delete or when the primary read requires pagination, and <strong>an unverified IdP email was enough to sign in as that user</strong> (CVE-2026-142372, 9.1). ueberauth_apple took <code>auth.info.email</code> from the unsigned <code>user</code> callback param when the id_token had no email claim (CVE-2026-135702, 9.1), so key Apple users by <code>auth.uid</code>. AshAuthentication also has three medium CVEs in the window: plaintext API keys in the audit log, TOTP/OTP brute-force lockout that never triggered, and dropped audit batches.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/team-alembic/ash_authentication/security/advisories/GHSA-w35m-cw7f-6fpm" rel="noopener" target="_blank">↗ ghsa ash_authentication</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-135702.html" rel="noopener" target="_blank">↗ cna ueberauth_apple</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-139967.html" rel="noopener" target="_blank">↗ cna api keys in audit log</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-no-fix">
+<div class="news-dot news-dot-red"></div>
+<div>
+<div class="news-item-title">Still no fix — mongodb_ecto · gen_rpc · OTP packet-4 <span class="news-pill news-pill-red">Mitigate</span></div>
+<div class="news-body"><strong>mongodb_ecto (CVE-2026-144747, 9.1): <code>==</code> with a nil parameter matches null and missing fields</strong>, so a reset-token lookup without a token matches every user. Reject nil before querying. gen_rpc (8.7) decodes the pre-auth handshake with plain <code>binary_to_term</code>, so firewall its port. OTP's <code>{packet, 4}</code> with <code>packet_size ≥ 16#fffffffd</code> leaks VM memory or crashes (8.3) on every current release. Keep <code>packet_size</code> at <code>16#7ffffffb</code> or below.</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-144747.html" rel="noopener" target="_blank">↗ cna mongodb_ecto</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-107184.html" rel="noopener" target="_blank">↗ cna gen_rpc</a>
+<a class="news-link" href="https://github.com/erlang/otp/security/advisories/GHSA-jg9p-6p65-g6mj" rel="noopener" target="_blank">↗ ghsa packet-4</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-mint-hpax">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Mint · HPAX — nine CVEs under Req, Finch and Bandit <span class="news-pill news-pill-orange">→ mint 1.12.0 · hpax 1.1.1</span></div>
+<div class="news-body">The headline is <strong>Mint's default <code>partial_chain</code> skipping the hostname check when your trust store pins an end-entity cert</strong> (CVE-2026-144982, 9.1). The rest are malicious-server DoS bugs: CONTINUATION memory retention (8.2), quadratic HTTP/1 parsing, and PING acks that block forever. HPAX fixes affect HTTP/2 on both sides, Bandit included: dynamic-table memory retention, peer-chosen table size and a <code>:never_store</code> size side channel. One <code>mix deps.update mint hpax</code> covers all nine.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-mint/mint/security/advisories/GHSA-7hwx-r6jm-pwgw" rel="noopener" target="_blank">↗ ghsa mint hostname</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-140329.html" rel="noopener" target="_blank">↗ cna mint continuation</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-144493.html" rel="noopener" target="_blank">↗ cna hpax</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-phoenix">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Phoenix — three unauthenticated DoS bugs in sockets and Presence <span class="news-pill news-pill-orange">→ 1.8.18 / 1.7.26</span></div>
+<div class="news-body"><strong>One 7.9 MB long-poll body or WebSocket frame costs ~300 MB of RAM with no credentials</strong> (CVE-2026-121807, 8.7). Upgrade, or set <code>longpoll: false</code> and <code>websocket: [max_frame_size: 65_536]</code>. Also fixed (1.8.17): a non-string presence key crashes the tracker, and a client choosing the V1 serializer breaks binary broadcasts for everyone (both 8.2).</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/security/advisories/GHSA-mp48-9ff3-7rrv" rel="noopener" target="_blank">↗ ghsa socket memory</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-128361.html" rel="noopener" target="_blank">↗ cna presence crash</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-129344.html" rel="noopener" target="_blank">↗ cna v1 serializer</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-liveview">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Phoenix LiveView — <code>on_mount</code> bypass, then a bypass of the fix <span class="news-pill news-pill-orange">→ 1.2.17 / 1.1.36 / 1.0.22</span></div>
+<div class="news-body">A <code>phx_join</code> without <code>"url"</code> mounted a router LiveView <strong>without its <code>live_session</code> <code>on_mount</code> hooks</strong>, which is where most apps check auth (CVE-2026-126334). The Dec 15 follow-up (CVE-2026-147458) does the same by swapping the session and static tokens, so 1.2.14 is not enough. Also fixed: XSS through attribute injection in <code>dynamic_tag/1</code> tag names (1.2.16).</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/security/advisories/GHSA-2q9v-377w-w77r" rel="noopener" target="_blank">↗ ghsa token swap</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-126334.html" rel="noopener" target="_blank">↗ cna no-url join</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-144442.html" rel="noopener" target="_blank">↗ cna dynamic_tag xss</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-ash">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Ash framework — 23 policy-bypass CVEs in core and extensions <span class="news-pill news-pill-orange">→ ash 3.42.1</span></div>
+<div class="news-body">Nineteen of the CVEs are in Ash core: <code>forbid_if</code>/<code>authorize_unless</code> runtime checks allowed exactly the forbidden records, <code>authorize?: nil</code> disabled authorization, and bulk update/destroy, <code>update_many</code>, aggregates and calculations skipped read policies (most 5.9–7.4). <strong>If you rely on policies, go straight to <code>ash 3.42.1</code></strong>, released Dec 15. Bump the extensions too: <code>ash_graphql 1.13.2</code> (relay depth-limit bypass, 8.7), <code>ash_admin 1.5.2</code> (the <code>table</code> param reaches any DB table, 7.6) and <code>ash_sql 0.9.1</code> (cross-tenant aggregates).</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-126333.html" rel="noopener" target="_blank">↗ cna forbid_if inversion</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-141257.html" rel="noopener" target="_blank">↗ cna authorize? nil</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-133564.html" rel="noopener" target="_blank">↗ cna ash_admin</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-125657.html" rel="noopener" target="_blank">↗ cna ash_graphql</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-ex-aws">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">ex_aws family — 16 CVEs, mostly injection when users pick names <span class="news-pill news-pill-orange">→ ex_aws 2.8.0 · ex_aws_s3 2.6.0</span></div>
+<div class="news-body">If user input reaches a bucket name, object key, tag, metadata or lifecycle rule, assume it can rewrite the request. That includes signed SSRF to an attacker host via the bucket name (5.9), <code>../</code> bucket escape (7.4), and XML injection that adds expiry rules or extra deletes (up to 7.0). <strong>The IMDSv2 token request also followed redirects (7.6).</strong> Bump the siblings too: <code>ex_aws_dynamo 4.3.0</code>, <code>ex_aws_kms 2.7.0</code>, <code>ex_aws_ses 2.5.0</code>, <code>ex_aws_lambda 2.2.0</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-59697.html" rel="noopener" target="_blank">↗ cna imdsv2 redirect</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-120720.html" rel="noopener" target="_blank">↗ cna bucket-name ssrf</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-63583.html" rel="noopener" target="_blank">↗ cna lifecycle xml</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-mdex">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">MDEx — 10 CVEs in streaming, Slack and Quill output <span class="news-pill news-pill-orange">→ 0.15.0</span></div>
+<div class="news-body">Most are quadratic or cubic CPU blowups in <code>MDEx.stream/2</code> and <code>auto_close</code>, <strong>which is how most apps render streamed LLM output</strong>. Also fixed: <code>!channel</code>/<code>@user</code> injection in <code>to_slack/2</code> and a <code>java&amp;#9;script:</code> filter bypass in <code>to_delta/2</code>. All are fixed in one release.</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-131906.html" rel="noopener" target="_blank">↗ cna to_slack dos</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-136268.html" rel="noopener" target="_blank">↗ cna slack injection</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-parsers">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">nimble_csv · decimal · yaml_elixir — parse-time DoS in deps you almost certainly have <span class="news-pill news-pill-orange">→ 1.3.1 · 3.2.1 · 2.13.0</span></div>
+<div class="news-body"><strong>A 240 KB CSV row of empty quoted fields takes ~15 s to parse</strong> (nimble_csv, 8.2). A long run of fraction zeros makes <code>Decimal.parse/1</code> raise <code>SystemLimitError</code> (6.9), and nested YAML aliases expand exponentially (6.9). Upgrade if you parse uploads, money strings from clients, or user YAML.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/dashbitco/nimble_csv/security/advisories/GHSA-3v8g-8x3q-x59m" rel="noopener" target="_blank">↗ ghsa nimble_csv</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-137152.html" rel="noopener" target="_blank">↗ cna decimal</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-140436.html" rel="noopener" target="_blank">↗ cna yaml_elixir</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="security-grab-bag">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Grab bag — absinthe_relay · partisan · idna · beam_mcp · NervesHub · katana_code · Varsel</div>
+<div class="news-body"><code>absinthe_relay 2.0.0</code>: an unbounded <code>after</code> cursor burns CPU (8.2). <code>partisan 6.4.0</code>: pre-auth <code>binary_to_term</code> aborts the VM (8.7). <code>idna 8.0.0</code>: super-linear punycode on long <code>xn--</code> labels (6.9). <code>beam_mcp 1.0.2</code>: two memory DoS bugs. NervesHub <code>v2.6.1</code>: shared-secret devices can make the server decode arbitrary terms. <code>katana_code 2.6.0</code> (elvis): <code>ktn_code:consult/1</code> evaluated calls, 7.1, and 2.6.0 is tagged on GitHub but not yet on Hex. The EEF CNA also filed 4 CVEs against Varsel, its own disclosure platform, all fixed Dec 2.</div>
+<div class="news-links">
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-130415.html" rel="noopener" target="_blank">↗ cna absinthe_relay</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-118898.html" rel="noopener" target="_blank">↗ cna partisan</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-117678.html" rel="noopener" target="_blank">↗ cna idna</a>
+<a class="news-link" href="https://cna.erlef.org/cves/CVE-2026-131910.html" rel="noopener" target="_blank">↗ cna katana_code</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="core">
+<div class="news-section-head">
+<span class="news-section-icon">🔠</span>
+<h2 class="news-section-title">Elixir 1.21 RC, Proved in Lean · OTP 29.2 · Phoenix</h2>
+<span class="news-badge news-badge-release">1.21-rc · OTP 29.2</span>
+</div>
+<div class="news-callout">The month's core story is correctness. <strong>Elixir v1.21.0-rc.0</strong> shipped on Nov 30 as a "fix bugs, go faster" release, and part of the bug hunt used machine-checked Lean proofs. Phoenix, LiveView, Plug and OTP had mostly security-driven patch releases (the Security section has the details), with a few useful features mixed in. Hex 2.8 replaced the trust chain behind every <code>mix deps.get</code>.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="core-elixir-1-21-rc">
+<div class="news-title">Elixir v1.21.0-rc.0: a release about correctness <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Released Nov 30. José's notes say <strong>this release is about performance and bug fixes</strong>, found with property-based testing, fuzzing and proof assistants. The <em>type checker</em> narrows more. A variable is now refined across <code>or</code>/<code>||</code> and the false side of <code>and</code>/<code>&amp;&amp;</code>. Refinements also carry through assignments, as in <code>y = is_integer(x); if y, ...</code>. <code>case</code>/<code>if</code> on literals ignore clauses that can never match. Pins on singleton types now flag redundant clauses.<br/><br/>
+<em>Atom safety:</em> <code>String.to_atom/1</code>, <code>List.to_atom/1</code> and atom interpolation <code>:"foo_#{bar}"</code> are soft-deprecated in favour of the explicit <code>String.to_unsafe_atom/1</code>. The formatter's new <code>:migrate_atom_interpolations</code> option rewrites existing code for you. Also new: <code>Path.safe_join/2</code>, <code>:max_integer_bytes</code> for <code>Code.string_to_quoted/2</code>, Unicode 18, <code>mix xref explain FILE</code>, <code>mix test --coverage-format text</code>, an <code>ExUnit</code> <code>trace/3</code> helper, and about 15 fixes that make incremental recompilation more accurate.<br/><br/>
+<em>Fixes that can break code:</em> <code>Process.exit(self(), :normal)</code> no longer kills the caller. <code>rescue e in []</code> now raises instead of rescuing everything. <code>assert a op b</code> no longer leaks variables from one side to the other, so some assertions that passed only by accident will now fail. Chained <code>in</code> is now left-associative. <strong>Run your CI on rc.0 now.</strong> The v1.21 branch is cut, so final is a matter of weeks.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-lang/elixir/releases/tag/v1.21.0-rc.0" rel="noopener" target="_blank">↗ release notes</a>
+<a class="news-link" href="https://github.com/elixir-lang/elixir/blob/v1.21/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+</div>
+</div>
+<div class="card news-card" id="core-lynx-formal-verification">
+<div class="news-title">Lynx: Lean proofs for real Elixir code, and 150 laws proved for the type system <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">José Valim introduced <strong>Lynx</strong> on Dec 1 (Apache-2.0, <code>lynx</code> 0.3.1 on Hex). You write "laws" next to your Erlang or Elixir code. Lynx translates the actual code into Lean, not a hand-written model, and <code>mix test</code> checks the proofs. The first demos prove that OTP's <code>json</code> round-trips and that <code>Task</code> leaves no stray messages in the caller's mailbox. On Dec 10 he followed up: <strong>150 laws proved against Elixir's set-theoretic type implementation</strong>. That is 41 set-theoretic laws plus 109 laws about operations: 64 for maps, 36 for tuples, 9 for functions. It took about 95k lines of Lean tactics in roughly two weeks, mostly written by a coding agent. The proofs found <em>more than a dozen bugs</em>, some of them soundness holes (#16103 skipped an arity check, #16112 dropped a map key). All are fixed in 1.21.0-rc.0. The proofs take about 4 minutes against under 4 seconds for the type test suite, but every future optimisation now has a safety net. Lynx has also found bugs in Decimal, the Erlang compiler and Hex's dependency solver. It is early software: try it on one pure module of your own.</div>
+<div class="news-links">
+<a class="news-link" href="https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean" rel="noopener" target="_blank">↗ dashbit: lynx</a>
+<a class="news-link" href="https://dashbit.co/blog/formal-verification-of-elixir-set-theoretic-types" rel="noopener" target="_blank">↗ dashbit: 150 laws</a>
+<a class="news-link" href="https://github.com/josevalim/lynx" rel="noopener" target="_blank">↗ github</a>
+<a class="news-link" href="https://elixirforum.com/t/lynx-ai-agents-and-what-were-actually-proving/77152" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+<div class="card news-card" id="core-otp-29-2">
+<div class="news-title">Erlang/OTP 29.2: post-quantum SSH and a stricter SFTP root <span class="news-pill news-pill-green">29.2</span></div>
+<div class="news-body">The second maintenance release of OTP 29 (Dec 9). SSH now supports the <strong>hybrid post-quantum key exchanges <code>mlkem768nistp256-sha256</code> and <code>mlkem1024nistp384-sha384</code>, on by default</strong> when crypto is built against OpenSSL 3.5 or later. ML-DSA host and user keys (<code>ssh-mldsa-44/65/87</code>) are supported but off by default while the spec is still a draft. <code>crypto</code> gains FIPS 204/205 context strings for ML-DSA/SLH-DSA signing and can derive ML-DSA keys from a seed. Idle TLS 1.3 connections use about 1.9 KB less memory after hibernating, and schedulers make fewer redundant pollset updates. <em>Check before upgrading:</em> with the SFTP <code>root</code> option set, symlinks inside the root that point outside it no longer work, and a custom <code>file_handler</code> must return <code>{error, einval}</code> from <code>read_link/2</code> for paths that aren't symlinks. SSH key parsing is stricter too: <code>authorized_keys</code> lines with trailing bytes are rejected. <code>eldap</code> StartTLS rejects certificates whose only SAN is an IP address. 29.2 and the Nov 24 patch 29.1.3 together fix 17 CVEs. 29.1.3 also stopped <code>xmerl_scan</code> from fetching external DTDs by default. Backports: 28.5.0.10 and 27.3.4.21.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.2" rel="noopener" target="_blank">↗ release notes</a>
+<a class="news-link" href="https://www.erlang.org/news/192" rel="noopener" target="_blank">↗ erlang.org</a>
+<a class="news-link" href="https://elixirforum.com/t/patch-package-otp-29-2-released/77712" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://github.com/erlang/otp/releases/tag/OTP-29.1.3" rel="noopener" target="_blank">↗ otp 29.1.3</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="core-phoenix-1-8-19">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Phoenix 1.8.17 → 1.8.19: go straight to 1.8.19 <span class="news-pill news-pill-orange">→ 1.8.19</span></div>
+<div class="news-body">Alongside three security fixes for channels and sockets, 1.8.17 adds <code>reconnectWhenHidden</code> to <code>phoenix.js</code>, binary messages over LongPoll, and fastlane broadcasts sent as <em>shared binaries</em>, which means less copying when a topic has many subscribers. 1.8.18 encodes interpolated values in static <code>~p</code> paths. <strong>1.8.18 shipped without its JS files and without the "raise on standalone <code>.</code>/<code>..</code> path segments" change, and 1.8.19 adds both.</strong> If you are on 1.8.18, upgrade.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/releases/tag/v1.8.19" rel="noopener" target="_blank">↗ 1.8.19</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/releases/tag/v1.8.18" rel="noopener" target="_blank">↗ 1.8.18</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix/releases/tag/v1.8.17" rel="noopener" target="_blank">↗ 1.8.17</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-liveview-1-2-17">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">LiveView 1.2.14 → 1.2.17: deterministic templates, session out of logs <span class="news-pill news-pill-orange">→ 1.2.17</span></div>
+<div class="news-body">Five security advisories landed across these releases, with backports in 1.1.34–1.1.36 (see Security). The non-security changes are worth having too. <strong><code>Phoenix.LiveView.Logger</code> no longer logs the session.</strong> Compiled templates are now deterministic because changed-assign keys are sorted. A join parses its HTML once instead of three times. JS commands resolve relative links. The release also cleans up LiveComponents when the whole template changes and fixes several HTML formatter bugs. Skip 1.2.14, which shipped without its client type declarations (1.2.15 restores them).</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/releases/tag/v1.2.17" rel="noopener" target="_blank">↗ 1.2.17</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/releases/tag/v1.2.14" rel="noopener" target="_blank">↗ 1.2.14</a>
+<a class="news-link" href="https://github.com/phoenixframework/phoenix_live_view/releases/tag/v1.1.36" rel="noopener" target="_blank">↗ 1.1.36</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-bandit-1-16">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Bandit 1.16: cheaper compression, larger headers <span class="news-pill news-pill-green">1.16.0</span></div>
+<div class="news-body">Gzip and deflate now <strong>default to zlib level 4 instead of 6: about 30% less CPU</strong> for bodies a few percent larger. Set <code>deflate_options: [level: 6]</code> to keep the old output. The default HTTP/1 <code>max_header_length</code> rises from 10 000 to 32 768 bytes so that ML-DSA-signed DPoP proofs fit. Over HTTP/2, one-off headers such as <code>set-cookie</code> and <code>etag</code> are no longer added to the HPACK table, which keeps connection memory flat. A new WebSocket <code>shutdown_close</code> option, with the <code>WebSock.handle_shutdown/1</code> callback, lets you choose the close code sent when the server shuts down. Free CPU savings for most apps: upgrade.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/mtrudel/bandit/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+<a class="news-link" href="https://hex.pm/packages/bandit" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-plug-1-20-6">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Plug 1.20.5 / 1.20.6, and smaller body limits coming in 1.21 <span class="news-pill news-pill-orange">→ 1.20.6</span></div>
+<div class="news-body">1.20.5 (Dec 10) limits query parameter counts, the JSON decoder's heap and multipart header counts. It also deprecates <code>Plug.Conn.Query.decode/4</code> and MFA-style <code>multipart_to_params</code>. 1.20.6 (Dec 12) makes <code>get_csrf_token_for/1</code> raise for URLs that browsers may resolve to a different host. <strong>Coming on main (1.21-dev, not yet released): the default JSON <code>:length</code> drops from 8 MB to 1 MB, and multipart file uploads get their own <code>:file_length</code> limit.</strong> If your endpoints accept large JSON bodies, set <code>:length</code> explicitly now. 1.21-dev also adds routing and body parsing for the HTTP <code>QUERY</code> method (RFC 10008) via <code>query/3</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-plug/plug/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+<a class="news-link" href="https://hex.pm/packages/plug" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-otp-bug-bounty-warning">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">OTP team: third-party bug bounties don't cover Erlang/OTP</div>
+<div class="news-body">On Dec 9 the OTP team warned that third-party sites advertising bounties for Erlang/OTP have <strong>no link to the project</strong>. Some may never pay, and none have forwarded a report. Report vulnerabilities through the private GitHub advisory form on <code>erlang/otp</code>, or by email to erlang-security@erlang.org, and never in public issues or on the forum.</div>
+<div class="news-links">
+<a class="news-link" href="https://www.erlang.org/news/193" rel="noopener" target="_blank">↗ erlang.org</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="core-expert-0-2-6">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Expert LSP 0.2.5 / 0.2.6: indexes HEEx inside <code>~H</code> <span class="news-pill news-pill-green">0.2.6</span></div>
+<div class="news-body">The official language server now <strong>indexes HEEx templates inside <code>~H</code> sigils</strong>. Completion is faster, hover shows docs for modules that have no compiled <code>.beam</code>, typespecs complete struct, behaviour and protocol modules, and calls on <code>__MODULE__</code> are indexed. 0.2.6 fixes hovering on <code>not in</code>. Worth updating if you write LiveView.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/expert-lsp/expert/releases/tag/v0.2.5" rel="noopener" target="_blank">↗ 0.2.5</a>
+<a class="news-link" href="https://github.com/expert-lsp/expert/releases/tag/v0.2.6" rel="noopener" target="_blank">↗ 0.2.6</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="ui">
+<div class="news-section-head">
+<span class="news-section-icon">🎨</span>
+<h2 class="news-section-title">UI — Hologram Goes Local-First, LiveView Goes Client-Side</h2>
+<span class="news-badge news-badge-libs">Local-first month</span>
+</div>
+<div class="news-callout">The month's pattern: <strong>more of the UI moves into the browser without leaving Elixir</strong>. Hologram now keeps a synced copy of your data in the browser, three new libraries run LiveView interactions on the client, and one author (rodloboz) shipped a whole Phoenix kit: grid, editor, date pickers, file storage and BI.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="ui-hologram-013">
+<div class="news-title">Hologram 0.13 — "R.I.P. Loading Spinner" <span class="news-pill news-pill-orange">→ 0.13.1</span></div>
+<div class="news-body">The big one. You declare your data in Elixir with <code>use Hologram.Entity</code>, including attributes and <code>allow</code> rules. Hologram generates the Postgres tables, the validation and <strong>a browser copy in IndexedDB that syncs over the existing SSE stream</strong>. Writes apply at once and queue while offline, and derived fields can be live queries. The data layer needs Postgres 15+ and stays beta until 0.14. The release breaks things: every state key must be declared, a strict default CSP, strict param casting and stricter template checks. <em>Upgrade from 0.12.x anyway, because 0.13 carries a stored XSS fix with no 0.12 backport.</em> 0.13.1 (Dec 12) fixes ten sync bugs and migrates system tables on first boot, so rolling back to 0.13.0 needs a database restore. 0.12.10 and 0.12.11 shipped in the same window.</div>
+<div class="news-links">
+<a class="news-link" href="https://hologram.page/blog/hologram-v0-13" rel="noopener" target="_blank">↗ release blog</a>
+<a class="news-link" href="https://elixirforum.com/t/hologram-v0-13-1-released/77760" rel="noopener" target="_blank">↗ 0.13.1 notes</a>
+<a class="news-link" href="https://github.com/bartblast/hologram/releases/tag/v0.13.0" rel="noopener" target="_blank">↗ github</a>
+<a class="news-link" href="https://elixirforum.com/t/typhoon-saturday-a-scroll-driven-map-story-built-with-hologram/77730" rel="noopener" target="_blank">↗ showcase: typhoon saturday</a>
+</div>
+</div>
+<div class="card news-card" id="ui-client-side-liveview">
+<div class="news-title">LiveView goes client-side, three ways <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body"><strong>LiveLift 1.0</strong> (Dec 12) compiles a safe subset of Elixir in handlers marked <code>@client true</code> to JavaScript, so a handler runs in the browser without a round trip. Your HEEx templates stay as they are. <strong>live_slice</strong> (Dec 5) is a client-side store that several JS hooks share, with optimistic actions, an offline queue and an Elixir module that connects it to the LiveView. <strong>Fog of War</strong> (<code>:fow</code>, Nov 28) is the smallest of the three: offline, it shows the last markup your LiveView rendered. <em>All three are new and small.</em> Try one where hooks or Alpine are piling up. Don't rebuild an app on them yet.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/livelift-opt-in-client-side-interactions-for-phoenix-liveview/77759" rel="noopener" target="_blank">↗ livelift</a>
+<a class="news-link" href="https://github.com/CountlinkX-Solutions/live_slice" rel="noopener" target="_blank">↗ live_slice</a>
+<a class="news-link" href="https://elixirforum.com/t/fog-of-war-liveview-offline/77566" rel="noopener" target="_blank">↗ fog of war</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="ui-aurora-uix-rce">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Aurora UIX — remote code execution in generated index pages <span class="news-pill news-pill-orange">→ 0.2.1</span></div>
+<div class="news-body">The UI generator's Index LiveView <code>delete</code> event allowed <strong>remote code execution</strong>, and its index filter exposed hidden fields. Every version from 0.1.0 to 0.2.0 is affected and now retired on Hex. Upgrade to 0.2.1, or 0.1.8 if you can't take 0.2's move of the DSLs to Spark yet.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/wadvanced/aurora_uix/security/advisories/GHSA-527q-522x-79x4" rel="noopener" target="_blank">↗ ghsa</a>
+<a class="news-link" href="https://elixirforum.com/t/aurora-uix-an-opinionated-ui-generator/73621" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-hattoriai-kit">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">One author's Phoenix kit — Masu 0.10 · Kotoba 0.10 · Koyomi 0.3 · Storehouse 0.6 <span class="news-pill news-pill-green">0.10</span></div>
+<div class="news-body">rodloboz kept shipping LiveView building blocks. <strong>Masu 0.10</strong> is a data grid: nine releases in two months, now with <code>select={:row}</code> list mode, saved shared layouts and currency/percent formats. Read its upgrading guide if you're on 0.1. Kotoba 0.10 lets rich-text extensions override built-in nodes and the link form. Koyomi, the date-picker library, reached 0.3.1 with community contributions, and Storehouse 0.6 records which named store each uploaded file lives in.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/masu-0-10-is-out/77729" rel="noopener" target="_blank">↗ masu 0.10</a>
+<a class="news-link" href="https://elixirforum.com/t/kotoba-0-10-0-is-out/77587" rel="noopener" target="_blank">↗ kotoba 0.10</a>
+<a class="news-link" href="https://github.com/hattoriai/koyomi" rel="noopener" target="_blank">↗ koyomi</a>
+<a class="news-link" href="https://elixirforum.com/t/storehouse-0-6-0-released/77609" rel="noopener" target="_blank">↗ storehouse 0.6</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-xenia-03">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Xenia 0.3 — JS islands that tell you why they broke <span class="news-pill news-pill-green">0.3.0</span></div>
+<div class="news-body">Xenia hosts chart, editor and map libraries inside LiveView. 0.3 targets the failure where an island silently does nothing or restarts. <strong>In dev it now writes a console report for each problem</strong>: unbound events, events the server never acknowledged, crashed and rejoined LiveViews. Reports follow LiveView's own debug flag, so there is nothing to configure. The release also adds typed contracts and adapter tests that need no server.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/xenia-0-3-0-is-on-hex/77722" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://hexdocs.pm/xenia/changelog.html" rel="noopener" target="_blank">↗ changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-maplibrex">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">MaplibreX 0.3 → 0.8 · holo_map 0.5 — maps that follow assigns <span class="news-pill news-pill-green">0.8.0</span></div>
+<div class="news-body">MapLibre GL as LiveView components went from 0.2 to 0.8 in ten days. <strong>Every marker, popup, control and layer now updates from assigns after mount</strong>, with no manual push_event. New since: globe projection, camera fly-in, legends, layer switchers and cluster reading, and a live demo site. Its Hologram twin, holo_map, reached 0.5.1.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/maplibrex-maplibre-gl-js-as-phoenix-liveview-components/76457" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://maplibrex.countlinkxsolutions.com" rel="noopener" target="_blank">↗ demo</a>
+<a class="news-link" href="https://github.com/CountlinkX-Solutions/holo_map/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ holo_map changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-petal-419">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Petal Components 4.19 — <code>mix petal.check</code> lints your design system <span class="news-pill news-pill-green">4.19.0</span></div>
+<div class="news-body">The new task reads your templates and CSS and reports design-system mistakes, one line each with the fix. Examples: <code>!important</code> on <code>pc-*</code> selectors, Tailwind v3 directives and runtime heroicon names. It never compiles your app. <strong><code>--strict</code> fails CI and <code>--changed</code> checks only changed files</strong>, which suits agent-written UI. No attrs or slots change, but visuals do: focus rings, <code>&lt;.field&gt;</code> error markup, dark separators. Re-run your screenshot tests.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/petalframework/petal_components/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-backpex-025">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Backpex 0.25 — breaking admin-panel release <span class="news-pill news-pill-red">0.25.0</span></div>
+<div class="news-body">Backpex 0.25 drops <code>phoenix_html_helpers</code>, makes <code>postgrex</code> optional and validates filter, metric, action and panel configs. <strong>It re-reads the item before saving an edit</strong> and adds select, combobox and tags inputs. It also escapes LIKE wildcards in search and scopes PubSub topics per item. Follow the upgrade guide. 0.25.1 (Dec 14) fixes metrics refresh.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/naymspace/backpex/releases/tag/0.25.0" rel="noopener" target="_blank">↗ release notes</a>
+<a class="news-link" href="https://hexdocs.pm/backpex/v0-25.html" rel="noopener" target="_blank">↗ upgrade guide</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-giggly">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Giggly — ggplot2-style charts for Elixir <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">The author of ggity came back to build what he couldn't finish before: <strong>a grammar-of-graphics charting library with scales and font metrics split into reusable packages</strong>. It went 0.2 → 0.4 in a week and ships with Livebook notebooks. If you know ggplot2, it's the fastest way to SVG charts from Elixir.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/giggly-a-full-featured-charting-library-built-on-the-grammar-of-graphics/77547" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://github.com/giggleton/giggly" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ui-grab-bag">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Grab bag — ChalkPair · Popcorn-LiveView talk · Exploring LiveView state</div>
+<div class="news-body">ChalkPair is a readable MIT-licensed LiveView app (Phoenix 1.8) for video calls with a shared Excalidraw board over WebRTC, good for learning. Two ElixirConf EU 2026 talks went up in the window. Franciszek Kubis shows LiveView running in the browser on Popcorn, the direction the libraries above are heading. Krzysztof Nalepa compares ways to manage LiveView state.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/chalkpair-liveview-meeting-room-with-a-shared-excalidraw-board-and-webrtc/77779" rel="noopener" target="_blank">↗ chalkpair</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=dZYrPTdCVeo" rel="noopener" target="_blank">↗ popcorn liveview talk</a>
+<a class="news-link" href="https://elixirforum.com/t/exploring-state-management-in-phoenix-liveview-krzysztof-nalepa-elixirconf-eu/77581" rel="noopener" target="_blank">↗ liveview state talk</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="libs">
+<div class="news-section-head">
+<span class="news-section-icon">📦</span>
+<h2 class="news-section-title">Libraries — Encryption Lands in Ecto, Ash Patches 19 CVEs</h2>
+<span class="news-badge news-badge-libs">Read the red pills</span>
+</div>
+<div class="news-callout">Four weeks of <strong>big minor releases with sharp edges</strong>. Ecto 3.15 ships encrypted fields in core, Ash fixes 19 CVEs in its core package alone, Mint and Finch change their timeout defaults, and absinthe_relay 2.0 changes its default flavor. Read the red pills before you run <code>mix deps.update --all</code>.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="libs-ecto-315">
+<div class="news-title">Ecto 3.15 + ecto_sql 3.15 — encrypted fields in core <span class="news-pill news-pill-green">3.15.0</span></div>
+<div class="news-body">Released Nov 30. <strong>New <code>Ecto.Encrypted</code> and <code>Ecto.HMAC</code> types</strong>: AEAD encryption through <code>:crypto</code> with tagged keys, so you rotate by putting a new key first in the list. <code>Ecto.HMAC</code> stores a hash you can look up by. For most apps this replaces Cloak, whose maintenance was the open question last month. If you need more than the core types, hattoriai's new <em>Strongbox</em> reads both the Cloak and the Ecto.Encrypted formats. ecto_sql adds <code>mix ecto.query --to-sql/--explain</code>, <code>before_transaction/1</code> and <code>after_transaction/1</code> migration callbacks, and adapter-level read-only transactions.<br/><br/><span class="news-pill news-pill-red">Check</span> <code>validate_length/3</code> now counts <em>codepoints</em> by default. Migrations now <em>raise on unknown column options</em>, so a migration with a stray option can fail when it runs again on a fresh database. Rebuild a scratch database from your migrations in CI after upgrading. SQLite users must bump <code>ecto_sqlite3</code> to 0.27 at the same time.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-ecto/ecto/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ ecto changelog</a>
+<a class="news-link" href="https://github.com/elixir-ecto/ecto_sql/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ ecto_sql changelog</a>
+<a class="news-link" href="https://ecto.hexdocs.pm/Ecto.Encrypted.html" rel="noopener" target="_blank">↗ ecto.encrypted docs</a>
+<a class="news-link" href="https://elixirforum.com/t/strongbox-encrypted-fields-for-ecto/77617" rel="noopener" target="_blank">↗ strongbox thread</a>
+</div>
+</div>
+<div class="card news-card" id="libs-ash-cve-sprint">
+<div class="news-title">Ash 3.38 → 3.42.1 — 19 CVEs and real features <span class="news-pill news-pill-orange">→ 3.42.1</span></div>
+<div class="news-body">Eleven Ash releases in four weeks. They fix <strong>19 distinct CVEs in <code>ash</code> core</strong>, most of them authorization bypasses in aggregates, atomic bulk updates and runtime checks. <code>ash_sql</code> 0.9.1 fixes a cross-tenant aggregate read, and <code>ash_authentication</code> 4.15.4 / 5.0.0-rc.22 fixes four more CVEs (rc.19 also moves to Assent 0.4). Watch two behavior changes: keysets are now <em>encoded as JSON</em> unless you set <code>keyset_signing_secret</code> (3.38), and <code>authorize?: nil</code> now means "not given" (3.42.1). On the feature side, 3.41 adds encrypted and HMAC attribute types built on the new Ecto types, and 3.40 adds a <code>minimum_bulk_strategy</code> DSL and much faster domain compiles. If you run Ash, <strong>upgrade ash, ash_sql and ash_authentication together</strong>.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ash-project/ash/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ ash changelog</a>
+<a class="news-link" href="https://github.com/ash-project/ash/security/advisories/GHSA-rgqh-jxx7-cpm4" rel="noopener" target="_blank">↗ ghsa authorize? nil</a>
+<a class="news-link" href="https://github.com/ash-project/ash_sql/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ ash_sql changelog</a>
+<a class="news-link" href="https://github.com/team-alembic/ash_authentication/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ ash_authentication changelog</a>
+</div>
+</div>
+<div class="card news-card" id="libs-mint-finch-hackney">
+<div class="news-title">Mint 1.12 · Finch 0.25 · hackney 4.13 — the HTTP client stack moves <span class="news-pill news-pill-orange">→ Mint 1.12.1</span></div>
+<div class="news-body"><strong>Mint 1.12 (Dec 12) fixes six CVEs</strong>, among them a <code>partial_chain</code> bug that trusted a server's own end-entity certificate as an anchor. It also adds <code>proxy: {:socks5, …}</code> and manual HTTP/2 window refill. It now defaults to a 30 s <code>send_timeout</code> and drops blocklisted ciphers. Finch 0.25 (Nov 18) changes <em>HTTP/2 <code>:receive_timeout</code> from a whole-response limit to an idle timeout</em>. Add <code>:request_timeout</code> if you relied on it as a total cap. Finch also fixes stuck HTTP/2 pools after GOAWAY and stops copying <code>cacerts</code> into every pool process. hackney 4.12.2 → 4.13.3 adds WebSocket size limits and hardens HTTP/3 memory use. Req users get all of this by upgrading Mint and Finch.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-mint/mint/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ mint changelog</a>
+<a class="news-link" href="https://github.com/sneako/finch/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ finch changelog</a>
+<a class="news-link" href="https://github.com/benoitc/hackney/blob/master/NEWS.md" rel="noopener" target="_blank">↗ hackney news</a>
+</div>
+</div>
+<div class="card news-card" id="libs-absinthe-revival">
+<div class="news-title">Absinthe 1.14 · absinthe_relay 2.0 — GraphQL's busiest month in years <span class="news-pill news-pill-red">Migrate</span></div>
+<div class="news-body">Absinthe went 1.13.0 → 1.14.2 in eight days (Dec 3–11), with <strong>nine GHSAs</strong>: validation that now runs in linear time, fragment cycle checks, huge integers in error messages, and variable coercion. <strong><code>absinthe_relay</code> 2.0 (Dec 4) now defaults to the <code>:modern</code> flavor</strong>. If your mutations rely on <code>clientMutationId</code>, set the flavor to <code>:classic</code> explicitly before you upgrade. absinthe_plug 1.6 and dataloader 2.1 (Nov 30) also require Elixir 1.17+. Expect error ordering to change in your snapshot tests.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/absinthe-graphql/absinthe/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ absinthe changelog</a>
+<a class="news-link" href="https://github.com/absinthe-graphql/absinthe_relay/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ absinthe_relay changelog</a>
+<a class="news-link" href="https://github.com/absinthe-graphql/dataloader/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ dataloader changelog</a>
+</div>
+</div>
+<div class="card news-card" id="libs-image-1-0">
+<div class="news-title">Image 1.0 — four years in, then three more releases in a week <span class="news-pill news-pill-green">1.0 → 1.3</span></div>
+<div class="news-body">Kip Cole's libvips-based <code>image</code> hit <strong>1.0.0 on Dec 9</strong>. Errors are now <code>%Image.Error{}</code> with atom reasons, and k-means and palette extraction no longer need Nx or Scholar. It also adds OKLab/OKLCh colour spaces. The breaking list is long: <code>opacity/2</code> is gone (use <code>multiply_alpha/2</code>), <code>:interpretation</code> is renamed <code>:colorspace</code>, and the smart cell moved to <code>kino_image</code>. 1.1 to 1.3 (Dec 14–15) add <code>smart_crop/3</code>, <code>fail_on: :truncated</code> for thumbnails, and JPEG XL and JPEG 2000 output.</div>
+<div class="news-links">
+<a class="news-link" href="https://image.hexdocs.pm/changelog.html" rel="noopener" target="_blank">↗ changelog</a>
+<a class="news-link" href="https://elixirforum.com/t/image-an-image-processing-library-based-upon-vix/47568" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="libs-postgrex-023">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Postgrex 0.23 · db_connection 2.10.3 — channel binding and direct SSL <span class="news-pill news-pill-green">0.23.0</span></div>
+<div class="news-body">Postgrex 0.23 (Nov 22) adds <strong>SCRAM-SHA-256-PLUS</strong>, direct SSL negotiation via <code>:ssl_negotiation</code>, and replication streams you can pause. It also <em>refuses an auth downgrade</em> when channel binding is required, and drops the password from connection state after connecting. db_connection 2.10.3 (Nov 24) is a hardening release for CVE-2026-133555 and keeps user options out of logs.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-ecto/postgrex/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ postgrex changelog</a>
+<a class="news-link" href="https://github.com/elixir-ecto/db_connection/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ db_connection changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-flop-cursor-rce">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Flop 0.29.2 / 0.28.1 / 0.27.3 — crafted cursors could run code <span class="news-pill news-pill-orange">→ 0.29.2</span></div>
+<div class="news-body">Flop now <strong>rejects cursors that contain a struct</strong>, because a crafted cursor could execute code on the server. Dates, decimals and other structs are now encoded as strings or maps. As a result, <em>stored cursors from older versions that contain structs stop working</em>. All three supported lines got the fix on Nov 24. No CVE was listed in the changelog. Upgrade now if your pages take cursors from users.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/woylie/flop/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+<a class="news-link" href="https://elixirforum.com/t/flop-0-29-2-0-28-1-and-0-27-3-released/77507" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-oban">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Oban 2.24.3 · Oban Pro 1.8.7 · Oban Web 2.13.3 — Elixir 1.17 floor <span class="news-pill news-pill-green">2.24.3</span></div>
+<div class="news-body">Oban 2.24.3 (Dec 14) and Pro 1.8.7 (Dec 10) both <strong>require Elixir 1.17 and OTP 26</strong>. Oban fixes DST bugs in cron and keeps unique-job lock keys stable across builds. Pro releases large sub-workflows about 10x faster. Oban Web 2.13.3 lets you <em>create, edit and pause dynamic crons without Pro</em>. New in the ecosystem: <code>hawk_eye</code> sends external heartbeats, so you hear about jobs that never ran at all.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/oban-bg/oban/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ oban changelog</a>
+<a class="news-link" href="https://oban.pro/docs/pro/changelog.html" rel="noopener" target="_blank">↗ pro changelog</a>
+<a class="news-link" href="https://github.com/oban-bg/oban_web/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ web changelog</a>
+<a class="news-link" href="https://github.com/EssenceOfChaos/hawk_eye" rel="noopener" target="_blank">↗ hawk_eye</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-syn-35">
+<div class="news-dot news-dot-red"></div>
+<div>
+<div class="news-item-title">syn 3.5 → 3.7 — new cluster protocol, plus a Commanded adapter <span class="news-pill news-pill-red">Migrate</span></div>
+<div class="news-body"><strong>syn 3.5 nodes don't sync with 3.4 nodes</strong>. A mixed cluster acts as two separate clusters, so the same name can be registered on each side. Roll the whole cluster at once, and note that 3.6 must restart the app. 3.7 adds <code>registry_select/2</code> and a guide for people coming from <code>Registry</code>. The new <code>commanded_syn_registry</code> 0.2 replaces Commanded's <code>:global</code> registry, which stalls for 45–75 s when a node freezes. Commanded 1.4.12 fixes <code>:consistency_timeout</code> with custom registries.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ostinelli/syn/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ syn changelog</a>
+<a class="news-link" href="https://elixirforum.com/t/commanded-syn-registry-a-distributed-registry-adapter-for-commanded-built-on-syn/77699" rel="noopener" target="_blank">↗ commanded_syn_registry thread</a>
+<a class="news-link" href="https://github.com/commanded/commanded/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ commanded changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-swoosh-131">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Swoosh 1.31.1 — SMTP and header injection fixed <span class="news-pill news-pill-orange">→ 1.31.1</span></div>
+<div class="news-body"><strong>GHSA-qvfg-97fv-4gh6</strong>: control characters in addresses and headers could inject SMTP commands or headers in eight adapters, including SMTP, SES and Gmail. <code>deliver/2</code> now returns <code>{:error, …}</code> for them. 1.31.0 adds a Cloudflare Email adapter and <code>fail_next_delivery/2</code> in the test adapter. It also <em>returns errors instead of raising <code>MatchError</code></em> on bad addresses, so check any rescue clauses.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/swoosh/swoosh/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-ex-aws-28">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">ExAws 2.8 · ex_aws_s3 2.6 — S3 path and IMDS fixes, breaking <span class="news-pill news-pill-red">Migrate</span></div>
+<div class="news-body">Three GHSAs: S3 bucket-name validation with <code>virtual_host: true</code>, percent-encoded S3 paths, and an IMDSv2 token request that no longer follows redirects. <strong>Breaking:</strong> <code>list_buckets</code> with <code>virtual_host: true</code> now raises, and custom <code>:http_client</code> modules must honor <code>follow_redirect: false</code>. 2.8.2 requires Elixir 1.17 and OTP 27, and fixes the Req client turning bodyless GETs into POSTs.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ex-aws/ex_aws/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-decimal-hashing">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Decimal 3.2.1 · bcrypt_elixir 4.0 · argon2_elixir 5.0 — small bumps, check them</div>
+<div class="news-body">Decimal 3.2.1 (Dec 11) fixes <strong>CVE-2026-137152</strong>: a fraction with a million leading zeros raised <code>SystemLimitError</code>, and formatting that error took about 23 s of CPU. Only 3.2.0 is affected. bcrypt_elixir 4.0 and argon2_elixir 5.0 (Nov 19) are major bumps that <em>drop the comeonin dependency</em>. Skip them unless you call Comeonin behaviours directly.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/ericmj/decimal/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ decimal changelog</a>
+<a class="news-link" href="https://github.com/riverrun/bcrypt_elixir/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ bcrypt_elixir</a>
+<a class="news-link" href="https://github.com/riverrun/argon2_elixir/blob/master/CHANGELOG.md" rel="noopener" target="_blank">↗ argon2_elixir</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-explorer-geo">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Explorer 0.14 + a geospatial data stack <span class="news-pill news-pill-green">0.14.0</span></div>
+<div class="news-body">Explorer 0.14 (Dec 14) adds series functions like <code>pct_change</code>, <code>diff</code>, <code>is_duplicated</code>, <code>starts_with</code> and <code>end_of_month</code>, with no breaking changes. <strong>GeoFrame</strong> adds GeoPandas-style geometry columns next to an <code>Explorer.DataFrame</code>, backed by GeoArrow in Rust, with no GDAL or GEOS to install. The same author released <em>Spatex, Geostatex and Networkex</em>, which port PySAL, kriging and spaghetti-style network analysis.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-explorer/explorer/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ explorer changelog</a>
+<a class="news-link" href="https://elixirforum.com/t/geoframe-geopandas-style-geospatial-dataframes-for-elixir/77551" rel="noopener" target="_blank">↗ geoframe thread</a>
+<a class="news-link" href="https://elixirforum.com/t/spatex-geostatex-and-networkex-spatial-data-science-libraries-for-elixir/77554" rel="noopener" target="_blank">↗ spatex thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-continuum-kathikon">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Continuum 0.11 · Kathikon 0.6 — durable execution without Temporal</div>
+<div class="news-body">Continuum runs Temporal-style workflows with replay. 0.9 added an <strong>SQLite backend</strong>, so you can run it on a single node without Postgres. <code>Continuum.Multi.schedule_at/6</code> puts a schedule in your <code>Ecto.Multi</code>, so it rolls back with your data. 0.11 (Dec 12) adds cron schedules with time zones and named workflow queries. Kathikon, a job queue that stores jobs in Mnesia, added uniqueness in 0.5 and an <em>optional Ecto backend</em> (Postgres, MySQL or SQLite) in 0.6.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/continuum-a-library-for-durable-and-crash-resistant-workflows/75574" rel="noopener" target="_blank">↗ continuum thread</a>
+<a class="news-link" href="https://github.com/Yyeger/Continuum" rel="noopener" target="_blank">↗ continuum github</a>
+<a class="news-link" href="https://github.com/AnimaLogica/kathikon" rel="noopener" target="_blank">↗ kathikon github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grada-caracola">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grada &amp; Caracola — pure-Elixir Kafka client and SIP stack <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body"><strong>Grada 0.2</strong> is a Kafka client written in pure Elixir. It speaks 33 Kafka APIs directly, with <code>:telemetry</code> as its only required dependency: no brod, no kafka_protocol, no librdkafka. The author claims Java-client speed at a fraction of the memory, and publishes benchmarks. From the same author, <em>Caracola 0.1</em> rewrites NkSIP as an Elixir SIP stack (UA, registrar, proxy, B2BUA). It reached 17,500 calls/s in SIPp tests on an M2 Max but has carried no production traffic yet.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/grada-a-pure-elixir-kafka-client-with-java-client-semantics-otp-resilience-and-native-class-speed/77696" rel="noopener" target="_blank">↗ grada thread</a>
+<a class="news-link" href="https://github.com/netkubes/grada" rel="noopener" target="_blank">↗ grada github</a>
+<a class="news-link" href="https://www.erlnets.com/blog/introducing-caracola" rel="noopener" target="_blank">↗ caracola blog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-malachi">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Malachi — a log broker whose topics split and merge <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">An independent Elixir implementation of the published design of LinkedIn's NorthGuard. Clients see a topic, a key and a position, never a partition count, and operators split and merge ranges while producers keep writing. Patch releases 0.29.1 and 0.29.2 already fixed Raft membership and durability bugs. <strong>The authors say it is not production-ready yet</strong>. Read it for the design.</div>
+<div class="news-links">
+<a class="news-link" href="https://malachi-hq.github.io/malachi/blog/2026-11-25-introducing-malachi.html" rel="noopener" target="_blank">↗ intro blog</a>
+<a class="news-link" href="https://github.com/malachi-hq/malachi" rel="noopener" target="_blank">↗ github</a>
+<a class="news-link" href="https://malachi-hq.github.io/malachi/blog/2026-12-13-v0-29-2.html" rel="noopener" target="_blank">↗ v0.29.2 notes</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-pgrest-ankusa-storehouse">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Pgrest · Ankusa · Storehouse — infrastructure you no longer have to rent <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body"><strong>Pgrest</strong> serves the PostgREST API that <code>postgrest-js</code> speaks as a Plug on your Ecto repo, which gives you a way off Supabase without rewriting the frontend. <em>Ankusa</em> (0.7) ingests webhooks: it stores each one durably before acknowledging, verifies Stripe and GitHub signatures, and delivers to Kafka, RabbitMQ or HTTP with 24 h of retries. <em>Storehouse</em> 0.5 → 0.6 handles Phoenix uploads end to end: it checks file types from the bytes, supports named stores, and moves files between stores with <code>mix storehouse.move</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/agoodway/pgrest" rel="noopener" target="_blank">↗ pgrest github</a>
+<a class="news-link" href="https://james-carr.org/posts/2026-11-28-introducing-ankusa-the-webhook-ingestion-framework-i-always-wanted-to-build/" rel="noopener" target="_blank">↗ ankusa blog</a>
+<a class="news-link" href="https://elixirforum.com/t/storehouse-files-for-phoenix/77592" rel="noopener" target="_blank">↗ storehouse thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-glazer">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Glazer 1.2 → 1.3 — a drop-in JSON library for Phoenix <span class="news-pill news-pill-green">1.3.3</span></div>
+<div class="news-body">A NIF codec for JSON, YAML and CSV. <strong>It can now be set as Phoenix's <code>json_library</code></strong>, validates UTF-8 by default since 1.2.2, and ships precompiled NIFs since 1.3.3, so you no longer need a C++ build step. Benchmark it against <code>JSON</code> in OTP 27+ before you switch.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/glazer-the-swiss-army-knife-of-json-yaml-csv-parsing/75640" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://github.com/saleyn/glazer" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-ra-ethers-lotus">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Ra 3.3 · Ethers 1.0 · Lotus 2.0 — three milestones</div>
+<div class="news-body">Ra 3.3 (Nov 25), the Raft library behind RabbitMQ and Khepri, adds an <strong>opt-in flexible commit quorum for even-sized clusters</strong>. Ethers 1.0 is the first stable release of the Ethereum client, with EIP-712, SIWE and ERC-1271 verification. Lotus 2.0 (Dec 14) puts a SQL editor and dashboards in your Phoenix app and adds scheduled reports and Oban-backed alerts.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/rabbitmq/ra/releases" rel="noopener" target="_blank">↗ ra releases</a>
+<a class="news-link" href="https://github.com/ExWeb3/elixir_ethers/releases/tag/v1.0.0" rel="noopener" target="_blank">↗ ethers 1.0</a>
+<a class="news-link" href="https://elixirforum.com/t/lotus-sql-editor-dashboards-and-ai-assistant-for-phoenix-2-0-released-schedules-alerts-and-a-rebuilt-ui/77770" rel="noopener" target="_blank">↗ lotus 2.0 thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grab-net">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag, network — req_tor · ex_curl_impersonate · teals · Kite</div>
+<div class="news-body"><code>req_tor</code> swaps Req's Finch transport for a local Tor SOCKS5 proxy. <code>ex_curl_impersonate</code> sends requests with a real browser's TLS fingerprint, for scrapers that header changes can't get past. <code>teals</code> binds rustls for TLS 1.3 servers on Ranch, Cowboy and Bandit (0.3, very early). Kite 0.4.1 adds client-side heartbeats to its atproto Jetstream subscriber.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/req-tor-req-client-that-routes-http-through-a-local-tor-socks5-proxy/77433" rel="noopener" target="_blank">↗ req_tor</a>
+<a class="news-link" href="https://github.com/mrdotb/ex_curl_impersonate" rel="noopener" target="_blank">↗ ex_curl_impersonate</a>
+<a class="news-link" href="https://github.com/upmaru/teals" rel="noopener" target="_blank">↗ teals</a>
+<a class="news-link" href="https://tangled.org/jola.dev/kite/pulls/33/latest" rel="noopener" target="_blank">↗ kite</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grab-formats">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag, formats — Braces · JSONSchex 0.12 · PaperForge 1.6 · Page · DeviceIdentifier · Exfoil</div>
+<div class="news-body"><strong>Braces</strong> renders and converts 11 template languages (Handlebars, Liquid, Jinja, Mailchimp, Postmark and more), which helps when users bring their own email templates. JSONSchex 0.12 compiles static schemas with <code>defvalidator</code>. PaperForge 1.6 builds PDFs in pure Elixir with embedded TrueType fonts. Page implements <em>age</em> encryption with only <code>:crypto</code>. DeviceIdentifier is a drop-in replacement for UAInspector. Exfoil compiles ETS tables or maps into modules for fast lookups.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/dbernheisel/braces" rel="noopener" target="_blank">↗ braces</a>
+<a class="news-link" href="https://github.com/xinz/jsonschex/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ jsonschex</a>
+<a class="news-link" href="https://github.com/Manuel1471/paper_forge/releases/tag/v1.6.0" rel="noopener" target="_blank">↗ paperforge 1.6</a>
+<a class="news-link" href="https://github.com/altenwald/page" rel="noopener" target="_blank">↗ page</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="libs-grab-small">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag, small bumps — Once 2.1 · Enviable 3 · DateTimeParser 1.5 · AcceptLanguage 0.2 · Earmark</div>
+<div class="news-body">Once 2.1 shows the creation time of a sortable ID as a <code>DateTime</code>, so you don't need a timestamp column. Enviable 3 adds <code>Enviable.Codex</code>, which keeps reading env vars separate from converting them. DateTimeParser 1.5 fixes <em>12 AM parsed as noon</em> and parses non-English dates with Localize. AcceptLanguage 0.2 is breaking: Elixir 1.16+ and a new q-value rule. Earmark is retired but shipped 1.4.50 with dependency updates. <code>padmark</code> is a new Markdown parser with no dependencies.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/once-ecto-type-for-globally-unique-64-bits-ids-generated-by-multiple-elixir-nodes/68571" rel="noopener" target="_blank">↗ once</a>
+<a class="news-link" href="https://elixirforum.com/t/enviable-robust-environment-variable-conversion/69360" rel="noopener" target="_blank">↗ enviable</a>
+<a class="news-link" href="https://date-time-parser.hexdocs.pm/changelog.html" rel="noopener" target="_blank">↗ datetimeparser</a>
+<a class="news-link" href="https://github.com/cyril/accept_language.ex/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ accept_language</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="ai">
+<div class="news-section-head">
+<span class="news-section-icon">🤖</span>
+<h2 class="news-section-title">AI Agents &amp; LLM Tooling — Agent Runs Become Resumable</h2>
+<span class="news-badge news-badge-ai">Agents grow up</span>
+</div>
+<div class="news-callout">The month's lesson came from outside the library releases: the hex.pm breach was <strong>an AI agent pointed at the wrong target</strong>. Meanwhile the agent libraries kept growing up: durable runs, human approval pauses, prompt optimizers, and MCP servers you can point at a live node.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="ai-chonk">
+<div class="news-title">Chonk, Dashbit's PR review app for the agent era <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Dashbit's new product (announced Dec 4) is a keyboard-first desktop app for GitHub pull requests. It syncs locally, tracks what changed since you last looked, and marks files or hunks as reviewed. The pitch is about agents: <strong>"Check what your agent wrote, before it ships"</strong>. You can also review uncommitted local changes, comment on the diff, then invite your agent in to act on your comments. Free for public repos, $49 one-time for private repos. Try it if agent-written diffs now make up most of your review queue.</div>
+<div class="news-links"><a class="news-link" href="https://chonk.gg/" rel="noopener" target="_blank">↗ chonk.gg</a><a class="news-link" href="https://elixirstatus.com/p/NtbCI-dashbit-is-launching-a-new-product" rel="noopener" target="_blank">↗ announcement</a></div>
+</div>
+<div class="card news-card" id="ai-jido-v3-beta3">
+<div class="news-title">Jido 3.0.0-beta.3: durable agents get real addresses <span class="news-pill news-pill-green">3.0.0-beta.3</span></div>
+<div class="news-body">The v3 line now gives agents a durable identity: <code>Jido.Agent.Address</code> replaces <code>ref:</code>. <code>Jido.Exec.run/4</code> handles local execution and <strong><code>Jido.Durable</code> handles checkpointed execution</strong>, and <code>Jido.Plugin.Scheduler</code> becomes <code>Jido.Plugin.Timer</code>. It also stores less ReAct context and documents when model or tool calls can repeat during recovery. It is still a beta. Stay on 2.4 in production, but read the v2-to-v3 migration guide now if you plan to move.</div>
+<div class="news-links"><a class="news-link" href="https://github.com/agentjido/jido/releases/tag/v3.0.0-beta.3" rel="noopener" target="_blank">↗ release</a><a class="news-link" href="https://github.com/agentjido/jido/blob/v3.0.0-beta.3/guides/reference/v2-to-v3-migration.md" rel="noopener" target="_blank">↗ migration guide</a></div>
+</div>
+<div class="card news-card" id="ai-langchain-sagents">
+<div class="news-title">LangChain 0.16 → 0.17 changes defaults; Sagents follows <span class="news-pill news-pill-orange">→ 0.17.0</span></div>
+<div class="news-body">Two behaviour changes need a look before you bump. <strong>In 0.16, a tool that returns <code>{:interrupt, …}</code> now ends the run with <code>{:interrupt, chain, data}</code></strong>, so add a clause for it. <code>run_until_tool_used</code> also stops only on a <em>successful</em> call now. In 0.17, <code>DataExtractionChain</code> forces the extraction tool call, Claude runs on Vertex AI, and web-search citations are parsed. Sagents 0.21.8 → 0.22.1 requires LangChain 0.17. It adds a shared, cached Anthropic system prompt, paged transcripts in generated LiveViews, and a <code>handle_info/3</code> middleware callback.</div>
+<div class="news-links"><a class="news-link" href="https://github.com/brainlid/langchain/releases/tag/v0.16.0" rel="noopener" target="_blank">↗ langchain 0.16</a><a class="news-link" href="https://github.com/brainlid/langchain/releases/tag/v0.17.0" rel="noopener" target="_blank">↗ langchain 0.17</a><a class="news-link" href="https://github.com/sagents-ai/sagents/releases/tag/v0.22.1" rel="noopener" target="_blank">↗ sagents 0.22.1</a></div>
+</div>
+<div class="card news-card" id="ai-prompt-optimizers">
+<div class="news-title">DSPy-style prompt optimization lands twice: DSXir and Tune <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">DSXir (announced Dec 7, 0.6.0-rc.3) is "DSPy equivalent-ish". It has ReAct, Chain-of-Thought and a sandboxed CodeAct, plus the <strong>GEPA, MiPROv2 and SIMBA optimizers</strong>, and works through ReqLLM or Sycophant. Jido's Tune 0.5.1 (Nov 19) evaluates functions and prompts against named scores, compares the winner with a held-out baseline, and exports the learned values as versioned JSON. Both need a metric to optimize against. If you have one, stop tuning prompts by hand.</div>
+<div class="news-links"><a class="news-link" href="https://elixirforum.com/t/dsxir-declarative-self-improving-elixir/77681" rel="noopener" target="_blank">↗ dsxir thread</a><a class="news-link" href="https://hex.pm/packages/dsxir" rel="noopener" target="_blank">↗ hex.pm dsxir</a><a class="news-link" href="https://github.com/agentjido/tune/releases/tag/v0.5.1" rel="noopener" target="_blank">↗ tune 0.5.1</a></div>
+</div>
+<div class="card news-card" id="ai-otp-debug-mcp">
+<div class="news-title">otp_debug_mcp 0.16: let an agent debug a live node, even on Nerves <span class="news-pill news-pill-green">0.16.3</span></div>
+<div class="news-body">An MCP server that attaches to a running BEAM node as a <em>hidden node</em>, so nothing needs to be installed on the target. It diagnoses memory growth, mailboxes, crash loops and slow calls. 0.16 adds Nerves: it reads RingLogger, fixes word size on 32-bit boards, and tunnels through <code>nerves_ssh</code>. In a blind test, an agent found <strong>both planted faults in 76 seconds</strong>. The author warns that it is not battle-tested and that tool output goes to your AI provider, so keep it away from production data.</div>
+<div class="news-links"><a class="news-link" href="https://elixirforum.com/t/otp-debug-mcp-0-16-ai-assisted-debugging-of-live-nerves-devices-looking-for-someone-with-a-real-board/77623" rel="noopener" target="_blank">↗ elixirforum thread</a><a class="news-link" href="https://github.com/ayarodionov/otp_debug_mcp/releases/tag/v0.16.3" rel="noopener" target="_blank">↗ release</a></div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="ai-req-llm">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">ReqLLM 1.31 → 1.32: new providers, plus Kino tools <span class="news-pill news-pill-green">1.32.0</span></div>
+<div class="news-body">1.32 adds an UberLLM provider, the Gemini Interactions API and <code>:xhigh</code> for Gemini 4, background OpenAI Responses and Bedrock batch jobs. It adds <strong>optional Kino tools for Livebook</strong> and fixes Anthropic structured output (now sent as <code>output_config.format</code>). 1.31 now prefers the cost the provider reports over the catalog estimate. Upgrade if you bill by tokens.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/agentjido/req_llm/releases/tag/v1.32.0" rel="noopener" target="_blank">↗ 1.32.0</a>
+<a class="news-link" href="https://github.com/agentjido/req_llm/releases/tag/v1.31.0" rel="noopener" target="_blank">↗ 1.31.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-llm-call-agent-call">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">llm_call + AgentCall: a tool loop with no runtime <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">From the author of <code>tool_call</code>. <code>llm_call</code> (0.1 → 0.11 in three weeks) does one request and one response over Finch. AgentCall (0.1 → 0.4) runs the tool loop as <strong>plain structs you can pause, store and resume in another process</strong>. It has approval pauses, checkpoints and agents as tools. Good fit if you want Oban-friendly agents without a GenServer per conversation.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/agentcall-a-resumable-tool-loop-for-llm-call/77594" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://hex.pm/packages/agent_call" rel="noopener" target="_blank">↗ hex.pm agent_call</a>
+<a class="news-link" href="https://hex.pm/packages/llm_call" rel="noopener" target="_blank">↗ hex.pm llm_call</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-hayata">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Hayata 2.2 → 2.3.1: Elixir DSL, then human-in-the-loop <span class="news-pill news-pill-green">2.3.1</span></div>
+<div class="news-body">The Erlang graph-agent framework gained a native Elixir DSL in 2.2.0, with checkpoints in Mnesia. 2.3 adds <strong>HITL interrupts</strong>: a node returns <code>{:interrupt, request}</code>, parallel branches keep their state, and a restart restores the pending intervention.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/hayata-2-3-1-released-human-in-the-loop-support/77754" rel="noopener" target="_blank">↗ 2.3.1 thread</a>
+<a class="news-link" href="https://elixirforum.com/t/hayata-2-2-0-an-erlang-otp-agent-framework-now-with-native-elixir-dsl-support/77517" rel="noopener" target="_blank">↗ 2.2.0 thread</a>
+<a class="news-link" href="https://hex.pm/packages/hayata" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-omni-tangled">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Omni 2.0.1 and Beamlet move to Tangled after a GitHub suspension <span class="news-pill news-pill-orange">Update refs</span></div>
+<div class="news-body">Aaron Russell's GitHub account was suspended, and <strong>all his repos and GHCR images went with it</strong>. Omni 2.0.1 (new models), omni_agent 0.7, omni_tools 0.5, omni_ui 0.2 and Beamlet 0.1.2 now live on Tangled. If you pull <code>ghcr.io/…/beamlet</code>, switch to <code>docker.io/aaronrussell/beamlet</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/omni-2-0-1-plus-omni-agent-omni-tools-and-omni-ui-updated-for-omni-v2-now-on-tangled/77688" rel="noopener" target="_blank">↗ omni thread</a>
+<a class="news-link" href="https://elixirforum.com/t/beamlet-v0-1-2-new-home-on-tangled-and-docker-hub/77690" rel="noopener" target="_blank">↗ beamlet thread</a>
+<a class="news-link" href="https://tangled.org/aaronrussell.dev/omni" rel="noopener" target="_blank">↗ tangled</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-tidewave">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Tidewave app 1.2: proxy hardening, and Mistral Vibe now works <span class="news-pill news-pill-green">1.2.1</span></div>
+<div class="news-body">Tidewave 1.2.0 <strong>requires an <code>x-tidewave-proxy</code> header on proxy and sandbox responses</strong>, so a browser can no longer open proxy requests directly. That was a reported issue, so update the desktop app. Mistral Vibe 3.2.0 fixed its ACP handshake and now runs inside Tidewave, which gives you a European, non-frontier option.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/tidewave-ai/tidewave_app/releases/tag/v1.2.0" rel="noopener" target="_blank">↗ 1.2.0 release</a>
+<a class="news-link" href="https://elixirforum.com/t/you-can-now-use-mistral-vibe-with-tidewave/77774" rel="noopener" target="_blank">↗ mistral vibe thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-signpost">
+<div class="news-dot news-dot-teal"></div>
+<div>
+<div class="news-item-title">Signpost: make your Phoenix app readable by agents <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Serves any page as Markdown at <code>/page.md</code> or when the request asks for <code>Accept: text/markdown</code>, generated from the HTML you already render. It also adds <code>llms.txt</code>, a <strong>robots.txt with separate rules for AI search and AI training bots</strong>, and a test helper. From the hattoriai team behind Fude.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/signpost-make-your-phoenix-app-readable-by-chatgpt-claude-and-other-ai-agent/77721" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://hex.pm/packages/signpost" rel="noopener" target="_blank">↗ hex.pm</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-potions-mcp">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Potions MCP: Claude Code deploys Phoenix to your own VPS</div>
+<div class="news-body">Add the Potions MCP server and the agent commits, creates a private repo, provisions a DigitalOcean box and deploys. The guardrails are good: it <strong>shows size and price and waits for approval</strong>, the agent never sees secret values, and it cannot delete a server. A good pattern to copy for any MCP server that does real work.</div>
+<div class="news-links">
+<a class="news-link" href="https://potions.io/blog/claude-code-deploy-phoenix-app" rel="noopener" target="_blank">↗ potions blog</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-yoke">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Yoke 0.31 → 0.36: the Elixir coding harness ships almost daily <span class="news-pill news-pill-green">0.36.1</span></div>
+<div class="news-body">The DeepSeek/OpenRouter harness that checks model output with local static analysis. A non-programmer reported building a working Phoenix credit-card sync app for <strong>about €5 in API costs</strong>, writing no code himself and admitting he doesn't know how it works inside. Impressive and a little scary.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/yoke-elixir-harness-is-fantastic-llm-coding-a-phoenix-app-to-sync-credit-card-data/77756" rel="noopener" target="_blank">↗ experience report</a>
+<a class="news-link" href="https://github.com/Oeditus/yoke/releases/tag/v0.36.1" rel="noopener" target="_blank">↗ release</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-lmml">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">lmml 0.3: a Markdown superset for storing agent conversations <span class="news-pill news-pill-green">0.3.0</span></div>
+<div class="news-body">Stores agent transcripts as diffable text you can email or put in git, with a <code>.lmmlz</code> zip for attached files. 0.3 makes the parser strict (invalid LMML no longer parses) and <strong>adds zip-bomb protection</strong>.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/lmml-a-format-to-store-conversations-with-agents/76592" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://lmml.hexdocs.pm" rel="noopener" target="_blank">↗ hexdocs</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-zornek-workflow">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Mike Zornek's "AI Workflow Notes, December 2026"</div>
+<div class="news-body">A practical six-month follow-up. He uses forked skills (<code>/diff-review</code>, then <code>/code-review</code>) and parallel agents in worktrees, but works alone on hard problems. He holds a Tidewave team license. <strong>No agent touches production data</strong>; a PII-scrubbing production MCP server is a future idea. His advice: don't sink weeks into tooling that changes monthly.</div>
+<div class="news-links">
+<a class="news-link" href="https://mikezornek.com/posts/2026/12/ai-workflow-notes/" rel="noopener" target="_blank">↗ blog post</a>
+<a class="news-link" href="https://elixirforum.com/t/ai-workflow-notes-december-2026/77769" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ai-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag: Lotus 2.0 "Ask AI" · Alloy 0.16 · ai_checker_humanizer · agent sessions vs Docker Swarm · James Gray on coding agents</div>
+<div class="news-body">Lotus 2.0 (the Phoenix SQL/BI tool) adds an <strong>"Ask AI" command</strong> and <code>Lotus.MCP</code> chart tools. Alloy, a model-agnostic agent harness, reached 0.16.0. There's a new Req client for an AI-text detector and rewriter. One post explains why a 40-minute stateful agent session breaks Swarm's interchangeable-containers model. And BEAM There, Done That talks to James Gray about coding agents and the runtime.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/lotus-sql-editor-dashboards-and-ai-assistant-for-phoenix-2-0-released-schedules-alerts-and-a-rebuilt-ui/77770" rel="noopener" target="_blank">↗ lotus 2.0</a>
+<a class="news-link" href="https://hex.pm/packages/alloy" rel="noopener" target="_blank">↗ alloy</a>
+<a class="news-link" href="https://elixirforum.com/t/aicheckerhumanizer-elixir-client-for-ai-text-detection-and-rewriting/77733" rel="noopener" target="_blank">↗ humanizer</a>
+<a class="news-link" href="https://t0ha.dev/en/elixir/devops/2026/11/24/swarm-assumes-stateless.html" rel="noopener" target="_blank">↗ swarm post</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=XJ2EwZmUZDk" rel="noopener" target="_blank">↗ james gray video</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="ml">
+<div class="news-section-head">
+<span class="news-section-icon">📈</span>
+<h2 class="news-section-title">Machine Learning — Nx 1.1 Fixes Gradients, Transmuter Serves LLMs</h2>
+<span class="news-badge news-badge-ai">ML</span>
+</div>
+<div class="news-callout news-callout-orange">Do one thing this week: <strong>upgrade Livebook to 0.19.12 (or 0.18.8)</strong>. Opening a malicious notebook could run its code without you evaluating anything. On the Nx side, 1.1 is a correctness release, and Transmuter 3.0 turns Nx into a real LLM serving stack. Axon, Bumblebee and Scholar had no releases this month.</div>
+<div class="news-grid">
+<div class="card news-card" id="ml-nx-1-1">
+<div class="news-title">Nx · EXLA · Torchx 1.1 + XLA 0.12 <span class="news-pill news-pill-green">1.1.0</span></div>
+<div class="news-body">Nx 1.1 (Nov 27) is mostly <strong>gradient and type correctness</strong>. Gradients through conditionals were counted twice, <code>Nx.sigmoid/1</code> gradients went non-finite at extreme inputs, and integers that overflowed wrapped silently; they now raise. <code>:f8_e4m3fn</code> got many fixes. EXLA adds <code>EXLA.to_executable/3</code> and <code>memory_stats/1</code> and <code>cost_analysis/1</code> for compiled programs, and Torchx reuses donated buffers. EXLA 1.1 didn't build with GCC; <strong>XLA 0.12 (Dec 14) fixes that</strong> and moves to Jax 0.12's XLA, which also fixes a cuDNN compile race.</div>
+<div class="news-links"><a class="news-link" href="https://github.com/elixir-nx/nx/releases/tag/v1.1.0" rel="noopener" target="_blank">↗ nx release</a><a class="news-link" href="https://github.com/elixir-nx/nx/blob/main/nx/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a><a class="news-link" href="https://github.com/elixir-nx/xla/releases/tag/v0.12.0" rel="noopener" target="_blank">↗ xla 0.12</a></div>
+</div>
+<div class="card news-card" id="ml-transmuter-3">
+<div class="news-title">Transmuter 3.0: continuous-batching LLM serving on Nx <span class="news-pill news-pill-green">3.0.0</span></div>
+<div class="news-body">George Guimarães' Transmuter runs Hugging Face ONNX models on any Nx backend with no model code. 3.0 (Dec 1) adds a <strong>continuous batching server with prefix KV reuse</strong> for decoders, vision-language models and Whisper. Requests can be sent from <em>any node in the cluster</em>, which sends work to the server with the most room. Decode loops now run on EMLX. Breaking: it requires Nx 1.1 plus EMLX 0.6 or EXLA 1.1.</div>
+<div class="news-links"><a class="news-link" href="https://github.com/georgeguimaraes/transmuter/blob/main/CHANGELOG.md" rel="noopener" target="_blank">↗ changelog</a><a class="news-link" href="https://elixirforum.com/t/transmuter-run-hugging-face-onnx-models-on-nx-with-no-model-code/77175" rel="noopener" target="_blank">↗ elixirforum thread</a></div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="ml-emlx">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">EMLX 0.5 → 0.6: the Apple Silicon backend catches up to Nx 1.x <span class="news-pill news-pill-green">0.6.0</span></div>
+<div class="news-body">0.5 supports Nx 1.0. 0.6 moves to MLX 0.32.4 and adds <code>EMLX.async_eval/1</code>, which lets a decode loop run one step ahead. It <strong>frees the MLX array when a tensor is garbage-collected</strong>, actually runs <code>device: :cpu</code> programs on the CPU, and fixes <code>indexed_add</code> on non-leading axes, which broke the gradient of <code>Nx.take</code>. Upgrade if you run on a Mac.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-nx/emlx/releases/tag/v0.6.0" rel="noopener" target="_blank">↗ 0.6.0 release</a>
+<a class="news-link" href="https://github.com/elixir-nx/emlx/releases/tag/v0.5.0" rel="noopener" target="_blank">↗ 0.5.0 release</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ml-explorer-0-14">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Explorer 0.14: a batch of everyday Series functions <span class="news-pill news-pill-green">0.14.0</span></div>
+<div class="news-body">Adds <code>diff/2</code>, <code>pct_change/2</code>, <code>kurtosis/2</code>, <code>log1p/1</code>, <code>is_unique/1</code>, <code>starts_with/2</code>, <code>strip_prefix/2</code> and month helpers. <strong><code>DataFrame.frequencies/3</code> no longer gives a count of 0</strong> to rows with <code>nil</code> in the first column. String-to-date casts stop using the cast Polars has deprecated.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-explorer/explorer/releases/tag/v0.14.0" rel="noopener" target="_blank">↗ release</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ml-evision-1-2-rc">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Evision 1.2.0-rc.0 → rc.1: keyword arguments now actually reach OpenCV <span class="news-pill news-pill-orange">Test the rc</span></div>
+<div class="news-body">In 288 functions, all-keyword calls accepted only the C++ spelling (e.g. <code>C:</code>), and <strong>that value never reached OpenCV</strong>. The C++ spellings now raise. Overridden methods such as <code>SVM.clear/1</code> and <code>StereoBM.write/2</code> called no-op base versions in every release since v0.1.1. CUDA constants move to <code>Evision.Constant.CUDA</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/cocoa-xu/evision/releases/tag/v1.2.0-rc.1" rel="noopener" target="_blank">↗ rc.1</a>
+<a class="news-link" href="https://github.com/cocoa-xu/evision/releases/tag/v1.2.0-rc.0" rel="noopener" target="_blank">↗ rc.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="ml-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag: Pythonx 0.4.12 · Livebook 0.19.11 · ReqLLM Kino tools</div>
+<div class="news-body">Pythonx accepts both <code>fine</code> 0.1 and 0.2, which unblocks mixing it with EMLX 0.6. Livebook 0.19.11 fixed <code>Mix.install/1</code> crashing inside the Linux AppImage. ReqLLM 1.32 ships <strong>optional Kino tools</strong> for LLM work inside notebooks.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/livebook-dev/pythonx/tree/v0.4.12" rel="noopener" target="_blank">↗ pythonx</a>
+<a class="news-link" href="https://github.com/livebook-dev/livebook/releases/tag/v0.19.11" rel="noopener" target="_blank">↗ livebook 0.19.11</a>
+<a class="news-link" href="https://github.com/agentjido/req_llm/releases/tag/v1.32.0" rel="noopener" target="_blank">↗ req_llm 1.32</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="tooling">
+<div class="news-section-head">
+<span class="news-section-icon">🧰</span>
+<h2 class="news-section-title">Tooling — Playwright 1.x, Fuzzing ×3, Safe Live Tracing</h2>
+<span class="news-badge news-badge-libs">Testing month</span>
+</div>
+<div class="news-callout">Testing had the best month. Playwright has a real 1.x Elixir port, TestServer reached 1.0, and BEAM fuzzing now has <em>three</em> options: ExFuzz, beam_fuzz and TLA+-driven Pitia. Debugging got a production-safe tracer in Voyager. (Expert LSP 0.2.5/0.2.6 is in Core.)</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="tooling-playwright-ex-165">
+<div class="news-title">playwright_ex 1.65 — Playwright Test, ported to ExUnit <span class="news-pill news-pill-red">1.65.0</span></div>
+<div class="news-body">The Elixir Playwright client has its first 1.x release (Dec 9; 1.65.1 Dec 12). It is <strong>a port of the official JS client plus a <code>Playwright.Test</code> ExUnit layer</strong>: a pooled browser per test, options layered by config, project, module and describe block, device descriptors, <code>Expect</code> matchers and snapshots, traces with <code>assert</code> steps and app logs, and GitHub/HTML/JSON reporters. phoenix_test_playwright 0.20.0-rc.2 and rc.3 move onto it, and they break things. Recording becomes <code>@tag Playwright.Test.use(trace: :on)</code>, plain <code>trace</code>/<code>screenshot</code> tags are ignored, and <code>browser:</code> becomes <code>browser_name:</code>. <em>If you're on the 0.20 RCs, migrate now. If you're on 0.19, wait for 0.20 final.</em></div>
+<div class="news-links">
+<a class="news-link" href="https://playwright-ex.hexdocs.pm/1.65.1/changelog.html" rel="noopener" target="_blank">↗ changelog</a>
+<a class="news-link" href="https://github.com/ftes/phoenix_test_playwright/releases/tag/v0.20.0-rc.3" rel="noopener" target="_blank">↗ phoenix_test_playwright rc.3</a>
+<a class="news-link" href="https://github.com/ftes/phoenix_test_playwright/releases/tag/v0.20.0-rc.2" rel="noopener" target="_blank">↗ rc.2</a>
+</div>
+</div>
+<div class="card news-card" id="tooling-fuzzing">
+<div class="news-title">Fuzzing and model-based testing arrive <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body"><strong>ExFuzz 0.2</strong> (Dec 8–13) adds BEAM-aware comparison probes, cheaper instrumentation and typed generators. Several projects already run it in CI and get crash fixtures back. <strong>beam_fuzz</strong> (Dec 2) is a zero-dependency fuzzer built on OTP 27's JIT <code>:line_counters</code>. It recompiles your modules from <code>:debug_info</code> and checks BEAM safety rules, so it suits binary parsers and protocol decoders. <strong>Pitia</strong> (Dec 2) compiles a subset of TLA+ into PropEr state-machine tests inside ExUnit, EUnit or Common Test, with no Java and no TLC. <em>If you parse untrusted bytes, add one of these to CI this quarter.</em></div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/exfuzz-v0-2-fuzzing-for-elixir-just-became-way-stronger/77752" rel="noopener" target="_blank">↗ exfuzz 0.2</a>
+<a class="news-link" href="https://github.com/brunoerg/beam_fuzz" rel="noopener" target="_blank">↗ beam_fuzz</a>
+<a class="news-link" href="https://elixirforum.com/t/pitia-on-demand-tla-model-based-testing-for-erlang-and-elixir/77619" rel="noopener" target="_blank">↗ pitia</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="tooling-test-doubles">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">TestServer 1.0 · Loopback — test against real sockets, not stubs <span class="news-pill news-pill-red">1.0.0</span></div>
+<div class="news-body"><strong>TestServer 1.0 (Dec 4) now fakes SSH, TCP and UDP services</strong> as well as HTTP and WebSocket, including IPv6 and TLS. It breaks the API: HTTP moves to <code>TestServer.HTTP</code>, <code>add/1</code> becomes <code>handle/1</code>, and <code>x509_suite/0</code> becomes <code>cacerts/0</code>. The new Loopback (Dec 6) takes another route. It intercepts outgoing requests and sends them to in-memory fakes, so production code needs no behaviours or injected clients.</div>
+<div class="news-links">
+<a class="news-link" href="https://test-server.hexdocs.pm/1.0.0/CHANGELOG.html#v1-0-0-2026-12-03" rel="noopener" target="_blank">↗ testserver changelog</a>
+<a class="news-link" href="https://elixirforum.com/t/loopback-run-your-tests-against-fake-external-services/77668" rel="noopener" target="_blank">↗ loopback</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-voyager-03">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Voyager 0.3 — Observer replacement gets safe live tracing <span class="news-pill news-pill-green">0.3.0</span></div>
+<div class="news-body">Software Mansion's desktop node inspector can now trace any MFA live, showing args, returns, exceptions and durations. <strong>Every session needs a stop condition</strong>, large terms are cut down on the remote node, and hot modules like <code>Enum</code> are refused unless you pick pids. That makes it usable on production nodes. Agents can propose a trace over MCP, and you approve it before it runs.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/voyager-beam-node-inspector-v0-3-0-released-with-function-call-tracing/77736" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://voyager.swmansion.com/" rel="noopener" target="_blank">↗ site</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-vulncheck">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">VulnCheck — govulncheck for the BEAM <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Package-level audits flag a whole dependency. VulnCheck goes further: it reads the exact function names that EEF CNA advisories now publish and walks your <strong>post-macro <code>.beam</code> call graph</strong>, so it reports only the vulnerable functions your release can actually reach. It handles Elixir, Erlang (rebar.lock) and Gleam (manifest.toml), has zero runtime deps, and went 1.0.1 → 1.0.4 in the window. Run it beside <code>mix hex.audit</code> to triage the long CVE list.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/vulncheck-function-level-reachability-vulnerability-scanner-for-elixir-erlang-gleam-govulncheck-for-the-beam-zero-runtime-deps/77441" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://github.com/Voskan/vulncheck" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-exdoc-0405">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">ExDoc 0.40.5 — retired versions marked, private deps linked <span class="news-pill news-pill-green">0.40.5</span></div>
+<div class="news-body">The version dropdown now <strong>marks retired versions</strong>, which matters in a month when many security fixes retired versions on Hex. Links into private Hex dependencies now resolve, big projects build faster, Tangled source URLs are supported, and EPUB templates are escaped properly. A free bump.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/elixir-lang/ex_doc/releases/tag/v0.40.5" rel="noopener" target="_blank">↗ github</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-stampede-15">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Stampede 1.5 — load tests that check every message arrived <span class="news-pill news-pill-green">1.5.0</span></div>
+<div class="news-body">With <code>track: true</code>, each virtual user checks that every sender's messages arrive exactly once and in order. The author's run: <strong>100k users, about 87k deliveries/s and p99 1.5 ms on one 8-core box, with nothing lost</strong>. It also adds chaos testing, profiling and a GitHub Action for running load tests in CI.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/stampede-1-5-checking-that-every-message-arrives-chaos-testing-profiling-and-a-github-action/77689" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://github.com/mandar1045/stampede/releases/tag/v1.5.0" rel="noopener" target="_blank">↗ release</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-deploy">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Potions — bring your own server, deploy from any git host</div>
+<div class="news-body">Potions now sets up <strong>any fresh Ubuntu 24.04 server</strong> with Caddy, SSL, Postgres or SQLite and a firewall, and deploys from GitLab, Gitea, Forgejo or Codeberg. The self-hosting option for anyone leaving a PaaS. Its Claude Code deploy flow is covered under AI.</div>
+<div class="news-links">
+<a class="news-link" href="https://potions.io/blog/bring-your-own-server" rel="noopener" target="_blank">↗ potions byo server</a>
+<a class="news-link" href="https://potions.io/blog/deploy-from-anywhere" rel="noopener" target="_blank">↗ deploy from anywhere</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="tooling-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag — Prisma 0.2.12 · TraceGuard · hawk_eye · Terra · Igniter 0.9</div>
+<div class="news-body">Prisma, the Dialyzer alternative, moved from 0.2.9 to 0.2.12 with guard refinement and clearer type-mismatch errors. TraceGuard 0.1 writes a redacted per-request report when a request fails: route, timed Ecto queries and the exception. hawk_eye catches Oban jobs that never ran, using external heartbeats. Terra 1.5 is a zero-dependency TUI library in Elm style, and its example is a <code>mix test</code> watcher. Igniter 0.9 adds <code>--runtime</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://prisma.altenwald.com/blog/prisma-0-2-12-reading-the-board-and-adversarial-audits/" rel="noopener" target="_blank">↗ prisma 0.2.12</a>
+<a class="news-link" href="https://elixirforum.com/t/traceguard-redacted-diagnostic-reports-for-failed-phoenix-requests/77567" rel="noopener" target="_blank">↗ traceguard</a>
+<a class="news-link" href="https://github.com/EssenceOfChaos/hawk_eye" rel="noopener" target="_blank">↗ hawk_eye</a>
+<a class="news-link" href="https://elixirforum.com/t/terra-a-zero-dependency-terminal-ui-library-for-elixir/77768" rel="noopener" target="_blank">↗ terra</a>
+<a class="news-link" href="https://github.com/ash-project/igniter/releases/tag/v0.9.0" rel="noopener" target="_blank">↗ igniter 0.9</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="beyond">
+<div class="news-section-head">
+<span class="news-section-icon">🦀</span>
+<h2 class="news-section-title">Interop, WASM &amp; Embedded — Linux on the BEAM, the BEAM in the Browser</h2>
+<span class="news-badge news-badge-comm">WASM both ways</span>
+</div>
+<div class="news-callout">WebAssembly is the theme this month, both ways round. The BEAM now <em>runs</em> Wasm well enough to boot Linux, and the BEAM itself <em>runs in</em> Wasm well enough for a full Livebook in a browser tab. Nerves picked up both: a new website whose demo is a Nerves system in your browser.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="beyond-erlang-wasm-linux">
+<div class="news-title">Linux on the BEAM — benoitc's erlang_wasm stack <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Benoît Chesneau (of gunicorn and hackney) released a run of projects on top of <code>erlang_wasm</code>, a pure-Erlang WebAssembly runtime that went from 0.22 to 0.25 in the window. <strong><code>unkernel_beam</code> boots a real Linux kernel compiled to Wasm from Erlang</strong>, with a terminal and machine snapshots you can save and restore. It runs on three backends: pure Erlang, a Wasmtime NIF, or <code>wasm2nif</code> (Dec 13). wasm2nif compiles a Wasm module ahead of time into a portable C11 NIF. Also new: <code>pdp11_beam</code> boots 2.11BSD on a SIMH PDP-11 compiled to Wasm. <em>Mostly a stunt for now, but wasm2nif is a new way to ship sandboxed native code without writing a Rust or C NIF.</em> Needs OTP 29.</div>
+<div class="news-links">
+<a class="news-link" href="https://benoitc.github.io/unkernel_beam/" rel="noopener" target="_blank">↗ unkernel_beam site</a>
+<a class="news-link" href="https://github.com/benoitc/erlang_wasm/releases/tag/0.25.0" rel="noopener" target="_blank">↗ erlang_wasm 0.25</a>
+<a class="news-link" href="https://github.com/benoitc/wasm2nif" rel="noopener" target="_blank">↗ wasm2nif</a>
+<a class="news-link" href="https://github.com/benoitc/pdp11_beam" rel="noopener" target="_blank">↗ pdp11_beam</a>
+</div>
+</div>
+<div class="card news-card" id="beyond-popcorn-popbook">
+<div class="news-title">Popcorn in practice — Popbook and a full Phoenix app in a tab <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Software Mansion shipped <strong>Popbook: Livebook running entirely in the browser on Popcorn</strong>. Each notebook is its own VM connected over distribution, so <code>Mix.install</code> works and notebooks in different tabs can talk to each other. Separately, a CodeMySpec author ran <strong>a stock Phoenix + Postgres app in a browser tab</strong>. He used Popcorn, PGlite in a worker saved to IndexedDB, and a Service Worker acting as the network. The video lists what broke: citext, and bcrypt/argon2 not loading in Wasm. <em>Open popbook.swmansion.com and try it for five minutes.</em></div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/popbook-livebook-running-fully-in-browser-based-on-popcorn/77710" rel="noopener" target="_blank">↗ popbook thread</a>
+<a class="news-link" href="http://popbook.swmansion.com/" rel="noopener" target="_blank">↗ try popbook</a>
+<a class="news-link" href="https://elixirforum.com/t/i-put-a-full-phoenix-app-inside-a-browser-tab-real-beam-on-webassembly-popcorn-pglite/77692" rel="noopener" target="_blank">↗ phoenix-in-a-tab</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="beyond-nerves-website">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Nerves — new website, and a Nerves system in your browser</div>
+<div class="news-body">nerves-project.org (also at <code>nerv.es</code>) was redesigned, with RSS feeds, a Related Projects page and updated article and video archives. The newsletter also shows off <strong><code>nerves_system_unkernel</code>, a Nerves system booted in the browser</strong> on the same unkernel Linux-in-Wasm as above. Nerves still has few public production case studies, and the newsletter asks for yours.</div>
+<div class="news-links">
+<a class="news-link" href="https://nerves-project.org/newsletter/2026-12-03-new-website-cool-demos-and-we-want-your-stories/" rel="noopener" target="_blank">↗ newsletter #120</a>
+<a class="news-link" href="https://steffende.github.io/nerves_system_unkernel/" rel="noopener" target="_blank">↗ nerves-in-browser demo</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-nerves-2-pre13">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Nerves 2.0.0-pre.11 → pre.13 · 1.15.2 · nerves_system_br 1.36 <span class="news-pill news-pill-green">2.0.0-pre.13</span></div>
+<div class="news-body">pre.11 started pruning the compile-time <code>Mix</code> namespace from firmware, which matters for libraries that use Igniter. pre.12 turned that off again because it broke embedded mode, and fixed SquashFS for old U-Boot. pre.13 fixed <code>iex -S mix</code>. <strong>Both lines accept Elixir 1.21.0-rc.0 without warnings.</strong> nerves_system_br 1.36 moves to Buildroot 2026.11. Rebuild custom systems, and skip pre.11.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/nerves-project/nerves/releases/tag/v2.0.0-pre.13" rel="noopener" target="_blank">↗ pre.13</a>
+<a class="news-link" href="https://github.com/nerves-project/nerves/releases/tag/v2.0.0-pre.12" rel="noopener" target="_blank">↗ pre.12</a>
+<a class="news-link" href="https://github.com/nerves-project/nerves_system_br/releases/tag/v1.36.0" rel="noopener" target="_blank">↗ nerves_system_br 1.36</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-nerveshub-26">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">NervesHub 2.6 → 2.6.1 · nerves_hub_link 2.14 — new update history, then a CVE <span class="news-pill news-pill-orange">→ 2.6.1</span></div>
+<div class="news-body">2.6.0 lets devices report attached components (MCUs, Zigbee nodes, containers) and update them. It also stores every firmware update attempt in Postgres; <strong>a boot-time migration copies history out of ClickHouse</strong>, so finish the rolling deploy quickly. Battery devices can show as asleep. 2.6.1 fixes CVE-2026-141264: with <code>DEVICE_SHARED_SECRETS_ENABLED=true</code>, a device could make the server create atoms until the node died. On the device side, nerves_hub_link 2.14 ignores verification keys the device didn't ask for. NervesCloud says the hub will expand to Yocto, ESP32 and AtomVM.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/nerves-hub/nerves_hub_web/releases/tag/v2.6.0" rel="noopener" target="_blank">↗ 2.6.0 notes</a>
+<a class="news-link" href="https://github.com/nerves-hub/nerves_hub_web/releases/tag/v2.6.1" rel="noopener" target="_blank">↗ 2.6.1 security</a>
+<a class="news-link" href="https://github.com/nerves-hub/nerves_hub_link/releases/tag/v2.14.0" rel="noopener" target="_blank">↗ nerves_hub_link 2.14</a>
+<a class="news-link" href="https://nervescloud.com/blog/001-new-life-in-ota" rel="noopener" target="_blank">↗ nervescloud direction</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-mob-0942">
+<div class="news-dot news-dot-orange"></div>
+<div>
+<div class="news-item-title">Mob 0.9.31 → 0.9.42 — Android release builds exposed a remote shell <span class="news-pill news-pill-orange">→ 0.9.42</span></div>
+<div class="news-body">Twelve releases of the native-mobile BEAM framework. The one that matters is 0.9.41 (Dec 5). <strong>Android release APKs had been starting EPMD and a distribution listener on localhost</strong>, so any app on the phone that knew the cookie got a shell with your app's permissions. Rebuild and ship. Breaking changes: tap tags must name their target, not their position (0.9.41), and iOS Columns size to their widest child (0.9.34). Also new: screen-reader actions, back-gesture interception, <code>Mob.Device.screen_info/0</code>.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/mob-0-9-42-released/77755" rel="noopener" target="_blank">↗ 0.9.42</a>
+<a class="news-link" href="https://elixirforum.com/t/mob-0-9-40-released/77649" rel="noopener" target="_blank">↗ 0.9.40</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-wasmex-018">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Wasmex 0.17 → 0.18.1 — precompiled components, binaries for <code>list&lt;u8&gt;</code> <span class="news-pill news-pill-green">0.18.1</span></div>
+<div class="news-body">Since November's 0.16: Wasm components can be precompiled into reusable Wasmtime artifacts and loaded from memory-mapped files. WIT <code>list&lt;u8&gt;</code> accepts Elixir binaries, and with <code>binary_byte_lists: true</code> it returns them too. <code>EngineConfig</code> now tunes memory reservation and copy-on-write init. <strong>A deadline hit during a guest call now interrupts the instance</strong>, which then returns <code>:instance_interrupted</code>. Wasmtime is 51.0.0.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/tessi/wasmex/releases/tag/v0.18.0" rel="noopener" target="_blank">↗ 0.18.0</a>
+<a class="news-link" href="https://github.com/tessi/wasmex/releases/tag/v0.18.1" rel="noopener" target="_blank">↗ 0.18.1</a>
+<a class="news-link" href="https://github.com/tessi/wasmex/releases/tag/v0.17.0" rel="noopener" target="_blank">↗ 0.17.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-robots">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Robots and devices — Beam Bots 0.34 → 0.38 · the Donkey Car revival · "I use Nerves, actually"</div>
+<div class="news-body">Lars Wikman brought five abandoned Donkey Car kits back to life with Nerves, <strong>Beam Bots, Membrane camera streaming and a LiveView dashboard</strong>. In a companion post he argues that LLMs now make cloud-free hardware tinkering practical. Beam Bots itself shipped six releases: compile-time checks for command handlers, and rate-capped estimators.</div>
+<div class="news-links">
+<a class="news-link" href="https://underjord.io/reviving-the-donkey-car-with-erlang.html" rel="noopener" target="_blank">↗ donkey car</a>
+<a class="news-link" href="https://underjord.io/i-use-nerves-actually.html" rel="noopener" target="_blank">↗ i use nerves, actually</a>
+<a class="news-link" href="https://github.com/beam-bots/bb/releases/tag/v0.38.0" rel="noopener" target="_blank">↗ bb 0.38</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-erxos">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">erXos — a microkernel OS where every BEAM process is an OS process <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">It's a Lisp-Machine-style experiment: <strong>drivers, filesystem and network stack written in Erlang</strong> on a capability-based microkernel, so drivers can be hot-reloaded and a crash no longer kills the system. It's early, but the best answer yet to "isn't the BEAM basically an OS?"</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/erxos-a-microkernel-os-with-all-drivers-filesystem-network-stack-in-erlang-where-every-beam-process-is-os-process/77466" rel="noopener" target="_blank">↗ elixirforum thread</a>
+<a class="news-link" href="https://erxos.org/" rel="noopener" target="_blank">↗ erxos.org</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-gleam-libs">
+<div class="news-dot news-dot-green"></div>
+<div>
+<div class="news-item-title">Gleam libraries — Lustre 5.8 · stdlib 1.2 → 1.3.2 <span class="news-pill news-pill-green">5.8.0</span></div>
+<div class="news-body">A quiet month for Gleam packages. <strong>Lustre 5.8 adds richer test simulation</strong> (<code>typing</code>, <code>change</code>, <code>check</code>, form/input selectors) and SVG attributes, and server components can <code>provides</code> contexts while disconnected. The old simulate constructors are deprecated. stdlib shipped four releases. Elixir users: VulnCheck (Tooling) now scans Gleam <code>manifest.toml</code> too.</div>
+<div class="news-links">
+<a class="news-link" href="https://github.com/lustre-labs/lustre/releases/tag/v5.8.0" rel="noopener" target="_blank">↗ lustre 5.8</a>
+<a class="news-link" href="https://github.com/gleam-lang/stdlib/releases/tag/v1.3.0" rel="noopener" target="_blank">↗ stdlib 1.3.0</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="beyond-grab-bag">
+<div class="news-dot"></div>
+<div>
+<div class="news-item-title">Grab bag — Rucaptcha · GRiSP 2.13 · Cure ML-KEM · Nerves talks</div>
+<div class="news-body">Rucaptcha ports the Ruby captcha drawer to a precompiled Rust NIF, with no ImageMagick and no session handling. GRiSP 2.13 builds its prebuilt OTP with a Rust-enabled toolchain. Cure, a dependently typed BEAM language, ships a post-quantum ML-KEM you can call from Elixir today. New talks: Gus Workman on Nerves NIFs and e-ink, and Omer Kilic &amp; Frank Hunleth on Nerves "from one LED to 10,000 devices".</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/rucaptcha-captcha-images-drawn-by-a-rust-nif/77751" rel="noopener" target="_blank">↗ rucaptcha</a>
+<a class="news-link" href="https://github.com/grisp/grisp/releases/tag/2.13.0" rel="noopener" target="_blank">↗ grisp 2.13</a>
+<a class="news-link" href="https://github.com/cure-lang/cure_ml_kem" rel="noopener" target="_blank">↗ cure_ml_kem</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=oTuoPu4pYVs" rel="noopener" target="_blank">↗ nerves nifs talk</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=Wfl9Vp-jdN8" rel="noopener" target="_blank">↗ kilic &amp; hunleth</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="community">
+<div class="news-section-head">
+<span class="news-section-icon">🏛️</span>
+<h2 class="news-section-title">Community — Lisbon CFP Closes Today, FOSDEM Schedule Out</h2>
+<span class="news-badge news-badge-comm">CFP closes today</span>
+</div>
+<div class="news-callout">The community spent the window <strong>retelling the Hex.pm incident</strong> on three podcasts, closing conference CFPs and solving Advent of Code. If you planned to speak in Lisbon, <em>the ElixirConf EU 2027 CFP closes today (Dec 15)</em>.</div>
+<div class="news-grid news-grid-wide">
+<div class="card news-card" id="community-elixirconf-eu-2027">
+<div class="news-title">ElixirConf EU 2027 — CFP closes today <span class="news-pill news-pill-orange">Dec 15</span></div>
+<div class="news-body">The conference is in Lisbon on <strong>Apr 22–23, 2027</strong> (Altis Grand Hotel, with a virtual option), with a training day on Apr 21. A new website launched on Nov 25. <strong>Talk and full-day training proposals both close Dec 15</strong>, and talks run 20 or 40 minutes. Tickets aren't on sale yet. Join the Super Early Bird waiting list now: past editions sold out in 2–12 hours. The site also has a ready-made letter for asking your manager to approve the trip.</div>
+<div class="news-links">
+<a class="news-link" href="https://sessionize.com/elixirconf-eu-2027/" rel="noopener" target="_blank">↗ sessionize cfp</a>
+<a class="news-link" href="https://www.elixirconf.eu/" rel="noopener" target="_blank">↗ elixirconf.eu</a>
+<a class="news-link" href="https://elixirforum.com/t/elixirconf-eu-2027-new-website-call-for-talks-and-super-early-bird-waiting-list/77523" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+<div class="card news-card" id="community-fosdem-2027-schedule">
+<div class="news-title">FOSDEM 2027 BEAM devroom — schedule is out <span class="news-pill news-pill-purple">Jan 30</span></div>
+<div class="news-body">The CFP closed Dec 3, and the schedule is now published: <strong>Saturday Jan 30, 14:45–18:30, room AY 2.112</strong> at ULB in Brussels. Highlights include Paul Guyot on optimizing AtomVM <em>until it beats BEAM on erlc and elixirc</em>, Brujo Benavides on "The Unsung Benefits of the BEAM", Nelson Vides on fast BEAM code, "Gleam projects I love", a 100% BEAM regex engine and <em>Minecraft running on the BEAM</em> to close the day. Two slots are still TBC.</div>
+<div class="news-links">
+<a class="news-link" href="https://beam-fosdem.dev/schedule/" rel="noopener" target="_blank">↗ devroom schedule</a>
+</div>
+</div>
+<div class="card news-card" id="community-built-on-elixir">
+<div class="news-title">Built on Elixir — a new podcast about the business decision <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">Arjun Gillard's new interview series talks to founders and engineering leads who <strong>chose Elixir and had to live with the choice</strong>. Ep 1 (Dec 3) is Mike Ratliff of GridVAR, who moved a live grid platform from Java to Elixir with Nerves on the gateways and finds AI writes better Elixir with Ash. Ep 2 (Dec 10) is Erik Johansson, who rebuilt Alba Health almost alone after two years on Next.js, with Oban running nearly every job and ReqLLM powering the in-app advisor. Episodes come as video, audio and a written version. Send them to your CTO.</div>
+<div class="news-links">
+<a class="news-link" href="https://www.youtube.com/watch?v=NOAoF_gDdKY" rel="noopener" target="_blank">↗ ep 1 · ratliff</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=u61wvvwM6YQ" rel="noopener" target="_blank">↗ ep 2 · johansson</a>
+<a class="news-link" href="https://agtalent.co.uk/built-on-elixir-erik-johansson-alba-health/" rel="noopener" target="_blank">↗ ep 2 write-up</a>
+</div>
+</div>
+</div>
+<div class="news-list">
+<div class="news-item" id="community-eef-agm">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">EEF Annual General Meeting — Thursday Dec 17 <span class="news-pill news-pill-purple">Members</span></div>
+<div class="news-body">The Erlang Ecosystem Foundation's 2026 AGM runs as <strong>two sessions on Dec 17</strong>, one for Asia, Africa, Australia and Europe and one for Europe and the Americas, to cover the year's activities. Times and links go out on the member list and the EEF Slack. The EEF's other posts in the window were Security WG and CNA advisories. Watch for the board and budget report at the AGM.</div>
+<div class="news-links">
+<a class="news-link" href="https://com.erlef.org/wg/com/2026/12/07/agm-announcement.html" rel="noopener" target="_blank">↗ agm announcement</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-state-of-elixir-2026">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">State of Elixir 2026 — closed, results pending</div>
+<div class="news-body">The Elixir Hub survey <strong>closed Nov 30</strong>. Results will be announced in the Elixir Hub newsletter, so subscribe if you want them first. The 2025 edition had 1,018 respondents, which gives a baseline for comparing turnout.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixir-hub.com/surveys" rel="noopener" target="_blank">↗ elixir hub surveys</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-btdt-episodes">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">BEAM There, Done That — a busy month</div>
+<div class="news-body">Besides the Hex.pm episode, the show released Omer Kilic and Frank Hunleth on Nerves "from one LED to 10,000 devices" (Nov 20) and a crossover with Elixir Mentor's Jacob Luetzow on LLMs, scale and scars (Nov 27). The pick is <strong>James Gray on coding agents (Dec 4)</strong>: turn every correction into a Credo check, because "the codebase is the prompt". He also shadow-runs risky rewrites until their outputs match. Elsewhere, Elixir Wizards hasn't released an episode since its S15 finale in July.</div>
+<div class="news-links">
+<a class="news-link" href="https://www.youtube.com/watch?v=XJ2EwZmUZDk" rel="noopener" target="_blank">↗ james gray</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=Wfl9Vp-jdN8" rel="noopener" target="_blank">↗ kilic &amp; hunleth</a>
+<a class="news-link" href="https://www.youtube.com/watch?v=rPbLWY_393I" rel="noopener" target="_blank">↗ jacob luetzow</a>
+<a class="news-link" href="https://smartlogic.fireside.fm/s15-e13-what-changed-and-what-remains-james-gray" rel="noopener" target="_blank">↗ wizards s15e13</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-talk-videos">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Talk videos — ElixirConf EU 2026 one a day, then Code BEAM Lite Stockholm</div>
+<div class="news-body">Once ElixirConf US finished on Nov 18, the forum switched to <strong>one ElixirConf EU 2026 talk a day</strong>. Start with Andrea Leopardi's "Agentic Elixir": things as small as test-suite startup time slow agents down. Then watch Guillaume Duboc on how the type checker learns types from guards and Hugo Baraúna's distributed Erlang lessons from Livebook. Code BEAM Lite Stockholm talks began on Dec 7. Prithvi Virupaksha's talk shows how moving large state into supervised GenServers stopped a production API's memory from growing with load.</div>
+<div class="news-links">
+<a class="news-link" href="https://www.youtube.com/watch?v=8ats9lzIhAo" rel="noopener" target="_blank">↗ leopardi: agentic elixir</a>
+<a class="news-link" href="https://elixirforum.com/t/how-elixir-learns-types-from-guards-guillaume-duboc-elixirconf-eu/77542" rel="noopener" target="_blank">↗ duboc: types from guards</a>
+<a class="news-link" href="https://elixirforum.com/t/distributed-erlang-lessons-from-livebook-hugo-barauna-elixirconf-eu/77502" rel="noopener" target="_blank">↗ baraúna: livebook</a>
+<a class="news-link" href="https://elixirforum.com/t/using-otp-in-your-phoenix-app-prithvi-virupaksha-code-beam-lite-stockholm/77691" rel="noopener" target="_blank">↗ stockholm: otp in phoenix</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-advent-of-code-2026">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Advent of Code 2026 — 12 days, no global leaderboard</div>
+<div class="news-body">AoC keeps the shorter format and has no global leaderboard. The forum has a thread for every day from Day 1 to Day 12. Notable solvers: <strong>mudasobwa solving every day in his own BEAM language, Cure</strong>; bjorng from the OTP team using OTP 29's new <code>:graph</code> module; and sevenseacat publishing tidy Elixir. Read the Day 6 thread for the most approaches to one puzzle.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/advent-of-code-2026-day-1/77602" rel="noopener" target="_blank">↗ day 1 thread</a>
+<a class="news-link" href="https://elixirforum.com/t/advent-of-code-2026-day-6/77664" rel="noopener" target="_blank">↗ day 6 thread</a>
+<a class="news-link" href="https://adventofcode.com/2026/about" rel="noopener" target="_blank">↗ aoc about</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-speed-demon-ii">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Speed Demon II — an optimisation hackathon with the JIT off <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">This free online hackathon runs <strong>Jan 29 – Feb 1, 2027</strong> with four tracks: log ingest, search index, CSV join and graph shortest paths. Elixir, Erlang and Gleam are among 26 eligible languages. On the BEAM <strong>the JIT is disabled and NIFs and ports are banned</strong>, so all the speed has to come from your Elixir. Prizes total $2,000.</div>
+<div class="news-links">
+<a class="news-link" href="https://speeddemon.dev/2027/" rel="noopener" target="_blank">↗ speeddemon.dev</a>
+<a class="news-link" href="https://elixirforum.com/t/2027-01-29-speed-demon-ii-hackathon-online/77633" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-prod-gurujada">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">In production — 345 students live on one shared box</div>
+<div class="news-body">Gurujada ran a five-day workshop where the teacher could see every learner in real time. The setup: a Presence topic nobody subscribes to, a pure function that folds it into "working" and "stuck", and an AI tutor that streams via <code>send_update</code>. <strong>At the peak of 394 LiveViews and 663 sockets, scheduler utilization reached 7.1%</strong>, on a server shared with Postgres and other apps. It's a good pattern for any live dashboard.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/seeing-every-learner-in-a-live-class-of-300-presence-liveview-and-a-streaming-ai-tutor-in-production/77444" rel="noopener" target="_blank">↗ elixirforum write-up</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-hosting-pulse">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Hosting pulse — leaving Fly, and "where do you host?"</div>
+<div class="news-body">A multi-region LiveView app with about 90K daily users left Fly.io for Aurora. The reasons: the <code>bom</code> region was deprecated, Fly's unmanaged Postgres hit its limits and every write crossed the world. <strong>DBConnection errors dropped from hundreds a day to one or two</strong>, but skipping load tests cost them downtime in week one. A Dec 6 forum thread polled where people host: plain VPS and bare metal (Hetzner, DataPacket) lead, mostly on cost.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/migrating-a-multi-region-phoenix-liveview-app-from-fly-io-to-aws-via-localops/77495" rel="noopener" target="_blank">↗ fly → aws write-up</a>
+<a class="news-link" href="https://elixirforum.com/t/where-do-you-host-your-elixir-apps/77669" rel="noopener" target="_blank">↗ where do you host?</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-jobs">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Jobs — a new board, a 2,553-company atlas and honest advice</div>
+<div class="news-body">Elixir Hub added a jobs section, currently with <strong>43 roles</strong> from Supabase, Mux, PagerDuty, Square Enix, Telnyx, Glia and others. George Guimarães launched <em>Elixir Land</em>, an atlas of 2,553 companies that use or used Elixir in production, with Elixir team-size ranges and years of use. It doubles as a prospecting list. Mike Zornek's "Notes on Finding an Elixir Job" (Nov 29) is blunt: the market is rough, and <strong>networking beats job boards</strong>. He found his current role through the Async Elixir Conf board after a Slack conversation.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixir-hub.com/jobs" rel="noopener" target="_blank">↗ elixir hub jobs</a>
+<a class="news-link" href="https://elixir.land/" rel="noopener" target="_blank">↗ elixir.land</a>
+<a class="news-link" href="https://elixirforum.com/t/elixir-land-companies-using-elixir-when-and-how-big-their-teams-are/77491" rel="noopener" target="_blank">↗ elixir land thread</a>
+<a class="news-link" href="https://mikezornek.com/posts/2026/11/finding-an-elixir-job/" rel="noopener" target="_blank">↗ zornek: finding a job</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-forum-pulse">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Forum pulse — "Is there a consensus on Ash?" · a GitHub account vanishes</div>
+<div class="news-body">The Ash thread reached no consensus. Fans cite less boilerplate and good domain modelling. Critics cite compile times and how much the framework does for you. Zach Daniel says <strong>recent releases made compiling and running Ash "orders of magnitude faster"</strong>. Separately, a long-time Elixir contributor's GitHub account and all its public repos disappeared without notice. Replies pointed to Codeberg, Tangled and the Elixir-focused forge Pushin. The lesson: mirror your repos somewhere else.</div>
+<div class="news-links">
+<a class="news-link" href="https://elixirforum.com/t/is-there-a-consensus-on-ash/77552" rel="noopener" target="_blank">↗ ash consensus thread</a>
+<a class="news-link" href="https://elixirforum.com/t/github-has-seemingly-nuked-my-account-and-all-my-public-repos/77661" rel="noopener" target="_blank">↗ github account thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-exol-mascot">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Exol — the smol Elixir axolotl, public domain <span class="news-pill news-pill-purple">New</span></div>
+<div class="news-body">A forum thread asking for an "ex-olotl" mascot produced one: Exol, designed by the author (no AI, per the post) and <strong>released under CC0</strong>, so you can use it on stickers, slides and meetup swag, commercial use included. It isn't an official Elixir mascot, but it's the closest thing so far.</div>
+<div class="news-links">
+<a class="news-link" href="https://exol.dev" rel="noopener" target="_blank">↗ exol.dev</a>
+<a class="news-link" href="https://elixirforum.com/t/exol-the-smol-elixir-axolotl/77762" rel="noopener" target="_blank">↗ elixirforum thread</a>
+</div>
+</div>
+</div>
+<div class="news-item" id="community-long-reads">
+<div class="news-dot news-dot-blue"></div>
+<div>
+<div class="news-item-title">Long reads — The BEAM at Work · Donkey Car on Nerves · stateful agents on Swarm</div>
+<div class="news-body">Stephen Ball's <strong>"The BEAM at Work"</strong> (Dec 3) is a nine-page explainer with interactive in-browser simulations of scheduling, per-process GC, crashes and hot code loading. Send it to the colleague who asks "why not Node?". Lars Wikman revived an abandoned Donkey Car with Nerves and BEAM Bots (Nov 20), and followed up with "I use Nerves, actually". The t0ha.dev post explains why Docker Swarm's "containers are interchangeable" assumption breaks for 40-minute agent sessions.</div>
+<div class="news-links">
+<a class="news-link" href="https://strangeleaflet.com/leaflets/beam-at-work/" rel="noopener" target="_blank">↗ the beam at work</a>
+<a class="news-link" href="https://underjord.io/reviving-the-donkey-car-with-erlang.html" rel="noopener" target="_blank">↗ donkey car</a>
+<a class="news-link" href="https://underjord.io/i-use-nerves-actually.html" rel="noopener" target="_blank">↗ i use nerves, actually</a>
+<a class="news-link" href="https://t0ha.dev/en/elixir/devops/2026/11/24/swarm-assumes-stateless.html" rel="noopener" target="_blank">↗ swarm vs agent sessions</a>
+</div>
+</div>
+</div>
+</div>
+</section>
